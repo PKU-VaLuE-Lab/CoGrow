@@ -27,6 +27,7 @@
       "guide": "experiments/robotics/README.txt",
       "inventory": "experiments/robotics/inventory_status.json",
       "status": "robosuite 24/24 completed; RoboCasa separate live 24-run queue at snapshot time",
+      "scope_amendment": "RoboCasa reduced after snapshot to seed 0 only: 2 tasks x 4 methods = 8 runs; see experiments/robotics/robocasa_seed0_scope/selection.json",
       "original_runs": ["runs/robotics_light_20261031", "runs/robocasa_light_20261031"],
       "figure": "experiments/robotics/robosuite/learning_curves.png"
     }

@@ -12,6 +12,16 @@ and the **robotics supplement**.
 | Minecraft | [Guide](experiments/minecraft/README.txt), [inventory](experiments/minecraft/inventory.json) | October main table and recent BAR-static, PSN, MineEvolve adaptations. The guide distinguishes retained measurements, unsupported tasks, and missing historical raw data. |
 | Robotics | [Guide](experiments/robotics/README.txt), [robosuite curves](experiments/robotics/robosuite/learning_curves.png), [status snapshot](experiments/robotics/inventory_status.json) | Robosuite Lift/Door: 24 completed runs. RoboCasa OpenDrawer/CloseDrawer: a separate ongoing 24-run study at the time of this archive. |
 
+**RoboCasa scope amendment (2026-10-31).** After the archived 17:07:50
+snapshot, the active RoboCasa study scope was narrowed to seed 0: two tasks
+times four methods, for eight run records. The per-run budget remains 524,288
+training steps, 32 development-evaluation episodes, and 256 final-test episodes.
+The older 24-run snapshot below remains a record of the original three-seed
+plan; the completed robosuite 24-run study is unchanged. The active study
+records `seeds: [0]` in `selection.json`, which the report script reads by default.
+The three already-running CloseDrawer/seed-0 trainers were not restarted; this
+note records the declared scope and does not certify queue completion.
+
 These are separate experiments with different interfaces and budgets. Consult
 each guide before comparing methods. In particular, the Craftax comparison
 contains method-specific architectures and prior access; the robotics runs are
@@ -95,6 +105,12 @@ new experiment; archived configurations and active queues must not be overwritte
   `python scripts/fetch_dependencies.py robocasa`; install the official assets
   separately. The current RoboCasa queue uses at most nine simulators and
   defaults to Luna max for online planning. `--dry-run` prints the planned jobs.
+  For a fresh single-seed RoboCasa study, use a new output directory and select
+  seed 0 explicitly:
+
+  ```sh
+  .venv-robocasa/bin/python scripts/run_robotics_light.py --benchmark robocasa --study runs/robocasa_seed0_rerun_20261031 --seeds 0
+  ```
 
 The dependency fetcher creates new directories; it does not modify an existing
 checkout. The recorded RoboCasa layout/style and asset subset must be preserved

@@ -6,6 +6,32 @@ dated RoboCasa progress snapshot. It is a small supplement to the full run
 trees under ../../runs; it does not replace those training records. Neither
 experiment is a BEHAVIOR-1K result, a full RoboCasa365 result, or a SOTA claim.
 
+RoboCasa scope amendment — 2026-10-31
+-------------------------------------
+After the 17:07:50 CST snapshot below, the active RoboCasa study scope was
+narrowed to seed 0: CloseDrawer and OpenDrawer across four methods, or eight
+run records. Per-run budgets are unchanged at 524,288 training steps, 32
+development-evaluation episodes, and 256 final-test episodes. The study
+records seeds [0] and the reason for the selection in selection.json; the report
+script reads that selection by default. The three already-running
+CloseDrawer/seed-0 trainers were not restarted. This amendment records the
+declared scope; check the live queue and completed report before treating any
+run count as finished. The historical three-seed RoboCasa snapshot and the
+completed 24-run robosuite result below are unchanged.
+
+The amendment and effective protocol are copied in robocasa_seed0_scope/.
+Single-seed curves have no across-seed standard-deviation band. The live
+selected_queue_status.json reports the eight selected runs separately from
+the 16 excluded runs. The already-running supervisor has an in-memory copy
+of the old 24-job queue: future excluded invocations exit 20 before creating
+any simulator, leaving cancellation records under cancellations/. Its raw
+queue_status.json may still show excluded jobs as pending and later failed,
+and its eventual service exit may be 1 for those cancellations. Those raw
+records are retained; consult selected_queue_status.json and report_status.json
+for the amended experiment's status. No cancelled job is counted as completed.
+Newly launched queues support filtering pending seeds directly. The current
+supervisor remains responsible for waiting/reaping all its child processes.
+
 October experiment blocks
 -------------------------
 
@@ -83,7 +109,11 @@ To launch a new full study, choose a new output directory so existing records
 are not overwritten. For example:
 
     .venv-robotics/bin/python scripts/run_robotics_light.py --benchmark robosuite --study runs/robotics_rerun_2026MMDD
-    .venv-robocasa/bin/python scripts/run_robotics_light.py --benchmark robocasa --study runs/robocasa_rerun_2026MMDD
+    .venv-robocasa/bin/python scripts/run_robotics_light.py --benchmark robocasa --study runs/robocasa_seed0_rerun_20261031 --seeds 0
+
+The RoboCasa command selects the amended single-seed scope (two tasks times
+four methods). The seed selection is separate from the unchanged per-run
+training, development-evaluation, and final-test budgets above.
 
 The queue takes up to three trainers; that is 15 simulators for robosuite
 (four training environments plus one evaluation environment per trainer) and

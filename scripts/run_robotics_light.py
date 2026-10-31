@@ -21,6 +21,9 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from beat.robotics.selection import CANCELLED_EXIT_CODE, cancel_unselected, selected_seeds
+
 TASKS = ("Lift", "Door")
 ROBOCASA_TASKS = ("CloseDrawer", "OpenDrawer")
 METHODS = ("beat", "fixed", "ppo", "sac")
@@ -80,6 +83,12 @@ protocol alone. Run settings and event logs record the actual implemented contro
 
 
 def robocasa_protocol(args):
+    seeds = ", ".join(map(str, args.seeds))
+    seed_description = (f"one training seed ({seeds})" if len(args.seeds) == 1 else
+                        f"{len(args.seeds)} independent training seeds ({seeds})")
+    curve_description = ("single-seed measured development success; no across-seed SD"
+                         if len(args.seeds) == 1 else
+                         "matched measured frames across selected seeds, mean +/- sample SD")
     return f"""RoboCasa 1.0.1 lightweight state-based RL transfer
 
 Tasks: CloseDrawer and OpenDrawer, native PandaOmron / OSC_POSE with all 12
@@ -101,7 +110,7 @@ prior; sparse PPO receives only native task reward. All task success reports
 use the unmodified native predicate, never potential or phase completion.
 
 Methods: online BEAT, PPO + fixed prior, PPO native sparse, SAC + fixed prior.
-Seeds 0,1,2; {args.total_steps} training interactions each. Each trainer owns
+Seeds {seeds}; {args.total_steps} training interactions each. Each trainer owns
 {args.num_envs} training simulators and one evaluation simulator; at most
 {args.jobs} trainers / {args.jobs * (args.num_envs + 1)} simulators. CPU only,
 one BLAS/Torch thread per process. PPO arms share seed/initialization/128-wide
@@ -120,7 +129,7 @@ full RoboCasa fixture/controller snapshot replay has not been validated.
 Focus graduates after >=8 training episodes with >=.3 completion or budget/8.
 This differs from Craftax's conditional-development graduation and replay.
 
-Final Craftax evaluation principles are retained: three independent seeds,
+Evaluation scope: {seed_description}. Final Craftax evaluation principles retained:
 fixed fresh-reset stochastic development cohorts, best raw development success
 with earliest tie selection, saved matching policy/curriculum/config, and fresh
 held-out final episodes without test feedback. Development: 32 episodes every
@@ -130,9 +139,9 @@ are additional and recorded separately. No return-best or test-based selection.
 Training budget/network size/task interface are lightweight adaptations, not
 the full Craftax hyperparameters or discrete-action baseline implementations.
 
-Curves: matched measured frames across all three seeds, mean +/- sample SD.
+Curves: {curve_description}.
 No interpolation or substitution of missing seeds. Final success tables require
-all three seeds. PNG/PDF and CSV/LaTeX reports regenerate as jobs finish.
+all selected seeds. PNG/PDF and CSV/LaTeX reports regenerate as jobs finish.
 No SOTA or online-control advantage is assumed before seeing these comparisons.
 """
 
@@ -205,7 +214,7 @@ def main():
     parser.add_argument("--total-steps", type=int, default=524288)
     parser.add_argument("--tasks", nargs="+", choices=TASKS + ROBOCASA_TASKS)
     parser.add_argument("--methods", nargs="+", choices=METHODS, default=list(METHODS))
-    parser.add_argument("--seeds", nargs="+", type=int, choices=(0, 1, 2), default=[0, 1, 2])
+    parser.add_argument("--seeds", nargs="+", type=int, choices=(0, 1, 2), default=None)
     parser.add_argument("--model", default="gpt-6-luna")
     parser.add_argument("--proxy", default="http://127.0.0.1:7891")
     parser.add_argument("--dry-run", action="store_true")
@@ -222,6 +231,11 @@ def main():
     args.python = args.python or ROOT / (".venv-robocasa/bin/python"
                      if args.benchmark == "robocasa" else ".venv-robotics/bin/python")
     args.study, args.python = args.study.resolve(), args.python.absolute()
+    configured_seeds = selected_seeds(args.study)
+    if (args.seeds is not None and (args.study / "selection.json").exists()
+            and tuple(dict.fromkeys(args.seeds)) != configured_seeds):
+        parser.error("--seeds conflicts with study/selection.json; use a new study directory")
+    args.seeds = list(dict.fromkeys(args.seeds if args.seeds is not None else configured_seeds))
     jobs = [(task, method, seed) for seed in dict.fromkeys(args.seeds)
             for task in dict.fromkeys(args.tasks) for method in dict.fromkeys(args.methods)]
     if args.dry_run:
@@ -259,6 +273,10 @@ def run(args, jobs):
         pending.append((task, method, seed))
     logs = args.study / "logs"
     logs.mkdir(exist_ok=True)
+    selection_path = args.study / "selection.json"
+    if not selection_path.exists():
+        selection_path.write_text(json.dumps(dict(seeds=args.seeds,
+            original_seeds=args.seeds, reason="launch selection"), indent=2) + "\n")
     (args.study / "protocol.txt").write_text(robocasa_protocol(args) if args.benchmark == "robocasa" else PROTOCOL)
     active, owned = [], []
     stopping = False
@@ -276,6 +294,7 @@ def run(args, jobs):
     def status(state):
         snapshot = dict(status=state, benchmark=args.benchmark, max_jobs=args.jobs,
                         max_simulators=args.jobs * (args.num_envs + 1),
+                        selected_seeds=list(selected_seeds(args.study, args.seeds)),
                         pending=len(pending), running=[dict(task=j[0], method=j[1], seed=j[2], pid=p.pid)
                                                      for p, j, _ in active], results=results)
         temporary = args.study / ".queue_status.tmp"
@@ -285,6 +304,19 @@ def run(args, jobs):
     try:
         report_ok &= report(args)
         while (pending or active) and not stopping:
+            # Changes to the selection affect queued jobs only. Active trainers
+            # finish normally; excluded jobs are never given a simulator.
+            selected = selected_seeds(args.study, args.seeds)
+            for task, method, seed in list(pending):
+                if seed not in selected:
+                    cancelled = argparse.Namespace(benchmark=args.benchmark, task=task,
+                        method=method, seed=seed,
+                        output=args.study / method / task / f"s{seed}")
+                    cancel_unselected(cancelled)
+                    pending.remove((task, method, seed))
+                    results.append(dict(task=task, method=method, seed=seed,
+                                        status="cancelled_by_user"))
+                    status("running")
             while pending and len(active) < args.jobs and not stopping:
                 job = pending.pop(0)
                 task, method, seed = job
@@ -319,8 +351,10 @@ def run(args, jobs):
                 complete = (code == 0 and manifest_path.exists()
                             and json.loads(manifest_path.read_text()).get("status") == "complete"
                             and (output / "final_test.json").exists())
+                cancellation = args.study / "cancellations" / f"{method}_{task}_s{seed}.json"
+                cancelled = code == CANCELLED_EXIT_CODE and cancellation.exists()
                 results.append(dict(task=task, method=method, seed=seed, returncode=code,
-                                    status="complete" if complete else "failed"))
+                    status="complete" if complete else "cancelled_by_user" if cancelled else "failed"))
                 print(f"Finished {method}/{task}/s{seed}: {results[-1]['status']} (exit {code})", flush=True)
                 finished = True
                 report_ok &= report(args)

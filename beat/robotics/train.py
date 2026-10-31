@@ -296,6 +296,9 @@ def main():
     p.add_argument("--model", default="gpt-6-luna")
     p.add_argument("--proxy", default="http://127.0.0.1:7891")
     args = p.parse_args()
+    from .selection import CANCELLED_EXIT_CODE, cancel_unselected
+    if cancel_unselected(args):
+        raise SystemExit(CANCELLED_EXIT_CODE)
     env_class, planner = RoboticsEnv, robotics_planner
     if args.benchmark == "robocasa":
         from beat.robocasa.environment import RobocasaEnv
