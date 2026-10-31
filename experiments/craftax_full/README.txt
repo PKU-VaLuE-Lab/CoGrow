@@ -7,6 +7,8 @@ retained_800M/, and its corrected presentation figure is dated 2026-10-26.
 The earlier 2026-10-25 figure predates the corrected SCALAR Diamond result.
 
 Start here
+  figures/paper_style_3seed/          Fig. 3 baselines and Fig. 4 prior comparison
+                                    (PNG/PDF, three seeds, paper-style layout)
   figures/craftax_800M_3seeds.png       All eight methods, four task panels
   results/table_craftax_800M.tex       Final table, exact-count mean/rank
   results/final_test_summary_800M.csv  Mean and sample SD across three seeds
