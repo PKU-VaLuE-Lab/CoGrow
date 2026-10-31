@@ -88,7 +88,7 @@ def export(study: Path, output: Path, legacy_curves: Path | None = None,
             groups = {"fig4_prior_task_specific": extra}
         if clean_pair:
             groups = {
-                "fig3_baselines": tuple(item for item in GROUPS["fig3_baselines"] if item[0] not in ("ppo_rnn", "ppo")),
+                "fig3_baselines": GROUPS["fig3_baselines"],
                 "fig4_prior_ablation": tuple(item for item in GROUPS["fig4_prior_ablation"] if item[0] != "ppo"),
             }
     grouped = defaultdict(list)
@@ -222,8 +222,8 @@ def export(study: Path, output: Path, legacy_curves: Path | None = None,
             "User-requested task-specific historical comparison, selected after observing results. "
             "Not a uniform implementation or an all-three-seed ablation; original comparisons and main table unchanged.")
     if clean_pair:
-        metadata["method_notes"].pop("ppo_rnn", None)
-        metadata["display_changes"] = "PPO-RNN and native PPO omitted from both figures; in-figure footnote omitted at user request."
+        metadata["method_notes"]["ppo_rnn"] = "Recurrent PPO is included in the baseline figure only."
+        metadata["display_changes"] = "Baseline includes native PPO and PPO-RNN; prior figure omits both and the in-figure footnote at user request."
         metadata["method_notes"]["scalar"] = (
             "Baseline figure: retained SCALAR in all four tasks, 3 seeds. Prior figure: shared strong-prior label; "
             "historical fixed-tree adapter for EnterDungeon (2 seeds), retained SCALAR for the other tasks (3 seeds).")
@@ -241,7 +241,7 @@ if __name__ == "__main__":
     parser.add_argument("--task-specific-prior", action="store_true",
                         help="Use the legacy prior only for EnterDungeon under a shared strong-prior label, with a visible provenance note")
     parser.add_argument("--clean-pair", action="store_true",
-                        help="Export baseline and task-specific prior figures without PPO-RNN, native PPO or the in-figure footnote; retain provenance in metadata")
+                        help="Export all baseline methods and a task-specific prior figure without native PPO, PPO-RNN or the in-figure footnote")
     args = parser.parse_args()
     if (args.task_specific_prior or args.clean_pair) and args.legacy_curves is None:
         parser.error("--task-specific-prior / --clean-pair requires --legacy-curves")

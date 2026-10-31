@@ -1,8 +1,8 @@
-Requested baseline and prior pair, without native PPO, PPO-RNN or a footnote
-==========================================================================
+Requested baseline and prior figure pair
+========================================
 
 fig3_baselines.png / .pdf
-  BEAT, ARM-FM, Voyager, PQN, scalar. All four tasks use three seeds,
+  BEAT, ARM-FM, Voyager, PPO, PQN, PPO-RNN, scalar. All four tasks use three seeds,
   including the retained SCALAR EnterDungeon result.
 
 fig4_prior_ablation.png / .pdf
@@ -11,8 +11,8 @@ fig4_prior_ablation.png / .pdf
   Its other three panels use retained SCALAR with seeds 0/1/2. All other
   methods use seeds 0/1/2.
 
-The user requested removal of native PPO and PPO-RNN from both figures and the small note
-below the prior figure. Provenance remains explicit here, in metadata.json
+Native PPO and PPO-RNN appear in the ordinary baseline figure only. The
+prior figure has no small note below it. Provenance remains explicit here, in metadata.json
 and in the plotted CSVs. The prior figure combines different implementations
 and seed counts after inspection of results; it must not be described as a
 uniform-method, all-three-seed ablation. The original figures and main table

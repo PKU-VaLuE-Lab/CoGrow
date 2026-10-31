@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-31T22:29:10.163453+00:00",
+  "generated_at": "2026-10-31T22:30:49.601502+00:00",
   "reference_paper": "BEAT.pdf",
   "reference_pages": [
     8,
@@ -40,7 +40,8 @@
   "method_notes": {
     "v2": "BEAT labels the final v2 trajectories (previous figure label: CoGrow (v2)).",
     "scalar": "Baseline figure: retained SCALAR in all four tasks, 3 seeds. Prior figure: shared strong-prior label; historical fixed-tree adapter for EnterDungeon (2 seeds), retained SCALAR for the other tasks (3 seeds).",
-    "weak_prior": "Release achievement-bonus prior, not the manuscript's manually staged variant."
+    "weak_prior": "Release achievement-bonus prior, not the manuscript's manually staged variant.",
+    "ppo_rnn": "Recurrent PPO is included in the baseline figure only."
   },
   "omitted_paper_baselines": "SAC, GRPO and SkillRL have only older two-seed measurements; they are not included in the retained three-seed study.",
   "figures": {
@@ -49,10 +50,12 @@
         "v2": "BEAT",
         "arm_fm": "ARM-FM",
         "voyager": "Voyager",
+        "ppo": "PPO",
         "pqn": "PQN",
+        "ppo_rnn": "PPO-RNN",
         "scalar": "scalar"
       },
-      "plotted_points": 1688,
+      "plotted_points": 2340,
       "in_figure_provenance_note": false,
       "seeds_by_method": {
         "v2": [
@@ -70,7 +73,17 @@
           1,
           2
         ],
+        "ppo": [
+          0,
+          1,
+          2
+        ],
         "pqn": [
+          0,
+          1,
+          2
+        ],
+        "ppo_rnn": [
           0,
           1,
           2
@@ -268,5 +281,5 @@
     ]
   },
   "presentation_scope": "User-requested task-specific historical comparison, selected after observing results. Not a uniform implementation or an all-three-seed ablation; original comparisons and main table unchanged.",
-  "display_changes": "PPO-RNN and native PPO omitted from both figures; in-figure footnote omitted at user request."
+  "display_changes": "Baseline includes native PPO and PPO-RNN; prior figure omits both and the in-figure footnote at user request."
 }
