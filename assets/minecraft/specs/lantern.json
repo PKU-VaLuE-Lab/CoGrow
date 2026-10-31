@@ -1,0 +1,297 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "lantern_mixed_r3",
+  "max_steps": 2600,
+  "phases": [
+    {
+      "name": "inspect_nearby_chest_for_torch",
+      "kind": "inspect_chest",
+      "item": "torch",
+      "count": 1,
+      "prompt": "inspect the nearby chest for a torch",
+      "timeout_steps": 120
+    },
+    {
+      "name": "mine_nearby_iron_block",
+      "kind": "mine",
+      "item": "iron_block",
+      "count": 1,
+      "prompt": "mine the iron block, break the iron block with the pickaxe, collect the iron block, pick up the iron block",
+      "timeout_steps": 120
+    },
+    {
+      "name": "unpack_iron_block",
+      "kind": "craft",
+      "item": "iron_ingot",
+      "count": 9,
+      "prompt": "craft the iron block into iron ingots",
+      "timeout_steps": 220
+    },
+    {
+      "name": "craft_nuggets_from_block",
+      "kind": "craft",
+      "item": "iron_nugget",
+      "count": 9,
+      "prompt": "craft one iron ingot into iron nuggets",
+      "timeout_steps": 220
+    },
+    {
+      "name": "mine_nearby_iron_ore",
+      "kind": "mine",
+      "item": "iron_ore",
+      "count": 1,
+      "prompt": "mine iron ore, break iron ore with the pickaxe, collect iron ore, pick up iron ore",
+      "timeout_steps": 180
+    },
+    {
+      "name": "smelt_ore_to_ingot",
+      "kind": "smelt",
+      "item": "iron_ingot",
+      "count": 1,
+      "prompt": "smelt the iron ore into an iron ingot",
+      "timeout_steps": 600
+    },
+    {
+      "name": "craft_nuggets_from_ore",
+      "kind": "craft",
+      "item": "iron_nugget",
+      "count": 9,
+      "prompt": "craft the iron ingot into iron nuggets",
+      "timeout_steps": 220
+    },
+    {
+      "name": "keep_available_torch",
+      "kind": "craft",
+      "item": "torch",
+      "count": 1,
+      "prompt": "keep the available torch",
+      "timeout_steps": 120
+    },
+    {
+      "name": "craft_sticks_for_torch",
+      "kind": "craft",
+      "item": "stick",
+      "count": 4,
+      "prompt": "craft sticks from oak planks",
+      "timeout_steps": 220
+    },
+    {
+      "name": "craft_torches",
+      "kind": "craft",
+      "item": "torch",
+      "count": 4,
+      "prompt": "craft torches from coal and a stick",
+      "timeout_steps": 220
+    },
+    {
+      "name": "craft_lantern",
+      "kind": "craft",
+      "item": "lantern",
+      "count": 1,
+      "prompt": "craft a lantern from eight iron nuggets and a torch",
+      "timeout_steps": 320
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "lantern_root_r2",
+    "name": "obtain_lantern",
+    "description": "Check the nearby chest, collect and process the visible iron source while the initial pickaxe selection and scene are intact, obtain a torch if still missing, and craft the lantern.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_chest_leaf_r2",
+        "phase": "inspect_nearby_chest_for_torch",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "torch",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "visible_iron_source_branch_r2",
+        "name": "choose_visible_iron_source",
+        "description": "The observed visible block distinguishes the exposed iron-block and iron-ore starts.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_visible",
+            "blocks": [
+              "iron_block"
+            ]
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "iron_block_route_r2",
+            "name": "process_iron_block",
+            "description": "Break the exposed iron block, unpack it, and convert one ingot to nuggets.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "mine_iron_block_leaf_r2",
+                "phase": "mine_nearby_iron_block",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "unpack_iron_block_leaf_r2",
+                "phase": "unpack_iron_block",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "iron_ingot",
+                    "count": 9
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "block_nuggets_leaf_r2",
+                "phase": "craft_nuggets_from_block",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "iron_nugget",
+                    "count": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "seqand",
+            "node_id": "iron_ore_route_r2",
+            "name": "process_iron_ore",
+            "description": "Break the exposed ore, smelt one ingot, and convert it to nuggets.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "mine_iron_ore_leaf_r2",
+                "phase": "mine_nearby_iron_ore",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "smelt_iron_leaf_r2",
+                "phase": "smelt_ore_to_ingot",
+                "executor": {
+                  "type": "script",
+                  "skill": "smelt",
+                  "arguments": {
+                    "item": "iron_ingot",
+                    "count": 1
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "ore_nuggets_leaf_r2",
+                "phase": "craft_nuggets_from_ore",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "iron_nugget",
+                    "count": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "torch_inventory_branch_r2",
+        "name": "choose_torch_route",
+        "description": "Keep a held or chest-acquired torch; otherwise craft torches from the supplied planks and remaining coal.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "torch"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "available_torch_leaf_r2",
+            "phase": "keep_available_torch",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "torch",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "seqand",
+            "node_id": "crafted_torch_route_r2",
+            "name": "craft_missing_torch",
+            "description": "Convert the supplied planks to sticks and combine one stick with coal.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "craft_sticks_leaf_r2",
+                "phase": "craft_sticks_for_torch",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "stick",
+                    "count": 4
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "craft_torches_leaf_r2",
+                "phase": "craft_torches",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "torch",
+                    "count": 4
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_lantern_leaf_r2",
+        "phase": "craft_lantern",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "lantern",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Preserve the correct chest check, visible-block XOR, material quantities, and reliable GUI routes. Mining is the sole repeated failure point: successful iron-block attempts usually completed quickly (47–120 frames in five of seven observed successful attempts), while 200-frame failures often wandered into dirt, plants, animals, trees, or water and one acquisition arrived only on attempt 14, too late to craft. Use a 120-frame block timeout to resample the controller sooner. Three of five successful ore acquisitions completed within 29–56 frames of a fresh attempt, whereas repeated 400-frame attempts exhausted the horizon and late acquisitions left insufficient time for the approximately 600-frame smelt and remaining GUI work; use 180-frame ore attempts. Both prompts now reinforce a single observable mine-and-collect behavior with repeated exact target names and the held pickaxe, without adding navigation stages or multi-step planning."
+}

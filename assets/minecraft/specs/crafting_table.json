@@ -1,0 +1,250 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "workbench_mixed_r2",
+  "max_steps": 2000,
+  "phases": [
+    {
+      "name": "inspect_nearby_chest",
+      "kind": "inspect_chest",
+      "item": "crafting_table",
+      "count": 1,
+      "prompt": "Try the reachable block under the crosshair, take the first container slot if opened, then close the GUI.",
+      "timeout_steps": 120
+    },
+    {
+      "name": "confirm_chest_table",
+      "kind": "craft",
+      "item": "crafting_table",
+      "count": 1,
+      "prompt": "Craft one crafting table if it is not already in inventory.",
+      "timeout_steps": 240
+    },
+    {
+      "name": "planks_from_existing_log",
+      "kind": "craft",
+      "item": "planks",
+      "count": 4,
+      "prompt": "Craft planks until inventory contains four planks.",
+      "timeout_steps": 240
+    },
+    {
+      "name": "table_from_existing_log",
+      "kind": "craft",
+      "item": "crafting_table",
+      "count": 1,
+      "prompt": "Craft one crafting table in the player crafting grid.",
+      "timeout_steps": 240
+    },
+    {
+      "name": "table_from_existing_planks",
+      "kind": "craft",
+      "item": "crafting_table",
+      "count": 1,
+      "prompt": "Craft one crafting table in the player crafting grid.",
+      "timeout_steps": 240
+    },
+    {
+      "name": "collect_one_log",
+      "kind": "mine",
+      "item": "logs",
+      "count": 1,
+      "prompt": "chop down the tree",
+      "timeout_steps": 450
+    },
+    {
+      "name": "planks_from_collected_log",
+      "kind": "craft",
+      "item": "planks",
+      "count": 4,
+      "prompt": "Craft planks until inventory contains four planks.",
+      "timeout_steps": 240
+    },
+    {
+      "name": "table_from_collected_log",
+      "kind": "craft",
+      "item": "crafting_table",
+      "count": 1,
+      "prompt": "Craft one crafting table in the player crafting grid.",
+      "timeout_steps": 240
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "root_sequence",
+    "name": "Chest-first crafting-table acquisition",
+    "description": "Inspect the nearby block first, then route solely from actual inventory contents to the shortest remaining acquisition path.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_chest_leaf",
+        "phase": "inspect_nearby_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "crafting_table",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "has_table_after_inspection",
+        "name": "Check for acquired crafting table",
+        "description": "Stop substantive work when chest inspection supplied the goal; otherwise obtain it from current materials.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "crafting_table"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "confirm_chest_table_leaf",
+            "phase": "confirm_chest_table",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "crafting_table",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "xor",
+            "node_id": "has_existing_log",
+            "name": "Check for an existing log",
+            "description": "Use an existing log before considering plank inventory or mining.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "logs"
+                ],
+                "count": 1
+              }
+            },
+            "children": [
+              {
+                "type": "seqand",
+                "node_id": "existing_log_route",
+                "name": "Craft from existing log",
+                "description": "Convert the existing log into enough planks and craft the table.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "planks_existing_log_leaf",
+                    "phase": "planks_from_existing_log",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "planks",
+                        "count": 4
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "table_existing_log_leaf",
+                    "phase": "table_from_existing_log",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "crafting_table",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "xor",
+                "node_id": "has_four_planks",
+                "name": "Check for sufficient planks",
+                "description": "Craft directly when four planks exist; otherwise collect one log and produce the missing materials.",
+                "selector": {
+                  "type": "minestudio_condition",
+                  "condition": {
+                    "type": "inventory_count_at_least",
+                    "items": [
+                      "planks"
+                    ],
+                    "count": 4
+                  }
+                },
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "table_existing_planks_leaf",
+                    "phase": "table_from_existing_planks",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "crafting_table",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "seqand",
+                    "node_id": "empty_inventory_route",
+                    "name": "Gather and craft from empty inventory",
+                    "description": "Mine one log, raise total planks to four, and craft the table.",
+                    "children": [
+                      {
+                        "type": "phase",
+                        "node_id": "collect_log_leaf",
+                        "phase": "collect_one_log",
+                        "executor": {
+                          "type": "rl"
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "planks_collected_log_leaf",
+                        "phase": "planks_from_collected_log",
+                        "executor": {
+                          "type": "script",
+                          "skill": "craft",
+                          "arguments": {
+                            "item": "planks",
+                            "count": 4
+                          }
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "table_collected_log_leaf",
+                        "phase": "table_from_collected_log",
+                        "executor": {
+                          "type": "script",
+                          "skill": "craft",
+                          "arguments": {
+                            "item": "crafting_table",
+                            "count": 1
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "change_reason": "Preserved all successful chest and existing-material routes. Reduced the mining timeout from 900 to 450 frames because every successful mining attempt in the exact-spec evidence completed within 433 frames, while several 900-frame attempts became unproductive and consumed nearly the entire horizon. The shorter timeout enables more fresh attempts and still leaves enough time for the observed roughly 191-frame plank-and-table crafting sequence."
+}

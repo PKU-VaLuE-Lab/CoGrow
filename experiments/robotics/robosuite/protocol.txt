@@ -1,0 +1,49 @@
+Lightweight robosuite continuous-control transfer
+
+Native robosuite 1.5.2 Panda Lift and Door, OSC_POSE, state observations, 20 Hz.
+This is neither a RoboCasa reproduction nor a BEHAVIOR-1K result. All methods
+use the same native task/reset distribution and native success predicate.
+
+Methods: online BEAT, fixed BEAT with its unchanged one-leaf native-dense start,
+PPO with native sparse reward, and SAC with native dense reward. Seeds 0, 1, 2.
+Each run receives 524288 training interactions, four training environments and
+one evaluation environment. At most three concurrent jobs => 15 simulators.
+CPU only; OMP/MKL/OpenBLAS threads are limited to one. No initial designed phase
+sequence; BEAT may adapt using training and development evidence. The shared
+PPO policy uses 128-wide layers and at most three phase heads; SAC uses a
+128-by-128 actor/critic. This small budget/architecture is not the full Craftax
+budget. Episode horizon is 300 control steps versus robosuite's native default
+1000; all methods terminate an episode early on native success. The planner is
+gpt-6-luna with reasoning effort max, replacing final Craftax's sol/xhigh.
+Discrete-action PQN has not been transferred to continuous actions.
+Training interaction budgets are matched, not optimizer-update counts. SAC uses
+train_freq=1, gradient_steps=-1 (one gradient update per new transition),
+learning_starts=10000, batch_size=256 and replay buffer capacity 100000. PPO
+uses 256 steps per environment per rollout, four epochs and batch_size=256.
+
+As in the final Craftax evaluation protocol: three independent training seeds;
+stochastic-policy development evaluation; checkpoint chosen by highest raw
+development success with the earliest checkpoint retained on ties; independent
+fresh-reset final test seeds and no test feedback to planning. Development uses
+32 episodes every 32768 training steps; final test uses 256 episodes per seed.
+Evaluation interactions are additional to the training budget and are recorded
+in events.jsonl/final_test.json as environment_steps. Development reset seeds
+are 70000000+10000*training_seed; fresh test seeds are 120000000+10000*training_seed.
+Every episode increments the evaluation seed by its episode index.
+
+Any entry replay/focus scheduling must be read from the run's final settings
+and planner decisions. If enabled, entries are actual reached simulator states,
+used only during training; final evaluation always uses native fresh resets.
+Root and first-leaf training also always use fresh native resets. Only later
+phases may replay naturally reached entries, retaining the elapsed episode clock.
+The lightweight focus queue graduates using measured training condition success
+(at least 8 episodes and rate >= 0.3) or a training allocation of budget/8, then
+returns to root. This differs from Craftax's conditional development evaluation;
+it must not be described as the identical conditional-evaluation protocol.
+
+Curves use only development frames measured in all three seeds, with sample
+standard deviation (ddof=1); no interpolation, missing-seed substitution, or
+invented zero. Final tables aggregate fresh-test success across all three seeds
+only. Incomplete groups display --. These are native success rates, not shaped
+reward or intermediate-phase completion. No claim of SOTA follows from the
+protocol alone. Run settings and event logs record the actual implemented controls.

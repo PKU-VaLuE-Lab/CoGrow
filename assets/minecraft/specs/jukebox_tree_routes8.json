@@ -1,0 +1,424 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "jukebox_tree_routes8_mixed_r2",
+  "max_steps": 3800,
+  "phases": [
+    {
+      "name": "inspect_nearby_chest",
+      "kind": "inspect_chest",
+      "item": "jukebox",
+      "count": 1,
+      "prompt": "inspect the nearby chest for a jukebox",
+      "timeout_steps": 100
+    },
+    {
+      "name": "equip_axe_for_carried_diamond_route",
+      "kind": "equip",
+      "item": "iron_axe",
+      "count": 1,
+      "prompt": "equip the iron axe",
+      "timeout_steps": 100
+    },
+    {
+      "name": "unpack_carried_diamond_block",
+      "kind": "craft",
+      "item": "diamond",
+      "count": 1,
+      "prompt": "craft diamonds from the diamond block",
+      "timeout_steps": 200
+    },
+    {
+      "name": "equip_axe_for_carried_block_route",
+      "kind": "equip",
+      "item": "iron_axe",
+      "count": 1,
+      "prompt": "equip the iron axe",
+      "timeout_steps": 100
+    },
+    {
+      "name": "equip_pickaxe_for_diamond_ore",
+      "kind": "equip",
+      "item": "iron_pickaxe",
+      "count": 1,
+      "prompt": "equip the iron pickaxe",
+      "timeout_steps": 100
+    },
+    {
+      "name": "mine_exposed_diamond_ore",
+      "kind": "mine",
+      "item": "diamond",
+      "count": 1,
+      "prompt": "mine diamond ore, break the diamond ore, collect the diamond",
+      "timeout_steps": 900
+    },
+    {
+      "name": "reequip_axe_after_diamond_ore",
+      "kind": "equip",
+      "item": "iron_axe",
+      "count": 1,
+      "prompt": "equip the iron axe",
+      "timeout_steps": 100
+    },
+    {
+      "name": "equip_pickaxe_for_diamond_block",
+      "kind": "equip",
+      "item": "iron_pickaxe",
+      "count": 1,
+      "prompt": "equip the iron pickaxe",
+      "timeout_steps": 100
+    },
+    {
+      "name": "mine_exposed_diamond_block",
+      "kind": "mine",
+      "item": "diamond_block",
+      "count": 1,
+      "prompt": "mine the diamond block, break the diamond block, collect the diamond block",
+      "timeout_steps": 900
+    },
+    {
+      "name": "unpack_mined_diamond_block",
+      "kind": "craft",
+      "item": "diamond",
+      "count": 1,
+      "prompt": "craft diamonds from the diamond block",
+      "timeout_steps": 200
+    },
+    {
+      "name": "reequip_axe_after_diamond_block",
+      "kind": "equip",
+      "item": "iron_axe",
+      "count": 1,
+      "prompt": "equip the iron axe",
+      "timeout_steps": 100
+    },
+    {
+      "name": "collect_first_oak_log",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "break oak log blocks, collect an oak log, pick up the oak log",
+      "timeout_steps": 1300
+    },
+    {
+      "name": "collect_nearby_second_oak_log",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 2,
+      "prompt": "break the remaining oak log block, collect oak logs, pick up oak logs",
+      "timeout_steps": 1000
+    },
+    {
+      "name": "search_for_second_oak_log",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 2,
+      "prompt": "find oak log blocks, go to oak logs, break oak logs, collect oak logs",
+      "timeout_steps": 1700
+    },
+    {
+      "name": "craft_eight_oak_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 8,
+      "prompt": "craft oak planks",
+      "timeout_steps": 200
+    },
+    {
+      "name": "craft_jukebox",
+      "kind": "craft",
+      "item": "jukebox",
+      "count": 1,
+      "prompt": "craft a jukebox",
+      "timeout_steps": 300
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "jukebox_root_r2",
+    "name": "obtain_jukebox",
+    "description": "Check the nearby chest, secure the observable diamond source, collect two physical oak logs with a fresh controller goal after the first log, and craft one jukebox.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_chest_leaf_r2",
+        "phase": "inspect_nearby_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "jukebox",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "diamond_in_inventory_branch_r2",
+        "name": "resolve_diamond_state",
+        "description": "Preserve carried-diamond routes and otherwise acquire a diamond from the carried block or nearby exposed source before gathering wood.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "diamond"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "equip_axe_carried_diamond_leaf_r2",
+            "phase": "equip_axe_for_carried_diamond_route",
+            "executor": {
+              "type": "script",
+              "skill": "equip",
+              "arguments": {
+                "item": "iron_axe",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "xor",
+            "node_id": "carried_diamond_block_branch_r2",
+            "name": "resolve_missing_diamond",
+            "description": "Unpack a carried diamond block or mine the guaranteed nearby exposed diamond source.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "diamond_block"
+                ],
+                "count": 1
+              }
+            },
+            "children": [
+              {
+                "type": "seqand",
+                "node_id": "carried_block_route_r2",
+                "name": "unpack_carried_block",
+                "description": "Convert the carried block and prepare the axe for oak collection.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "unpack_carried_block_leaf_r2",
+                    "phase": "unpack_carried_diamond_block",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "diamond",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "equip_axe_carried_block_leaf_r2",
+                    "phase": "equip_axe_for_carried_block_route",
+                    "executor": {
+                      "type": "script",
+                      "skill": "equip",
+                      "arguments": {
+                        "item": "iron_axe",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "xor",
+                "node_id": "physical_diamond_source_branch_r2",
+                "name": "choose_exposed_diamond_source",
+                "description": "Use measured nearby block state to distinguish exposed diamond ore from the exposed diamond block.",
+                "selector": {
+                  "type": "minestudio_condition",
+                  "condition": {
+                    "type": "block_in_range",
+                    "blocks": [
+                      "diamond_ore"
+                    ],
+                    "max_distance": 32
+                  }
+                },
+                "children": [
+                  {
+                    "type": "seqand",
+                    "node_id": "diamond_ore_route_r2",
+                    "name": "mine_exposed_ore",
+                    "description": "Mine the exposed ore while it is nearby, then restore the axe.",
+                    "children": [
+                      {
+                        "type": "phase",
+                        "node_id": "equip_pickaxe_ore_leaf_r2",
+                        "phase": "equip_pickaxe_for_diamond_ore",
+                        "executor": {
+                          "type": "script",
+                          "skill": "equip",
+                          "arguments": {
+                            "item": "iron_pickaxe",
+                            "count": 1
+                          }
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "mine_diamond_ore_leaf_r2",
+                        "phase": "mine_exposed_diamond_ore",
+                        "executor": {
+                          "type": "rl"
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "reequip_axe_ore_leaf_r2",
+                        "phase": "reequip_axe_after_diamond_ore",
+                        "executor": {
+                          "type": "script",
+                          "skill": "equip",
+                          "arguments": {
+                            "item": "iron_axe",
+                            "count": 1
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "seqand",
+                    "node_id": "diamond_block_route_r2",
+                    "name": "mine_exposed_block",
+                    "description": "Mine and unpack the exposed diamond block while it is nearby, then restore the axe.",
+                    "children": [
+                      {
+                        "type": "phase",
+                        "node_id": "equip_pickaxe_block_leaf_r2",
+                        "phase": "equip_pickaxe_for_diamond_block",
+                        "executor": {
+                          "type": "script",
+                          "skill": "equip",
+                          "arguments": {
+                            "item": "iron_pickaxe",
+                            "count": 1
+                          }
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "mine_diamond_block_leaf_r2",
+                        "phase": "mine_exposed_diamond_block",
+                        "executor": {
+                          "type": "rl"
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "unpack_mined_block_leaf_r2",
+                        "phase": "unpack_mined_diamond_block",
+                        "executor": {
+                          "type": "script",
+                          "skill": "craft",
+                          "arguments": {
+                            "item": "diamond",
+                            "count": 1
+                          }
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "reequip_axe_block_leaf_r2",
+                        "phase": "reequip_axe_after_diamond_block",
+                        "executor": {
+                          "type": "script",
+                          "skill": "equip",
+                          "arguments": {
+                            "item": "iron_axe",
+                            "count": 1
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "collect_first_oak_log_leaf_r2",
+        "phase": "collect_first_oak_log",
+        "executor": {
+          "type": "rl"
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "remaining_oak_source_branch_r2",
+        "name": "resolve_second_oak_log",
+        "description": "After the first verified oak log, continue locally when another oak block remains in measured range; otherwise sample a fresh search-focused oak behavior for the separated source.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_in_range",
+            "blocks": [
+              "oak_log"
+            ],
+            "max_distance": 32
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "collect_nearby_second_oak_leaf_r2",
+            "phase": "collect_nearby_second_oak_log",
+            "executor": {
+              "type": "rl"
+            }
+          },
+          {
+            "type": "phase",
+            "node_id": "search_second_oak_leaf_r2",
+            "phase": "search_for_second_oak_log",
+            "executor": {
+              "type": "rl"
+            }
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_oak_planks_leaf_r2",
+        "phase": "craft_eight_oak_planks",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "oak_planks",
+            "count": 8
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_jukebox_leaf_r2",
+        "phase": "craft_jukebox",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "jukebox",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Changed only the wood structure and conditioning. All reached diamond routes worked: exposed ore was mined in 35–52 steps, exposed blocks in 48–61 steps, and both carried blocks unpacked successfully. Every failure instead stalled on oak collection. Three failures generalized to birch logs despite needing oak, one carried-block episode obtained exactly one oak log and then made no further progress across two long attempts, and another collected no logs. The new prompts remove the broader tree wording and condition specifically on oak-log blocks. Collection is split at the observed one-log unmet precondition so obtaining the first log immediately completes a leaf and resamples the controller for the second. A measured block_in_range condition then distinguishes continuing on an available compact source from searching for a separated oak source. The shorter first and compact-source attempts preserve budget for a fresh search and the crafting scripts, while the separated-source leaf retains a longer allowance consistent with the successful 1764-step wood episode."
+}

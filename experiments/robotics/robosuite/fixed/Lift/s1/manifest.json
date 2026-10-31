@@ -1,0 +1,391 @@
+{
+  "status": "complete",
+  "task": "Lift",
+  "method": "fixed",
+  "seed": 1,
+  "frames": 524288,
+  "total_budget": 524288,
+  "seconds": 3667.30592699899,
+  "best_development_success": 0.09375,
+  "best_frame": 425984,
+  "planner_calls": 0,
+  "curriculum": {
+    "task": "Lift",
+    "revision": 0,
+    "focus_names": [
+      "root"
+    ],
+    "leaves": [
+      {
+        "name": "native_goal",
+        "success_condition": {
+          "type": "native_success"
+        },
+        "reward": {
+          "native": 1.0,
+          "reach": 0.0,
+          "grasp": 0.0,
+          "goal": 0.0,
+          "phase_bonus": 0.0
+        }
+      }
+    ]
+  },
+  "config": {
+    "learning_rate": 0.0002,
+    "gamma": 0.99,
+    "gae_lambda": 0.8,
+    "entropy_coef": 0.01,
+    "dense_reward_scale": 0.01,
+    "frontier_reset_probability": 0.9,
+    "frontier_replay_supported": true
+  },
+  "focus_queue": [
+    "root"
+  ],
+  "focus_index": 0,
+  "development_history": [
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9600,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.06526117281958492,
+        "grasp": 0.0,
+        "goal": 0.49923755332862735
+      },
+      "environment_steps": 9600,
+      "seed_start": 70010000,
+      "frames": 32768,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 1,
+      "success_rate": 0.03125,
+      "mean_episode_length": 299.28125,
+      "phase_frames": [
+        9577,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.11329795181747375,
+        "grasp": 0.0,
+        "goal": 0.5045719607429042
+      },
+      "environment_steps": 9577,
+      "seed_start": 70010000,
+      "frames": 65536,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9600,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.13186567910953953,
+        "grasp": 0.0009375,
+        "goal": 0.5018159679526061
+      },
+      "environment_steps": 9600,
+      "seed_start": 70010000,
+      "frames": 98304,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9600,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.18935845965434173,
+        "grasp": 0.0016666666666666668,
+        "goal": 0.5019994610843485
+      },
+      "environment_steps": 9600,
+      "seed_start": 70010000,
+      "frames": 131072,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 1,
+      "success_rate": 0.03125,
+      "mean_episode_length": 293.125,
+      "phase_frames": [
+        9380,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.20785122982276202,
+        "grasp": 0.00255863539445629,
+        "goal": 0.5066307970475074
+      },
+      "environment_steps": 9380,
+      "seed_start": 70010000,
+      "frames": 163840,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9600,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.254565928914663,
+        "grasp": 0.002395833333333333,
+        "goal": 0.5039574027511328
+      },
+      "environment_steps": 9600,
+      "seed_start": 70010000,
+      "frames": 196608,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9600,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.3117469428584181,
+        "grasp": 0.008020833333333333,
+        "goal": 0.5049610970800573
+      },
+      "environment_steps": 9600,
+      "seed_start": 70010000,
+      "frames": 229376,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9600,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.321440766594975,
+        "grasp": 0.0067708333333333336,
+        "goal": 0.5041917180391727
+      },
+      "environment_steps": 9600,
+      "seed_start": 70010000,
+      "frames": 262144,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 2,
+      "success_rate": 0.0625,
+      "mean_episode_length": 286.375,
+      "phase_frames": [
+        9164,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.3714648207422322,
+        "grasp": 0.01571366215626364,
+        "goal": 0.5047231631854519
+      },
+      "environment_steps": 9164,
+      "seed_start": 70010000,
+      "frames": 294912,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 2,
+      "success_rate": 0.0625,
+      "mean_episode_length": 289.875,
+      "phase_frames": [
+        9276,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.42171521583965177,
+        "grasp": 0.014877102199223804,
+        "goal": 0.50265843726165
+      },
+      "environment_steps": 9276,
+      "seed_start": 70010000,
+      "frames": 327680,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 1,
+      "success_rate": 0.03125,
+      "mean_episode_length": 298.5625,
+      "phase_frames": [
+        9554,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.4836546540829608,
+        "grasp": 0.01737492149884865,
+        "goal": 0.49816070220440545
+      },
+      "environment_steps": 9554,
+      "seed_start": 70010000,
+      "frames": 360448,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 1,
+      "success_rate": 0.03125,
+      "mean_episode_length": 291.40625,
+      "phase_frames": [
+        9325,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.498532579220191,
+        "grasp": 0.021340482573726543,
+        "goal": 0.4990486580001034
+      },
+      "environment_steps": 9325,
+      "seed_start": 70010000,
+      "frames": 393216,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 3,
+      "success_rate": 0.09375,
+      "mean_episode_length": 280.84375,
+      "phase_frames": [
+        8987,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.5204431541520085,
+        "grasp": 0.030154667853566262,
+        "goal": 0.4986145485298296
+      },
+      "environment_steps": 8987,
+      "seed_start": 70010000,
+      "frames": 425984,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 1,
+      "success_rate": 0.03125,
+      "mean_episode_length": 298.09375,
+      "phase_frames": [
+        9539,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.4970320579142986,
+        "grasp": 0.02715169304958591,
+        "goal": 0.486326542473841
+      },
+      "environment_steps": 9539,
+      "seed_start": 70010000,
+      "frames": 458752,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 3,
+      "success_rate": 0.09375,
+      "mean_episode_length": 282.59375,
+      "phase_frames": [
+        9043,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.5444323059469586,
+        "grasp": 0.04633418113457923,
+        "goal": 0.4875140332230263
+      },
+      "environment_steps": 9043,
+      "seed_start": 70010000,
+      "frames": 491520,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9600,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.5461629097506059,
+        "grasp": 0.066875,
+        "goal": 0.48961899608868825
+      },
+      "environment_steps": 9600,
+      "seed_start": 70010000,
+      "frames": 524288,
+      "revision": 0
+    }
+  ],
+  "decisions": [],
+  "final_test": {
+    "episodes": 256,
+    "successes": 12,
+    "success_rate": 0.046875,
+    "mean_episode_length": 290.20703125,
+    "phase_frames": [
+      74293,
+      0,
+      0
+    ],
+    "mean_metrics": {
+      "reach": 0.5114592884412141,
+      "grasp": 0.02809147564373494,
+      "goal": 0.4927347345582109
+    },
+    "environment_steps": 74293,
+    "seed_start": 120010000,
+    "selected_frame": 425984,
+    "selected_development_success": 0.09375,
+    "selection": "max raw development success; earliest on ties"
+  }
+}

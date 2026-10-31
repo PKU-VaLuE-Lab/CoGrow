@@ -1,0 +1,11 @@
+# Evidenced historical versions only, not a complete dependency lockfile.
+# Source: provenance/v2_environment.json, captured 2026-10-19.
+# Historical Python runtime: 3.11.15. Use a separate environment.
+# Craftax installed metadata was 1.6.1; source revision follows THIRD_PARTY.md.
+# CUDA plugin/runtime and transitive dependency versions were not captured here.
+# Install an appropriate JAX 0.6.1 GPU stack separately for training.
+jax==0.6.1
+jaxlib==0.6.1
+flax==0.10.6
+optax==0.2.5
+git+https://github.com/MichaelTMatthews/Craftax.git@c3c2e0d038c4e641f9481320c158f457f30c28f3

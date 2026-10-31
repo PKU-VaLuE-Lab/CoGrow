@@ -1,0 +1,167 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "fishing_rod_tree_combat8_mixed_r2",
+  "max_steps": 3600,
+  "phases": [
+    {
+      "name": "inspect_nearby_chest",
+      "kind": "inspect_chest",
+      "item": "string",
+      "count": 1,
+      "prompt": "inspect the nearby chest for string",
+      "timeout_steps": 120
+    },
+    {
+      "name": "cut_cobwebs_for_string",
+      "kind": "mine",
+      "item": "string",
+      "count": 2,
+      "prompt": "cut cobwebs",
+      "timeout_steps": 1500
+    },
+    {
+      "name": "kill_spiders_for_string",
+      "kind": "mine",
+      "item": "string",
+      "count": 2,
+      "prompt": "kill spiders",
+      "timeout_steps": 1800
+    },
+    {
+      "name": "collect_spruce_log",
+      "kind": "mine",
+      "item": "spruce_log",
+      "count": 1,
+      "prompt": "chop down the spruce tree, gather spruce wood, pick up spruce logs",
+      "timeout_steps": 1200
+    },
+    {
+      "name": "craft_spruce_planks",
+      "kind": "craft",
+      "item": "spruce_planks",
+      "count": 4,
+      "prompt": "craft spruce planks",
+      "timeout_steps": 300
+    },
+    {
+      "name": "craft_sticks",
+      "kind": "craft",
+      "item": "stick",
+      "count": 4,
+      "prompt": "craft sticks",
+      "timeout_steps": 300
+    },
+    {
+      "name": "craft_fishing_rod",
+      "kind": "craft",
+      "item": "fishing_rod",
+      "count": 1,
+      "prompt": "craft a fishing rod",
+      "timeout_steps": 300
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "fishing_rod_sequence_r2",
+    "name": "obtain_fishing_rod",
+    "description": "Check the nearby chest, collect missing string from the observable source, gather the available tree log, and craft the fishing rod.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_chest_leaf_r2",
+        "phase": "inspect_nearby_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "string",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "string_source_branch_r2",
+        "name": "select_string_source",
+        "description": "Use cobwebs when they are in range; otherwise obtain string by killing spiders. The selected producer is skipped when two string are already held.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_in_range",
+            "blocks": [
+              "cobweb"
+            ],
+            "max_distance": 32
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "cobweb_string_leaf_r2",
+            "phase": "cut_cobwebs_for_string",
+            "executor": {
+              "type": "rl"
+            }
+          },
+          {
+            "type": "phase",
+            "node_id": "spider_string_leaf_r2",
+            "phase": "kill_spiders_for_string",
+            "executor": {
+              "type": "rl"
+            }
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "spruce_log_leaf_r2",
+        "phase": "collect_spruce_log",
+        "executor": {
+          "type": "rl"
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "spruce_planks_leaf_r2",
+        "phase": "craft_spruce_planks",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "spruce_planks",
+            "count": 4
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "sticks_leaf_r2",
+        "phase": "craft_sticks",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "stick",
+            "count": 4
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "fishing_rod_leaf_r2",
+        "phase": "craft_fishing_rod",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "fishing_rod",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "The chest-first route is preserved because both chest episodes obtained two string in 48 steps. The oak-specific producer failed in every applicable episode across repeated 1200-step attempts, while every observation exposed spruce_log and two episodes actually collected spruce logs. The wood route is therefore aligned with the measured block and inventory state and uses spruce planks, which remain valid stick ingredients. The cobweb controller twice ignored its target, including one episode that killed sheep and collected wool and mutton, so its instruction is reduced to the exact supported behavior 'cut cobwebs'. The spider instruction is likewise reduced to the supported candidate behavior 'kill spiders'. Absolute string count remains two and the successful GUI crafting structure is retained."
+}

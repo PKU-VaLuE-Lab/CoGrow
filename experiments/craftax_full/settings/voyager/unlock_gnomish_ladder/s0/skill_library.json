@@ -1,0 +1,137 @@
+{
+  "created_at_frames": 0,
+  "events": [
+    {
+      "action": "initialized",
+      "actual_frames": 0,
+      "added_skill_ids": [],
+      "boundary_frames": 0,
+      "event": "initialized",
+      "reason": "bootstrap frozen scalar snapshot",
+      "retrieved_skill_ids": []
+    }
+  ],
+  "format": "voyager_craftax_typed_skill_library_v2",
+  "immutable_final_goal": {
+    "conditions": [
+      {
+        "level": 1,
+        "type": "player_level_equals"
+      },
+      {
+        "kills": 8,
+        "type": "current_level_kills_at_least"
+      }
+    ],
+    "type": "all"
+  },
+  "immutable_final_goal_sha256": "0b5c785ce1c703b97e269d1ad6c6721967c24578ba167d6e4b1a0a7c513c81bd",
+  "initial_records_sha256": "7896b271302412bc991e9a70063fac0108cdc2bfae68228045c62bf982ff9168",
+  "initial_skill_ids": [
+    "bootstrap_00_prepare_stone_sword_in_dungeon",
+    "bootstrap_01_unlock_gnomish_ladder"
+  ],
+  "records": [
+    {
+      "created_at_frames": 0,
+      "description": "Fixed typed bootstrap card: prepare_stone_sword_in_dungeon.",
+      "id": "bootstrap_00_prepare_stone_sword_in_dungeon",
+      "kind": "phase_policy_v1",
+      "provenance": {
+        "source": "typed_bootstrap"
+      },
+      "record_sha256": "26302dc750d365ef5baa2a1943cd54c530242d5d4eb55b9aa4a3c8bb81e36338",
+      "tags": [
+        "bootstrap",
+        "prepare",
+        "stone",
+        "sword",
+        "dungeon"
+      ],
+      "terminal": false,
+      "trainer_skill": {
+        "name": "prepare_stone_sword_in_dungeon",
+        "reward": {
+          "achievements": [
+            "ENTER_DUNGEON",
+            "MAKE_STONE_SWORD"
+          ],
+          "dense_blocks": [
+            "TREE",
+            "STONE",
+            "CRAFTING_TABLE"
+          ],
+          "dense_items": [],
+          "progress": {
+            "field": "sword",
+            "target": 2,
+            "type": "tool"
+          }
+        },
+        "success_condition": {
+          "conditions": [
+            {
+              "level": 1,
+              "type": "player_level_equals"
+            },
+            {
+              "tier": 2,
+              "tool": "sword",
+              "type": "tool_tier_at_least"
+            }
+          ],
+          "type": "all"
+        }
+      }
+    },
+    {
+      "created_at_frames": 0,
+      "description": "Fixed typed bootstrap card: unlock_gnomish_ladder.",
+      "id": "bootstrap_01_unlock_gnomish_ladder",
+      "kind": "phase_policy_v1",
+      "provenance": {
+        "source": "typed_bootstrap"
+      },
+      "record_sha256": "00f572afb6844b1459df12ab0bc354a394565943f8ca03ee35c0fed73a172d39",
+      "tags": [
+        "bootstrap",
+        "unlock",
+        "gnomish",
+        "ladder"
+      ],
+      "terminal": true,
+      "trainer_skill": {
+        "name": "unlock_gnomish_ladder",
+        "reward": {
+          "achievements": [
+            "DEFEAT_ORC_SOLIDER",
+            "DEFEAT_ORC_MAGE"
+          ],
+          "dense_blocks": [],
+          "dense_items": [
+            "LADDER_DOWN"
+          ],
+          "progress": {
+            "target": 8,
+            "type": "current_level_kills"
+          }
+        },
+        "success_condition": {
+          "conditions": [
+            {
+              "level": 1,
+              "type": "player_level_equals"
+            },
+            {
+              "kills": 8,
+              "type": "current_level_kills_at_least"
+            }
+          ],
+          "type": "all"
+        }
+      }
+    }
+  ],
+  "schema_version": 2,
+  "task": "unlock_gnomish_ladder"
+}

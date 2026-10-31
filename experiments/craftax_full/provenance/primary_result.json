@@ -1,0 +1,37 @@
+{
+  "updated_at": "2026-10-27T03:30:44.111488+00:00",
+  "reporting_budget": 800000000,
+  "report_directory": "runs/selected_craftax_3seed_20261020/retained_800M",
+  "png": "runs/selected_craftax_3seed_20261020/learning_curves_selected_800M.png",
+  "previous_1B_report": "runs/selected_craftax_3seed_20261020/archived_1B_20261023",
+  "reason": "User retained 800M results after identifying the continuation discontinuity.",
+  "csv": "runs/selected_craftax_3seed_20261020/final_test_summary_800M.csv",
+  "curve_data": "runs/selected_craftax_3seed_20261020/learning_curves_800M.csv",
+  "status": "complete",
+  "curve_task_seeds": 96,
+  "heldout_tests_complete": 96,
+  "heldout_tests_expected": 96,
+  "selection_counts": {
+    "reused": 73,
+    "rerun_evaluated": 8,
+    "evaluated": 15
+  },
+  "missing_tests": "runs/selected_craftax_3seed_20261020/missing_final_tests_800M.csv",
+  "pdf": "runs/selected_craftax_3seed_20261020/learning_curves_selected_800M.pdf",
+  "figure_layout": [
+    1,
+    4
+  ],
+  "x_axis_max_frames": 800000000,
+  "repair_directory": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024",
+  "pending_rerun_trajectories": 0,
+  "table": "runs/selected_craftax_3seed_20261020/retained_800M/table_craftax_800M.tex",
+  "completed_rerun_trajectories": 5,
+  "presentation_png": "runs/selected_craftax_3seed_20261020/figures_800M_complete_20261026/craftax_800M_3seeds.png",
+  "presentation_pdf": "runs/selected_craftax_3seed_20261020/figures_800M_complete_20261026/craftax_800M_3seeds.pdf",
+  "presentation_directory": "runs/selected_craftax_3seed_20261020/figures_800M_complete_20261026",
+  "pending_scalar_diamond_reruns": 0,
+  "scalar_diamond_rerun": "runs/selected_craftax_3seed_20261020/scalar_diamond_corrected_20261026",
+  "scalar_diamond_audit": "runs/selected_craftax_3seed_20261020/scalar_diamond_audit_20261026/audit.json",
+  "completed_scalar_diamond_reruns": 3
+}

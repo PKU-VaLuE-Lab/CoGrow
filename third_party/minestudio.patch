@@ -1,0 +1,235 @@
+diff --git a/minestudio/simulator/entry.py b/minestudio/simulator/entry.py
+index cd23975e..a9630960 100644
+--- a/minestudio/simulator/entry.py
++++ b/minestudio/simulator/entry.py
+@@ -140,6 +140,7 @@ class MinecraftSim(gymnasium.Env):
+         self.num_empty_frames = num_empty_frames
+         self.callbacks = callbacks
+         self.callback_messages = set() # record messages from callbacks, for example the help messages
++        preferred_port = kwargs.get("preferred_port")
+         
+         self.env = HumanSurvival(
+             fov_range = [70, 70],
+@@ -151,7 +152,7 @@ class MinecraftSim(gymnasium.Env):
+             inventory = inventory,
+             preferred_spawn_biome = preferred_spawn_biome, 
+             load_filename=restore_checkpoint_path,   # 透传
+-        ).make(load_filename=restore_checkpoint_path)
++        ).make(load_filename=restore_checkpoint_path, preferred_port=preferred_port)
+ 
+         if self.env.seed is not None:
+             self.env.seed(seed)
+@@ -364,4 +365,4 @@ if __name__ == '__main__':
+     for i in range(100):
+         action = sim.action_space.sample()
+         obs, reward, terminated, truncated, info = sim.step(action)
+-    sim.close()
+\ No newline at end of file
++    sim.close()
+diff --git a/minestudio/simulator/minerl/env/_multiagent.py b/minestudio/simulator/minerl/env/_multiagent.py
+index a8439826..41f68bbf 100644
+--- a/minestudio/simulator/minerl/env/_multiagent.py
++++ b/minestudio/simulator/minerl/env/_multiagent.py
+@@ -26,7 +26,7 @@ import cv2
+ from minestudio.simulator.minerl.herobraine.env_spec import EnvSpec
+ from typing import Any, Callable, Dict, List, Optional, Tuple
+ 
+-MAX_RESETTING_ENV_COUNT = max(4, os.cpu_count() // 12) if os.cpu_count() is not None else 20
++MAX_RESETTING_ENV_COUNT = int(os.environ.get("MINESTUDIO_MAX_RESETTING_ENV_COUNT") or (max(4, os.cpu_count() // 12) if os.cpu_count() is not None else 20))
+ 
+ NS = "{http://ProjectMalmo.microsoft.com}"
+ STEP_OPTIONS = 0
+@@ -75,7 +75,8 @@ class _MultiAgentEnv(gym.Env):
+                  verbose: bool = False,
+                  _xml_mutator_to_be_deprecated: Optional[Callable] = None,
+                  refresh_instances_every: Optional[int] = None,
+-                 load_filename: Optional[str] = None
++                 load_filename: Optional[str] = None,
++                 preferred_port: Optional[int] = None,
+                  ):
+         """
+         Constructor of MineRLEnv.
+@@ -91,6 +92,7 @@ class _MultiAgentEnv(gym.Env):
+         self.task = env_spec
+         self.instances = instances if instances is not None else []  # type: List[MinecraftInstance]
+         self.load_filename = load_filename
++        self.preferred_port = preferred_port
+ 
+         # TO DEPRECATE (FOR ENV_SPECS)
+ 
+@@ -579,8 +581,9 @@ class _MultiAgentEnv(gym.Env):
+         instance_futures = []
+         if num_instances_to_start > 0:
+             with ThreadPoolExecutor(max_workers=num_instances_to_start) as tpe:
+-                for _ in range(num_instances_to_start):
+-                    instance_futures.append(tpe.submit(self._get_new_instance))
++                for index in range(num_instances_to_start):
++                    preferred_port = None if self.preferred_port is None else int(self.preferred_port) + index
++                    instance_futures.append(tpe.submit(self._get_new_instance, preferred_port=preferred_port))
+             self.instances.extend([f.result() for f in instance_futures])
+             self.instances = self.instances[:self.task.agent_count]
+         # self.instances = [self._get_new_instance(port=12000)]
+@@ -589,7 +592,8 @@ class _MultiAgentEnv(gym.Env):
+         if self._refresh_inst_every is not None and self._inst_setup_cntr % self._refresh_inst_every == 0:
+             for i in reversed(range(num_old_instances)):
+                 self.instances[i].kill()
+-                self.instances[i] = self._get_new_instance(instance_id=self.instances[i].instance_id)
++                preferred_port = None if self.preferred_port is None else int(self.preferred_port) + i
++                self.instances[i] = self._get_new_instance(instance_id=self.instances[i].instance_id, preferred_port=preferred_port)
+         self._inst_setup_cntr += 1
+ 
+         # Now let's clean and establish new socket connections.
+@@ -849,7 +853,7 @@ class _MultiAgentEnv(gym.Env):
+     #         instance = InstanceManager.add_existing_instance(port)
+     #     else:
+     #         instance = InstanceManager.get_instance(os.getpid(), instance_id=instance_id)
+-    def _get_new_instance(self, port=None, instance_id=None):
++    def _get_new_instance(self, port=None, instance_id=None, preferred_port=None):
+         if port is not None:
+             instance = InstanceManager.add_existing_instance(
+                 port,
+@@ -859,6 +863,7 @@ class _MultiAgentEnv(gym.Env):
+             instance = InstanceManager.get_instance(
+                 os.getpid(),
+                 instance_id=instance_id,
++                preferred_port=preferred_port,
+                 load_filename=self.load_filename,
+             )
+             
+diff --git a/minestudio/simulator/minerl/env/launchClient.sh b/minestudio/simulator/minerl/env/launchClient.sh
+index a7c74905..b9088801 100755
+--- a/minestudio/simulator/minerl/env/launchClient.sh
++++ b/minestudio/simulator/minerl/env/launchClient.sh
+@@ -3,7 +3,7 @@
+ replaceable=0
+ port=0
+ seed="NONE"
+-maxMem="2G"
++maxMem="${MINESTUDIO_MAX_MEM:-2G}"
+ device="egl"
+ fatjar=build/libs/mcprec-6.13.jar
+ 
+@@ -45,4 +45,3 @@ else
+ fi
+ 
+ [ $replaceable -gt 0 ]
+-
+diff --git a/minestudio/simulator/minerl/env/malmo.py b/minestudio/simulator/minerl/env/malmo.py
+index 47e5192c..152ac485 100644
+--- a/minestudio/simulator/minerl/env/malmo.py
++++ b/minestudio/simulator/minerl/env/malmo.py
+@@ -175,7 +175,7 @@ class InstanceManager:
+             raise TypeError("Seed type {} does not support getting next seed".format(cls._seed_type))
+ 
+     @classmethod
+-    def get_instance(cls, pid, instance_id=None, load_filename=None):
++    def get_instance(cls, pid, instance_id=None, load_filename=None, preferred_port=None):
+         """
+         Gets an instance from the instance manager. This method is a context manager
+         and therefore when the context is entered the method yields a InstanceManager.Instance
+@@ -188,7 +188,7 @@ class InstanceManager:
+             RuntimeError: No available instances or the maximum number of allocated instances reached.
+             RuntimeError: No available instances and automatic allocation of instances is off.
+         """
+-        if not instance_id:
++        if not instance_id and preferred_port is None:
+             # Find an available instance.
+             for inst in cls._instance_pool:
+                 if not inst.locked:
+@@ -221,7 +221,8 @@ class InstanceManager:
+                 print(_result.stderr)
+                 raise Exception("An error occured in gpu_utils.py.")
+ 
+-            inst = MinecraftInstance(port=cls._get_valid_port(), minecraft_dir=cls.MINECRAFT_DIR, instance_id=instance_id, working_dir=base_dir, device=device, load_filename=load_filename,)
++            port = int(preferred_port) if preferred_port is not None else cls._get_valid_port()
++            inst = MinecraftInstance(port=port, minecraft_dir=cls.MINECRAFT_DIR, instance_id=instance_id, working_dir=base_dir, device=device, load_filename=load_filename,)
+ 
+             cls._instance_pool.append(inst)
+             inst._acquire_lock(pid)
+@@ -441,38 +442,45 @@ class MinecraftInstance(object):
+             client_ready = False
+             server_ready = False
+ 
+-            while True:
+-                mine_log_encoding = locale.getpreferredencoding(False)
+-                line = self.minecraft_process.stdout.readline().decode(mine_log_encoding)
+-
+-                # Check for failures and print useful messages!
+-                _check_for_launch_errors(line)
+-
+-                if not line:
+-                    # IF THERE WAS AN ERROR STARTING THE MC PROCESS
+-                    # Print the whole logs!
+-                    error_str = ""
+-                    for l in lines:
+-                        spline = "\n".join(l.split("\n")[:-1])
+-                        self._logger.error(spline)
+-                        error_str += spline + "\n"
+-                    # Throw an exception!
+-                    raise EOFError(
+-                        error_str + "\n\nMinecraft process finished unexpectedly. There was an error with Malmo.")
+-
+-                lines.append(line)
+-                self._log_heuristic("\n".join(line.split("\n")[:-1]))
+-
+-                MALMOENVPORTSTR = "***** Start MalmoEnvServer on port "
+-                port_received = MALMOENVPORTSTR in line
+-                if port_received:
+-                    self._port = int(line.split(MALMOENVPORTSTR)[-1].strip())
+-
+-                client_ready = "CLIENT enter state: DORMANT" in line
+-                server_ready = "SERVER enter state: DORMANT" in line
+-
+-                if client_ready:
+-                    break
++            try:
++                while True:
++                    mine_log_encoding = locale.getpreferredencoding(False)
++                    line = self.minecraft_process.stdout.readline().decode(mine_log_encoding)
++
++                    # Check for failures and print useful messages!
++                    _check_for_launch_errors(line)
++
++                    if not line:
++                        # IF THERE WAS AN ERROR STARTING THE MC PROCESS
++                        # Print the whole logs!
++                        error_str = ""
++                        for l in lines:
++                            spline = "\n".join(l.split("\n")[:-1])
++                            self._logger.error(spline)
++                            error_str += spline + "\n"
++                        # Throw an exception!
++                        raise EOFError(
++                            error_str + "\n\nMinecraft process finished unexpectedly. There was an error with Malmo.")
++
++                    lines.append(line)
++                    self._log_heuristic("\n".join(line.split("\n")[:-1]))
++
++                    MALMOENVPORTSTR = "***** Start MalmoEnvServer on port "
++                    port_received = MALMOENVPORTSTR in line
++                    if port_received:
++                        self._port = int(line.split(MALMOENVPORTSTR)[-1].strip())
++
++                    client_ready = "CLIENT enter state: DORMANT" in line
++                    server_ready = "SERVER enter state: DORMANT" in line
++
++                    if client_ready:
++                        break
++            except Exception:
++                database_manager.check_instance(self.instance_record.uuid, force_remove=True)
++                if self in InstanceManager._instance_pool:
++                    InstanceManager._instance_pool.remove(self)
++                    self.release_lock()
++                raise
+ 
+             if not self.port:
+                 raise RuntimeError(
+@@ -732,6 +740,8 @@ class MinecraftInstance(object):
+ 
+ 
+ def _check_for_launch_errors(line):
++    if "BindException" in line or "Address already in use" in line:
++        raise RuntimeError(line.strip())
+     if "at org.lwjgl.opengl.Display.<clinit>" in line:
+         raise RuntimeError(
+             "ERROR! MineRL could not detect an X Server, Monitor, or Virtual Monitor! "

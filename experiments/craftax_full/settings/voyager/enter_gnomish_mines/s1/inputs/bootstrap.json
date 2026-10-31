@@ -1,0 +1,15 @@
+{
+  "immutable_final_goal": {
+    "level": 2,
+    "type": "player_level_at_least"
+  },
+  "initial_skill_ids": [
+    "bootstrap_00_prepare_stone_sword_in_dungeon",
+    "bootstrap_01_enter_gnomish_mines"
+  ],
+  "library": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_gnomish_mines/s1/skill_library.json",
+  "method": "voyager-craftax",
+  "planner_interval_frames": 50000000,
+  "policy_text_interface": "none",
+  "task": "enter_gnomish_mines"
+}

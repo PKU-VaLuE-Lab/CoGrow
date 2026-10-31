@@ -1,0 +1,11 @@
+numpy==1.26.4
+torch==2.5.0
+stable-baselines3==2.3.2
+gymnasium==0.28.1
+pybullet
+dm-env
+absl-py
+gin-config
+gym==0.23.1
+scipy
+opencv-python-headless<4.12

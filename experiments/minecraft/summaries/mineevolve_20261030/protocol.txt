@@ -1,0 +1,44 @@
+MineEvolve frozen shared-controller extension, 2026-10-30
+
+Run directory: Minecraft/outputs/mineevolve_20261030
+Main table: Minecraft/paper/table/minecraft_main_table_u00_u25.tex
+This is an explicit adaptation, not a reproduction of the published score.
+Reference: https://arxiv.org/abs/2603.13131v3
+Official implementation: https://github.com/xzw-ustc/MC-MineEvolve
+
+Use the same 30 tasks, shared STEVE-1 weights, GUI actions, task horizons and
+32-case evaluation recipe as the 2026-10-29 extension. The six representative
+main-table tasks are scheduled first. Each task gets 4 initial and 4 candidate
+development episodes on identical development cases, then one frozen artifact
+is evaluated on 32 test cases. Total: 240 development + 960 test episodes.
+Development seeds use +9,000,000 and test seeds use +3,000,000. No test outcomes
+are sent to compilation, induction or repair. Formal evaluation makes zero
+high-level LLM calls; its precompiled memory retrieval and repairs remain active.
+The planner is gpt-6-luna with max reasoning. Initial planning, knowledge induction
+and suffix repair are separately recorded. Structural corrections concern only
+invalid interfaces, never selection using test success rates.
+
+The adaptation retains typed execution monitoring, successful-skill and failed-
+execution remedy memories, evidence-based curation, retrieval with a fixed budget,
+and repair that preserves successful plan prefixes. Knowledge induction and new
+LLM-generated repairs happen only in development. Original online knowledge
+creation and arbitrary online plan regeneration are outside this adaptation.
+The candidate is retained only if paired development success does not decrease;
+on ties, it must not use more total frames. Otherwise keep the initial agent.
+
+As in the earlier extension, the historical world snapshots were unavailable.
+The retained code regenerates the same nominal initializations and seeds; no
+byte-identical world/action randomness is claimed. Historical table planners
+used GPT-5.6, whereas these new methods use Luna. Keep these limitations visible.
+Task means are successes/32; tier and overall means are task macro-averages.
+Only complete 32-episode cells are inserted. Existing rows remain unchanged.
+
+Use the existing systemd supervisor and shared pool, with at most 16 Minecraft
+processes in total. Start this extension after the previous evaluation service
+has exited and its children have been reaped. The stopped old continuation
+watcher must not launch a competing 16-worker job. The launcher checks for stale
+reset slots owned by dead processes, and the supervisor owns and reaps its Java,
+worker and Xvfb descendants. Inspect resources.jsonl and actual process state.
+
+Command after the old service exits:
+  bash Minecraft/start_recent_baselines.sh --output /nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030 --methods mineevolve_frozen --workers 16 --task-workers 4

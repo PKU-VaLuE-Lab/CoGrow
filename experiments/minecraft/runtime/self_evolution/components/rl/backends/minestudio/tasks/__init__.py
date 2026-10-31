@@ -1,0 +1,1 @@
+"""MineStudio dynamic curriculum task."""

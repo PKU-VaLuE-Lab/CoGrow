@@ -1,0 +1,302 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "shield_tree_routes8_mixed_r2",
+  "max_steps": 3600,
+  "phases": [
+    {
+      "name": "check_nearby_chest_for_shield",
+      "kind": "inspect_chest",
+      "item": "shield",
+      "count": 1,
+      "prompt": "inspect the nearby chest for a shield",
+      "timeout_steps": 120
+    },
+    {
+      "name": "obtain_ingot_from_initial_metal",
+      "kind": "craft",
+      "item": "iron_ingot",
+      "count": 1,
+      "prompt": "craft an iron ingot",
+      "timeout_steps": 240
+    },
+    {
+      "name": "equip_pickaxe_for_ore_smelting",
+      "kind": "equip",
+      "item": "iron_pickaxe",
+      "count": 1,
+      "prompt": "equip the iron pickaxe",
+      "timeout_steps": 120
+    },
+    {
+      "name": "smelt_initial_iron_ore",
+      "kind": "smelt",
+      "item": "iron_ingot",
+      "count": 1,
+      "prompt": "smelt an iron ingot",
+      "timeout_steps": 480
+    },
+    {
+      "name": "equip_pickaxe_for_exposed_block",
+      "kind": "equip",
+      "item": "iron_pickaxe",
+      "count": 1,
+      "prompt": "equip the iron pickaxe",
+      "timeout_steps": 120
+    },
+    {
+      "name": "collect_exposed_iron_block",
+      "kind": "mine",
+      "item": "iron_block",
+      "count": 1,
+      "prompt": "mine the iron block, break the iron block, collect the iron block, pick up the iron block",
+      "timeout_steps": 1000
+    },
+    {
+      "name": "craft_ingot_from_collected_block",
+      "kind": "craft",
+      "item": "iron_ingot",
+      "count": 1,
+      "prompt": "craft an iron ingot",
+      "timeout_steps": 240
+    },
+    {
+      "name": "equip_axe_for_oak_logs",
+      "kind": "equip",
+      "item": "iron_axe",
+      "count": 1,
+      "prompt": "equip the iron axe",
+      "timeout_steps": 120
+    },
+    {
+      "name": "collect_two_oak_logs",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 2,
+      "prompt": "chop down the tree, gather oak logs, pick up oak logs, break tree",
+      "timeout_steps": 1300
+    },
+    {
+      "name": "craft_shield_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 6,
+      "prompt": "craft oak planks",
+      "timeout_steps": 240
+    },
+    {
+      "name": "craft_final_shield",
+      "kind": "craft",
+      "item": "shield",
+      "count": 1,
+      "prompt": "craft a shield",
+      "timeout_steps": 360
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "shield_root_v2",
+    "name": "obtain_shield",
+    "description": "Check the nearby container, resolve the observable iron state with the appropriate selected tool, collect two physical oak logs, and craft the shield.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "chest_check_leaf_v2",
+        "phase": "check_nearby_chest_for_shield",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "shield",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "held_metal_branch_v2",
+        "name": "resolve_held_metal",
+        "description": "Use held ingot or block material directly; otherwise distinguish held ore from the exposed iron-block start.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "iron_ingot"
+                ],
+                "count": 1
+              },
+              {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "iron_block"
+                ],
+                "count": 1
+              }
+            ]
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "initial_metal_craft_leaf_v2",
+            "phase": "obtain_ingot_from_initial_metal",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "iron_ingot",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "xor",
+            "node_id": "ore_branch_v2",
+            "name": "resolve_unheld_iron",
+            "description": "Smelt held ore with the pickaxe selected for furnace recovery, or mine and convert the exposed iron block.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "iron_ore"
+                ],
+                "count": 1
+              }
+            },
+            "children": [
+              {
+                "type": "seqand",
+                "node_id": "ore_smelt_route_v2",
+                "name": "smelt_held_ore",
+                "description": "Select the pickaxe so the furnace can be recovered after smelting, then produce the ingot.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "ore_pickaxe_equip_leaf_v2",
+                    "phase": "equip_pickaxe_for_ore_smelting",
+                    "executor": {
+                      "type": "script",
+                      "skill": "equip",
+                      "arguments": {
+                        "item": "iron_pickaxe",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "ore_smelt_leaf_v2",
+                    "phase": "smelt_initial_iron_ore",
+                    "executor": {
+                      "type": "script",
+                      "skill": "smelt",
+                      "arguments": {
+                        "item": "iron_ingot",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "seqand",
+                "node_id": "exposed_block_route_v2",
+                "name": "collect_and_convert_exposed_block",
+                "description": "Select the pickaxe, collect the exposed iron block, and convert it to ingots.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "block_pickaxe_equip_leaf_v2",
+                    "phase": "equip_pickaxe_for_exposed_block",
+                    "executor": {
+                      "type": "script",
+                      "skill": "equip",
+                      "arguments": {
+                        "item": "iron_pickaxe",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "iron_block_mine_leaf_v2",
+                    "phase": "collect_exposed_iron_block",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "collected_block_craft_leaf_v2",
+                    "phase": "craft_ingot_from_collected_block",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "iron_ingot",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "oak_axe_equip_leaf_v2",
+        "phase": "equip_axe_for_oak_logs",
+        "executor": {
+          "type": "script",
+          "skill": "equip",
+          "arguments": {
+            "item": "iron_axe",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "oak_log_leaf_v2",
+        "phase": "collect_two_oak_logs",
+        "executor": {
+          "type": "rl"
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "plank_craft_leaf_v2",
+        "phase": "craft_shield_planks",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "oak_planks",
+            "count": 6
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "shield_craft_leaf_v2",
+        "phase": "craft_final_shield",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "shield",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Preserve the successful held-ingot/block routing, oak instruction, quantities, and GUI crafting leaves. The two ore episodes both produced the ingot but failed identically while recovering the furnace, which requires a pickaxe; the exposed-block episodes likewise repeatedly dug dirt or stone without collecting the visible iron block while the initially selected tool was the iron axe. Add supported equip leaves before both pickaxe-dependent routes, then restore the axe before real tree collection. Strengthen only the failing iron-block MineCLIP condition with related phrases describing the same observable behavior and allow 1000 steps, while retaining the 1300-step oak retry interval that produced three observed successes, including one difficult route after fresh retries."
+}

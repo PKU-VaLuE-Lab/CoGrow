@@ -1,0 +1,19 @@
+{
+  "format": "craftax_weak_achievement_prior_v1",
+  "name": "Shared coarse milestone prior",
+  "description": "One sparse, order-free milestone bonus vector shared by all four Full Craftax targets. It supplies no coordinates, stage reset, branch state, nearest-object oracle, or task-specific head and is therefore strictly weaker than the task-specific BEAT specifications.",
+  "scale": 1.0,
+  "milestones": [
+    {"achievement": "COLLECT_WOOD", "weight": 0.25},
+    {"achievement": "MAKE_WOOD_PICKAXE", "weight": 0.25},
+    {"achievement": "COLLECT_STONE", "weight": 0.25},
+    {"achievement": "MAKE_STONE_PICKAXE", "weight": 0.25},
+    {"achievement": "COLLECT_COAL", "weight": 0.25},
+    {"achievement": "COLLECT_IRON", "weight": 0.25},
+    {"achievement": "MAKE_IRON_PICKAXE", "weight": 0.25},
+    {"achievement": "COLLECT_DIAMOND", "weight": 1.0},
+    {"achievement": "ENTER_DUNGEON", "weight": 1.0},
+    {"achievement": "UNLOCK_GNOMISH_LADDER", "weight": 1.0},
+    {"achievement": "ENTER_GNOMISH_MINES", "weight": 1.0}
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "library_format": "voyager_craftax_typed_skill_library_v2",
+  "library_root_goal_sha256": "05c9dffbb4ce77299bdf150d3b8dd2c3487b19b287d5643de9d334d19a696071",
+  "library_skill_ids": [
+    "bootstrap_00_prepare_stone_pickaxe",
+    "bootstrap_01_reach_diamond_bearing_floor",
+    "bootstrap_02_collect_diamond"
+  ],
+  "skills": [
+    {
+      "name": "prepare_stone_pickaxe",
+      "reward": {
+        "achievements": [
+          "COLLECT_WOOD",
+          "MAKE_WOOD_PICKAXE"
+        ],
+        "dense_blocks": [
+          "TREE",
+          "STONE",
+          "CRAFTING_TABLE"
+        ],
+        "dense_items": [],
+        "progress": {
+          "field": "pickaxe",
+          "target": 2,
+          "type": "tool"
+        }
+      },
+      "success_condition": {
+        "tier": 2,
+        "tool": "pickaxe",
+        "type": "tool_tier_at_least"
+      }
+    },
+    {
+      "name": "reach_diamond_bearing_floor",
+      "reward": {
+        "achievements": [
+          "ENTER_DUNGEON",
+          "ENTER_GNOMISH_MINES"
+        ],
+        "dense_blocks": [
+          "DIAMOND"
+        ],
+        "dense_items": [],
+        "progress": {
+          "target": 1,
+          "type": "player_level"
+        }
+      },
+      "success_condition": {
+        "conditions": [
+          {
+            "health": 2,
+            "type": "player_health_at_least"
+          },
+          {
+            "type": "current_floor_has_diamond"
+          }
+        ],
+        "type": "all"
+      }
+    },
+    {
+      "name": "collect_diamond",
+      "reward": {
+        "achievements": [],
+        "dense_blocks": [
+          "DIAMOND"
+        ],
+        "dense_items": [],
+        "progress": {
+          "field": "diamond",
+          "target": 1,
+          "type": "inventory"
+        }
+      },
+      "success_condition": {
+        "field": "diamond",
+        "target": 1,
+        "type": "inventory_at_least"
+      }
+    }
+  ],
+  "source": "voyager append-only library materialization"
+}

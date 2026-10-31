@@ -1,0 +1,311 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "torch_mixed_r2",
+  "max_steps": 1000,
+  "phases": [
+    {
+      "name": "inspect_chest_first",
+      "kind": "inspect_chest",
+      "item": "torch",
+      "count": 1,
+      "prompt": "inspect the nearby chest for a torch",
+      "timeout_steps": 80
+    },
+    {
+      "name": "craft_torch_ready",
+      "kind": "craft",
+      "item": "torch",
+      "count": 1,
+      "prompt": "craft a torch",
+      "timeout_steps": 80
+    },
+    {
+      "name": "craft_stick_from_planks",
+      "kind": "craft",
+      "item": "stick",
+      "count": 1,
+      "prompt": "craft sticks",
+      "timeout_steps": 80
+    },
+    {
+      "name": "craft_torch_from_planks",
+      "kind": "craft",
+      "item": "torch",
+      "count": 1,
+      "prompt": "craft a torch",
+      "timeout_steps": 80
+    },
+    {
+      "name": "mine_coal_for_stick",
+      "kind": "mine",
+      "item": "coal",
+      "count": 1,
+      "prompt": "mine coal ore with the pickaxe, break the coal ore and collect coal",
+      "timeout_steps": 420
+    },
+    {
+      "name": "craft_torch_from_ore",
+      "kind": "craft",
+      "item": "torch",
+      "count": 1,
+      "prompt": "craft a torch",
+      "timeout_steps": 80
+    },
+    {
+      "name": "fallback_mine_coal",
+      "kind": "mine",
+      "item": "coal",
+      "count": 1,
+      "prompt": "mine coal ore with the pickaxe, break the coal ore and collect coal",
+      "timeout_steps": 420
+    },
+    {
+      "name": "fallback_collect_log",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down the tree, gather wood, break the tree and pick up the log",
+      "timeout_steps": 420
+    },
+    {
+      "name": "fallback_craft_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 2,
+      "prompt": "craft oak planks",
+      "timeout_steps": 80
+    },
+    {
+      "name": "fallback_craft_stick",
+      "kind": "craft",
+      "item": "stick",
+      "count": 1,
+      "prompt": "craft sticks",
+      "timeout_steps": 80
+    },
+    {
+      "name": "fallback_craft_torch",
+      "kind": "craft",
+      "item": "torch",
+      "count": 1,
+      "prompt": "craft a torch",
+      "timeout_steps": 80
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "torch_root",
+    "name": "obtain_one_torch",
+    "description": "Check the nearby chest first, then use observed inventory to select the shortest supported acquisition route.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_chest_leaf",
+        "phase": "inspect_chest_first",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "torch",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "coal_route_selector",
+        "name": "select_by_coal",
+        "description": "Use held coal when available; otherwise obtain coal from the visible resource route.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "coal"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "xor",
+            "node_id": "held_coal_stick_selector",
+            "name": "select_held_coal_recipe_route",
+            "description": "Craft immediately with a held stick or convert the held planks first.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "stick"
+                ],
+                "count": 1
+              }
+            },
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "craft_torch_ready_leaf",
+                "phase": "craft_torch_ready",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "torch",
+                    "count": 1
+                  }
+                }
+              },
+              {
+                "type": "seqand",
+                "node_id": "planks_recipe_route",
+                "name": "planks_to_torch",
+                "description": "Convert the two held planks to sticks, then craft the torch.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "craft_stick_from_planks_leaf",
+                    "phase": "craft_stick_from_planks",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "stick",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "craft_torch_from_planks_leaf",
+                    "phase": "craft_torch_from_planks",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "torch",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "xor",
+            "node_id": "no_coal_stick_selector",
+            "name": "select_missing_coal_route",
+            "description": "With a held stick, collect only coal; without materials, retain a complete gathering fallback for repairs or a missed chest interaction.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "stick"
+                ],
+                "count": 1
+              }
+            },
+            "children": [
+              {
+                "type": "seqand",
+                "node_id": "ore_recipe_route",
+                "name": "ore_to_torch",
+                "description": "Collect one coal from coal ore, then craft the torch with the held stick.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "mine_coal_for_stick_leaf",
+                    "phase": "mine_coal_for_stick",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "craft_torch_from_ore_leaf",
+                    "phase": "craft_torch_from_ore",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "torch",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "seqand",
+                "node_id": "empty_inventory_fallback_route",
+                "name": "gather_torch_materials",
+                "description": "Fallback producers for coal, wood, planks, and sticks if the chest interaction did not satisfy the goal.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "fallback_mine_coal_leaf",
+                    "phase": "fallback_mine_coal",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "fallback_collect_log_leaf",
+                    "phase": "fallback_collect_log",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "fallback_craft_planks_leaf",
+                    "phase": "fallback_craft_planks",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "oak_planks",
+                        "count": 2
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "fallback_craft_stick_leaf",
+                    "phase": "fallback_craft_stick",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "stick",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "fallback_craft_torch_leaf",
+                    "phase": "fallback_craft_torch",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "torch",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "change_reason": "No change. Every supplied episode succeeded across all four starts: chest in 41 steps, ready in 111, planks in 196, and ore in 152–182. Chest inspection remained cheap when no container opened, all crafting routes were reliable, and coal collection completed in 44–74 phase steps, leaving ample margin within the 420-step timeout and 1000-frame episode budget. There is no observed failure or unmet precondition that justifies altering the working structure, prompts, quantities, or timeouts."
+}

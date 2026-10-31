@@ -1,0 +1,202 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "bow_tree_combat8_mixed_r2",
+  "max_steps": 3600,
+  "phases": [
+    {
+      "name": "inspect_nearby_chest_for_string",
+      "kind": "inspect_chest",
+      "item": "string",
+      "count": 3,
+      "prompt": "",
+      "timeout_steps": 120
+    },
+    {
+      "name": "cut_cobwebs_for_string",
+      "kind": "mine",
+      "item": "string",
+      "count": 3,
+      "prompt": "cut cobwebs, break cobwebs, collect string",
+      "timeout_steps": 900
+    },
+    {
+      "name": "kill_spiders_for_string",
+      "kind": "mine",
+      "item": "string",
+      "count": 3,
+      "prompt": "kill spiders, attack spiders, collect dropped string",
+      "timeout_steps": 900
+    },
+    {
+      "name": "chop_oak_in_distractor_tree_layout",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down the oak tree, gather oak wood, pick up oak logs, break the oak tree",
+      "timeout_steps": 1200
+    },
+    {
+      "name": "chop_tree_for_oak_log",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down the tree, gather wood, pick up wood, chop it down, break the tree",
+      "timeout_steps": 1200
+    },
+    {
+      "name": "craft_oak_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 4,
+      "prompt": "",
+      "timeout_steps": 180
+    },
+    {
+      "name": "craft_sticks",
+      "kind": "craft",
+      "item": "stick",
+      "count": 3,
+      "prompt": "",
+      "timeout_steps": 180
+    },
+    {
+      "name": "craft_bow",
+      "kind": "craft",
+      "item": "bow",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 240
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "bow_acquisition_sequence_v2",
+    "name": "obtain_one_bow",
+    "description": "Check the nearby chest, collect missing string from its observable world source, collect one physical oak log using layout-appropriate conditioning, and craft the bow through GUI scripts.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_string_chest_leaf_v2",
+        "phase": "inspect_nearby_chest_for_string",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "string",
+            "count": 3
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "string_world_source_selector_v2",
+        "name": "select_observable_string_source",
+        "description": "Cut nearby cobwebs when present; otherwise attack the nearby spiders. This branch is skipped once three string are held.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_in_range",
+            "blocks": [
+              "cobweb"
+            ],
+            "max_distance": 20
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "cut_cobwebs_leaf_v2",
+            "phase": "cut_cobwebs_for_string",
+            "executor": {
+              "type": "rl"
+            }
+          },
+          {
+            "type": "phase",
+            "node_id": "kill_spiders_leaf_v2",
+            "phase": "kill_spiders_for_string",
+            "executor": {
+              "type": "rl"
+            }
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "oak_tree_layout_selector_v2",
+        "name": "select_oak_collection_conditioning",
+        "description": "Nearby birch or spruce logs identify the distractor-tree layout and select explicitly oak-focused conditioning; otherwise use the canonical tree-chopping conditioning.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_in_range",
+            "blocks": [
+              "birch_log",
+              "spruce_log"
+            ],
+            "max_distance": 32
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "distractor_layout_oak_leaf_v2",
+            "phase": "chop_oak_in_distractor_tree_layout",
+            "executor": {
+              "type": "rl"
+            }
+          },
+          {
+            "type": "phase",
+            "node_id": "standard_layout_oak_leaf_v2",
+            "phase": "chop_tree_for_oak_log",
+            "executor": {
+              "type": "rl"
+            }
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_oak_planks_leaf_v2",
+        "phase": "craft_oak_planks",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "oak_planks",
+            "count": 4
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_sticks_leaf_v2",
+        "phase": "craft_sticks",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "stick",
+            "count": 3
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_bow_leaf_v2",
+        "phase": "craft_bow",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "bow",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Chest inspection, inventory skipping, and all reached GUI crafting stages worked, so they are preserved. Both world-string routes exhausted the horizon: cobweb runs reached at most one string and spider runs reached none, so their prompts are tightened around the single supported cutting or combat behavior while retaining 900-step fresh retries. Oak collection succeeded in two episodes but failed in two others; one failure collected spruce logs, showing that the birch-only layout selector missed a real distractor layout. The selector now recognizes either birch or spruce nearby, the distractor route repeatedly specifies oak, and the non-distractor route uses the paper-style tree-chopping phrasing. Counts remain absolute and sufficient for the recipe."
+}

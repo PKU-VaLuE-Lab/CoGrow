@@ -1,0 +1,24 @@
+{
+  "immutable_final_goal": {
+    "conditions": [
+      {
+        "level": 1,
+        "type": "player_level_equals"
+      },
+      {
+        "kills": 8,
+        "type": "current_level_kills_at_least"
+      }
+    ],
+    "type": "all"
+  },
+  "initial_skill_ids": [
+    "bootstrap_00_prepare_stone_sword_in_dungeon",
+    "bootstrap_01_unlock_gnomish_ladder"
+  ],
+  "library": "runs/full_craftax_all_methods_2seed_20261016/voyager/unlock_gnomish_ladder/s1/skill_library.json",
+  "method": "voyager-craftax",
+  "planner_interval_frames": 50000000,
+  "policy_text_interface": "none",
+  "task": "unlock_gnomish_ladder"
+}

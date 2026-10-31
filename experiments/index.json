@@ -1,0 +1,34 @@
+{
+  "snapshot_date": "2026-10-31",
+  "path_base": "repository root",
+  "experiments": [
+    {
+      "id": "craftax_full",
+      "guide": "experiments/craftax_full/README.txt",
+      "inventory": "experiments/craftax_full/manifest.json",
+      "status": "completed",
+      "scope": "8 methods, 4 tasks, 3 seeds; 96 held-out results selected within 800M transitions",
+      "original_runs": "runs/selected_craftax_3seed_20261020",
+      "figure": "experiments/craftax_full/figures/craftax_800M_3seeds.png"
+    },
+    {
+      "id": "minecraft_main_table",
+      "guide": "experiments/minecraft/README.txt",
+      "inventory": "experiments/minecraft/inventory.json",
+      "status": "retained main table; historical raw-data gaps and unsupported BAR-static tasks documented",
+      "scope": "October main table plus BAR-static, PSN and MineEvolve adaptations",
+      "source": "experiments/minecraft/runtime",
+      "local_measurements": "runs/minecraft_october",
+      "table": "experiments/minecraft/exports/main_table.csv",
+      "figure": "experiments/minecraft/exports/minecraft_representative_rl.png"
+    },
+    {
+      "id": "robotics_supplement",
+      "guide": "experiments/robotics/README.txt",
+      "inventory": "experiments/robotics/inventory_status.json",
+      "status": "robosuite 24/24 completed; RoboCasa separate live 24-run queue at snapshot time",
+      "original_runs": ["runs/robotics_light_20261031", "runs/robocasa_light_20261031"],
+      "figure": "experiments/robotics/robosuite/learning_curves.png"
+    }
+  ]
+}

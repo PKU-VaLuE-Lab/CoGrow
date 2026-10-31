@@ -1,0 +1,262 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "white_bed_combat8_mixed_r2",
+  "max_steps": 3000,
+  "phases": [
+    {
+      "name": "check_chest_for_wool",
+      "kind": "inspect_chest",
+      "item": "white_wool",
+      "count": 3,
+      "prompt": "",
+      "timeout_steps": 120
+    },
+    {
+      "name": "ready_route_chop_oak",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down the tree",
+      "timeout_steps": 800
+    },
+    {
+      "name": "ready_route_craft_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 3,
+      "prompt": "",
+      "timeout_steps": 180
+    },
+    {
+      "name": "block_route_chop_oak",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down the tree",
+      "timeout_steps": 800
+    },
+    {
+      "name": "block_route_craft_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 3,
+      "prompt": "",
+      "timeout_steps": 180
+    },
+    {
+      "name": "collect_wool_blocks",
+      "kind": "mine",
+      "item": "white_wool",
+      "count": 3,
+      "prompt": "break wool blocks, collect white wool blocks, pick up white wool",
+      "timeout_steps": 1600
+    },
+    {
+      "name": "sheep_route_chop_oak",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down the tree",
+      "timeout_steps": 800
+    },
+    {
+      "name": "sheep_route_craft_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 3,
+      "prompt": "",
+      "timeout_steps": 180
+    },
+    {
+      "name": "collect_wool_from_sheep",
+      "kind": "mine",
+      "item": "white_wool",
+      "count": 3,
+      "prompt": "kill sheep",
+      "timeout_steps": 1600
+    },
+    {
+      "name": "craft_white_bed",
+      "kind": "craft",
+      "item": "white_bed",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 220
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "bed_acquisition_sequence_v2",
+    "name": "Acquire white bed",
+    "description": "Check the nearby chest, lock in the observable wool route before camera motion, secure and process the required physical oak log before resource pursuit can cause wandering, then craft the bed.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "chest_wool_leaf_v2",
+        "phase": "check_chest_for_wool",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "white_wool",
+            "count": 3
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "wool_already_ready_branch",
+        "name": "Check whether wool is already supplied",
+        "description": "Held-wool and successful-chest starts only need wood preparation; otherwise choose the observable physical wool source immediately.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "white_wool"
+            ],
+            "count": 3
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "ready_wool_wood_sequence",
+            "name": "Prepare wood with wool ready",
+            "description": "Collect the mandatory physical oak log and craft sufficient planks.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "ready_route_oak_leaf",
+                "phase": "ready_route_chop_oak",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "ready_route_planks_leaf",
+                "phase": "ready_route_craft_planks",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "oak_planks",
+                    "count": 3
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "xor",
+            "node_id": "missing_wool_source_branch",
+            "name": "Choose missing-wool source",
+            "description": "Select the nearby wool-block route before tree chopping changes the camera or position; otherwise use the live-sheep route.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "block_in_range",
+                "blocks": [
+                  "white_wool"
+                ],
+                "max_distance": 16
+              }
+            },
+            "children": [
+              {
+                "type": "seqand",
+                "node_id": "block_wool_route_sequence",
+                "name": "Wood then wool blocks",
+                "description": "Secure wood first, then collect the known nearby wool blocks.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "block_route_oak_leaf",
+                    "phase": "block_route_chop_oak",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "block_route_planks_leaf",
+                    "phase": "block_route_craft_planks",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "oak_planks",
+                        "count": 3
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "wool_blocks_leaf_v2",
+                    "phase": "collect_wool_blocks",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "seqand",
+                "node_id": "sheep_wool_route_sequence",
+                "name": "Wood then sheep combat",
+                "description": "Secure wood before mobile-animal pursuit, then collect three white wool through sheep combat.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "sheep_route_oak_leaf",
+                    "phase": "sheep_route_chop_oak",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "sheep_route_planks_leaf",
+                    "phase": "sheep_route_craft_planks",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "oak_planks",
+                        "count": 3
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "sheep_wool_leaf_v2",
+                    "phase": "collect_wool_from_sheep",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "bed_craft_leaf_v2",
+        "phase": "craft_white_bed",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "white_bed",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "The supplied-wool routes were mostly reliable: both chest starts and one held-wool start succeeded, while the other held-wool failure was caused solely by oak collection wandering for 2602 frames and attacking animals. All four missing-wool starts failed under the horizon: both block episodes made little or no wool progress, one sheep episode stopped at one wool, and the other needed 2325 frames to reach three wool, leaving no time for wood. The revised tree therefore chooses the wool source immediately after chest inspection but collects and crafts wood before pursuing blocks or moving sheep. This preserves the supported block-in-range distinction while preventing resource pursuit from losing the tree. The oak prompt is reduced to the strong single behavior 'chop down the tree'; the partially working sheep prompt is preserved; and the failed block prompt is strengthened only with synonymous phrases for the same block-breaking behavior. Each missing-wool active path remains within the nominal 3000-frame budget: 120+800+180+1600+220=2920."
+}

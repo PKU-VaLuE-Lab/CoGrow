@@ -1,0 +1,24 @@
+{
+  "source": "BEAT single-leaf task initialization",
+  "skills": [
+    {
+      "name": "collect_diamond",
+      "success_condition": {
+        "type": "inventory_at_least",
+        "field": "diamond",
+        "target": 1
+      },
+      "reward": {
+        "progress": {
+          "type": "inventory",
+          "field": "diamond",
+          "target": 1
+        },
+        "dense_blocks": [
+          "DIAMOND"
+        ],
+        "achievements": []
+      }
+    }
+  ]
+}

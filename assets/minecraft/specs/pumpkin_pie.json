@@ -1,0 +1,206 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "pumpkin_pie_mixed_r2",
+  "max_steps": 1400,
+  "phases": [
+    {
+      "name": "check_chest_for_pie",
+      "kind": "inspect_chest",
+      "item": "pumpkin_pie",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 120
+    },
+    {
+      "name": "craft_pie_ready",
+      "kind": "craft",
+      "item": "pumpkin_pie",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 100
+    },
+    {
+      "name": "collect_sugar_cane",
+      "kind": "mine",
+      "item": "sugar_cane",
+      "count": 1,
+      "prompt": "break sugar cane, gather sugar cane, pick up sugar cane",
+      "timeout_steps": 950
+    },
+    {
+      "name": "craft_sugar",
+      "kind": "craft",
+      "item": "sugar",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 100
+    },
+    {
+      "name": "craft_pie_after_cane",
+      "kind": "craft",
+      "item": "pumpkin_pie",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 100
+    },
+    {
+      "name": "collect_pumpkin",
+      "kind": "mine",
+      "item": "pumpkin",
+      "count": 1,
+      "prompt": "break pumpkin, gather pumpkin, pick up pumpkin",
+      "timeout_steps": 300
+    },
+    {
+      "name": "craft_pie_after_pumpkin",
+      "kind": "craft",
+      "item": "pumpkin_pie",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 100
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "pie_acquisition_sequence",
+    "name": "obtain_pumpkin_pie",
+    "description": "Check the nearby chest first, then use observed inventory to gather only the missing ingredient and craft the pie.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "check_chest_leaf",
+        "phase": "check_chest_for_pie",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "pumpkin_pie",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "pumpkin_inventory_route",
+        "name": "route_by_pumpkin",
+        "description": "A held pumpkin avoids unnecessary pumpkin gathering.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "pumpkin"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "xor",
+            "node_id": "sugar_inventory_route",
+            "name": "route_by_sugar",
+            "description": "Craft immediately when sugar is held; otherwise collect cane and convert it to sugar.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "sugar"
+                ],
+                "count": 1
+              }
+            },
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "craft_ready_leaf",
+                "phase": "craft_pie_ready",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "pumpkin_pie",
+                    "count": 1
+                  }
+                }
+              },
+              {
+                "type": "seqand",
+                "node_id": "cane_route_sequence",
+                "name": "make_sugar_and_pie",
+                "description": "Collect one cane, craft one sugar, then craft the pie.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "collect_cane_leaf",
+                    "phase": "collect_sugar_cane",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "craft_sugar_leaf",
+                    "phase": "craft_sugar",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "sugar",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "craft_cane_pie_leaf",
+                    "phase": "craft_pie_after_cane",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "pumpkin_pie",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "seqand",
+            "node_id": "pumpkin_route_sequence",
+            "name": "gather_pumpkin_and_craft",
+            "description": "Collect the crosshair pumpkin and craft the pie using the held sugar and egg.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "collect_pumpkin_leaf",
+                "phase": "collect_pumpkin",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "craft_pumpkin_pie_leaf",
+                "phase": "craft_pie_after_pumpkin",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "pumpkin_pie",
+                    "count": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "change_reason": "Preserve the fully successful chest, ready, cane, and pumpkin routes and their working prompts. Reduce only the pumpkin attempt timeout from 450 to 300 frames: every successful uninterrupted pumpkin collection in the supplied episodes completed within 240 mine frames, whereas unsuccessful samples remained unproductive through the full 450-frame timeout. The shorter cutoff retains a 60-frame margin over the slowest observed success, refreshes bad STEVE conditions sooner, and leaves enough of the 1400-frame budget for more retries plus the final craft."
+}

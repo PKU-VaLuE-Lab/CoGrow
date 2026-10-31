@@ -1,0 +1,88 @@
+{
+  "method": "SCALAR (released recipe)",
+  "online_llm_refinement": false,
+  "recipe": "scripts/ablations/network_ablations/run_craftax_enter_gnomish_shared1.sh",
+  "paper": "https://arxiv.org/html/2603.09036v1#A4.SS2",
+  "recipe_override": "frontier reset probability 0.9, matching paper Sections D.2/D.4",
+  "source": {
+    "learner_commit": "e0d940fc2b193d1d884038b8139d77cffbc7b6e2",
+    "environment_commit": "96cd5e1706d02b09500e28d7498e635e578e4815",
+    "changes": [
+      "expose unmodified PPO update for checkpointed chunks",
+      "equivalent categorical and space operations; lazy textures",
+      "use benchmark chest RNG/loot implementation",
+      "omit upstream CLI, remote logging, obsolete Orbax interface"
+    ]
+  },
+  "runtime": "runs/selected_craftax_3seed_20261020/scalar_diamond_corrected_20261026/source/runtime",
+  "schedule_frames": 1000000000,
+  "execution_limit": 800000000,
+  "skill_module_source": {
+    "source": "/tmp/beat_scalar_runtime/paper_experiments/craftax_classic_diamond_shared1/0.py",
+    "source_sha256": "f1b51e418c2995326bfe41d21f0d79eb297b5e8cd12c57cfc22af3981ddeef95",
+    "variant": "Published SCALAR shared1 Diamond skill module adapted to Full Craftax",
+    "execution_plan": [
+      [
+        "Collect Wood",
+        3
+      ],
+      [
+        "Make Wooden Pickaxe",
+        1
+      ],
+      [
+        "Collect Wood",
+        3
+      ],
+      [
+        "Mine Stone",
+        1
+      ],
+      [
+        "Make Stone Pickaxe",
+        1
+      ],
+      [
+        "Mine Stone",
+        1
+      ],
+      [
+        "Collect Wood",
+        3
+      ],
+      [
+        "Mine Stone",
+        3
+      ],
+      [
+        "Collect Coal",
+        1
+      ],
+      [
+        "Collect Iron",
+        1
+      ],
+      [
+        "Make Iron Pickaxe",
+        1
+      ],
+      [
+        "Collect Diamond",
+        1
+      ]
+    ],
+    "online_llm_refinement": false,
+    "changes": [
+      "Full Craftax import paths and callback signatures",
+      "Binary pickaxe completion translated to Full Craftax tool tiers",
+      "Binary pickaxe increments translated to matching achievement increments"
+    ],
+    "preserved": [
+      "All 12 stages, resource targets, reward coefficients and expert sharing IDs",
+      "Full Craftax game, random world distribution and diamond inventory success predicate"
+    ],
+    "supersedes": "Unrefined Full Craftax KB/resolver chain with 27 stages and unnecessary mandatory mine descent",
+    "note": "Environment adaptation of a published fixed prior; not the full SCALAR online refinement pipeline.",
+    "archived_source": "runs/selected_craftax_3seed_20261020/scalar_diamond_corrected_20261026/inputs/upstream_diamond_shared1.py"
+  }
+}

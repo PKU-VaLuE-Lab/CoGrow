@@ -1,0 +1,293 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "loom_combat8_mixed_r2",
+  "max_steps": 3400,
+  "phases": [
+    {
+      "name": "check_crosshair_chest_for_string",
+      "kind": "inspect_chest",
+      "item": "string",
+      "count": 2,
+      "prompt": "inspect the crosshair chest for string",
+      "timeout_steps": 80
+    },
+    {
+      "name": "string_supply_ready",
+      "kind": "mine",
+      "item": "string",
+      "count": 2,
+      "prompt": "collect string",
+      "timeout_steps": 40
+    },
+    {
+      "name": "equip_sword_for_cobwebs",
+      "kind": "equip",
+      "item": "iron_sword",
+      "count": 1,
+      "prompt": "equip iron sword",
+      "timeout_steps": 50
+    },
+    {
+      "name": "cut_cobwebs_for_string",
+      "kind": "mine",
+      "item": "string",
+      "count": 2,
+      "prompt": "cut cobwebs with a sword",
+      "timeout_steps": 1200
+    },
+    {
+      "name": "equip_sword_for_spiders",
+      "kind": "equip",
+      "item": "iron_sword",
+      "count": 1,
+      "prompt": "equip iron sword",
+      "timeout_steps": 50
+    },
+    {
+      "name": "kill_spiders_for_string",
+      "kind": "mine",
+      "item": "string",
+      "count": 2,
+      "prompt": "kill spiders",
+      "timeout_steps": 1450
+    },
+    {
+      "name": "equip_axe_for_oak",
+      "kind": "equip",
+      "item": "iron_axe",
+      "count": 1,
+      "prompt": "equip iron axe",
+      "timeout_steps": 50
+    },
+    {
+      "name": "break_nearby_oak_logs",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "break oak log blocks",
+      "timeout_steps": 900
+    },
+    {
+      "name": "chop_separated_oak_tree",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down an oak tree, gather oak logs",
+      "timeout_steps": 1400
+    },
+    {
+      "name": "craft_oak_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 2,
+      "prompt": "craft oak planks",
+      "timeout_steps": 100
+    },
+    {
+      "name": "craft_loom",
+      "kind": "craft",
+      "item": "loom",
+      "count": 1,
+      "prompt": "craft a loom",
+      "timeout_steps": 140
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "loom_root",
+    "name": "obtain_loom",
+    "description": "Check the crosshair chest, obtain missing string from the measured source, collect one physical oak log, and craft the loom.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "chest_string_leaf",
+        "phase": "check_crosshair_chest_for_string",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "string",
+            "count": 2
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "string_inventory_gate",
+        "name": "resolve_string_source",
+        "description": "Skip string collection when two are held; otherwise select the measured cobweb or spider source.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "string"
+            ],
+            "count": 2
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "string_ready_leaf",
+            "phase": "string_supply_ready",
+            "executor": {
+              "type": "rl"
+            }
+          },
+          {
+            "type": "xor",
+            "node_id": "missing_string_source_gate",
+            "name": "choose_missing_string_source",
+            "description": "Cut static nearby cobwebs when present; otherwise fight the spider source.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "block_in_range",
+                "blocks": [
+                  "cobweb"
+                ],
+                "max_distance": 16
+              }
+            },
+            "children": [
+              {
+                "type": "seqand",
+                "node_id": "cobweb_string_route",
+                "name": "collect_cobweb_string",
+                "description": "Equip the sword and cut cobwebs until two string are held.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "equip_cobweb_sword_leaf",
+                    "phase": "equip_sword_for_cobwebs",
+                    "executor": {
+                      "type": "script",
+                      "skill": "equip",
+                      "arguments": {
+                        "item": "iron_sword",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "cobweb_string_leaf",
+                    "phase": "cut_cobwebs_for_string",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "seqand",
+                "node_id": "spider_string_route",
+                "name": "collect_spider_string",
+                "description": "Equip the sword and kill spiders until two string are held.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "equip_spider_sword_leaf",
+                    "phase": "equip_sword_for_spiders",
+                    "executor": {
+                      "type": "script",
+                      "skill": "equip",
+                      "arguments": {
+                        "item": "iron_sword",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "spider_string_leaf",
+                    "phase": "kill_spiders_for_string",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "equip_oak_axe_leaf",
+        "phase": "equip_axe_for_oak",
+        "executor": {
+          "type": "script",
+          "skill": "equip",
+          "arguments": {
+            "item": "iron_axe",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "oak_layout_gate",
+        "name": "choose_oak_collection_behavior",
+        "description": "Directly break an oak log in the compact layout; use whole-tree chopping behavior when oak is separated.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_in_range",
+            "blocks": [
+              "oak_log"
+            ],
+            "max_distance": 10
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "nearby_oak_log_leaf",
+            "phase": "break_nearby_oak_logs",
+            "executor": {
+              "type": "rl"
+            }
+          },
+          {
+            "type": "phase",
+            "node_id": "separated_oak_tree_leaf",
+            "phase": "chop_separated_oak_tree",
+            "executor": {
+              "type": "rl"
+            }
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "oak_planks_leaf",
+        "phase": "craft_oak_planks",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "oak_planks",
+            "count": 2
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "loom_craft_leaf",
+        "phase": "craft_loom",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "loom",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Preserved the successful chest check, inventory gate, explicit equipment, and GUI crafting. The chest route transferred both string in 48 steps, while held-string starts skipped collection correctly. Spider combat demonstrably worked but produced only one string and a spider eye during the first 900-step attempt, so its coherent prompt is simplified to the known candidate behavior and its timeout is extended to 1450 to maintain one controller sample long enough to engage another spider. Both cobweb episodes made no progress across repeated 900-step samples, so that prompt is narrowed to the single observable sword-cutting behavior and given 1200 steps. Oak collection succeeded once in 677 steps and once after a 900-step timeout plus 430 steps, but another episode collected two birch logs and two others found no oak. The new block-in-range split uses supported measured state to distinguish the stated physical layouts: compact oak receives a direct oak-block-breaking goal, while separated oak receives a longer whole-tree chopping goal. This also gives the separated route 1400 steps without weakening the already successful compact behavior."
+}

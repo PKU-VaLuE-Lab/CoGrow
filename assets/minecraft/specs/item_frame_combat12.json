@@ -1,0 +1,365 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "item_frame_combat12_mixed_r2",
+  "max_steps": 3000,
+  "phases": [
+    {
+      "name": "check_chest_for_frame",
+      "kind": "inspect_chest",
+      "item": "item_frame",
+      "count": 1,
+      "prompt": "inspect the nearby chest for an item frame",
+      "timeout_steps": 120
+    },
+    {
+      "name": "leather_already_held",
+      "kind": "craft",
+      "item": "leather",
+      "count": 1,
+      "prompt": "craft leather",
+      "timeout_steps": 240
+    },
+    {
+      "name": "craft_leather_from_hides",
+      "kind": "craft",
+      "item": "leather",
+      "count": 1,
+      "prompt": "craft leather from rabbit hides",
+      "timeout_steps": 300
+    },
+    {
+      "name": "collect_leather_from_cows",
+      "kind": "mine",
+      "item": "leather",
+      "count": 1,
+      "prompt": "kill cows",
+      "timeout_steps": 600
+    },
+    {
+      "name": "sticks_already_held",
+      "kind": "craft",
+      "item": "stick",
+      "count": 8,
+      "prompt": "craft sticks",
+      "timeout_steps": 240
+    },
+    {
+      "name": "craft_sticks_from_planks",
+      "kind": "craft",
+      "item": "stick",
+      "count": 8,
+      "prompt": "craft sticks from oak planks",
+      "timeout_steps": 360
+    },
+    {
+      "name": "craft_planks_from_log",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 4,
+      "prompt": "craft oak planks from an oak log",
+      "timeout_steps": 300
+    },
+    {
+      "name": "craft_sticks_from_log_planks",
+      "kind": "craft",
+      "item": "stick",
+      "count": 8,
+      "prompt": "craft sticks from oak planks",
+      "timeout_steps": 360
+    },
+    {
+      "name": "collect_oak_log_from_tree",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down the tree, gather wood, pick up oak logs",
+      "timeout_steps": 1000
+    },
+    {
+      "name": "craft_planks_from_tree_log",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 4,
+      "prompt": "craft oak planks from an oak log",
+      "timeout_steps": 300
+    },
+    {
+      "name": "craft_sticks_from_tree_planks",
+      "kind": "craft",
+      "item": "stick",
+      "count": 8,
+      "prompt": "craft sticks from oak planks",
+      "timeout_steps": 360
+    },
+    {
+      "name": "craft_item_frame",
+      "kind": "craft",
+      "item": "item_frame",
+      "count": 1,
+      "prompt": "craft an item frame at the crafting table",
+      "timeout_steps": 500
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "item_frame_route",
+    "name": "obtain_item_frame",
+    "description": "Check the nearby chest, acquire leather and sticks according to observed inventory, then craft the item frame.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "check_chest_leaf",
+        "phase": "check_chest_for_frame",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "item_frame",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "leather_source_choice",
+        "name": "choose_leather_source",
+        "description": "Preserve held leather, otherwise use held rabbit hides or collect leather from the nearby cows.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "leather"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "leather_held_leaf",
+            "phase": "leather_already_held",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "leather",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "xor",
+            "node_id": "rabbit_hide_choice",
+            "name": "choose_hide_or_cow_leather",
+            "description": "Convert four held rabbit hides when available; otherwise collect leather from live cows.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "rabbit_hide"
+                ],
+                "count": 4
+              }
+            },
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "hide_leather_leaf",
+                "phase": "craft_leather_from_hides",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "leather",
+                    "count": 1
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "cow_leather_leaf",
+                "phase": "collect_leather_from_cows",
+                "executor": {
+                  "type": "rl"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "wood_progress_choice",
+        "name": "choose_wood_progress",
+        "description": "Use the observed wood-processing state to perform only the remaining collection and conversion steps.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "stick"
+            ],
+            "count": 8
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "sticks_held_leaf",
+            "phase": "sticks_already_held",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "stick",
+                "count": 8
+              }
+            }
+          },
+          {
+            "type": "xor",
+            "node_id": "plank_progress_choice",
+            "name": "choose_planks_or_earlier",
+            "description": "Craft held planks into sticks, or continue from a log or tree.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "oak_planks"
+                ],
+                "count": 4
+              }
+            },
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "held_planks_to_sticks_leaf",
+                "phase": "craft_sticks_from_planks",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "stick",
+                    "count": 8
+                  }
+                }
+              },
+              {
+                "type": "xor",
+                "node_id": "log_progress_choice",
+                "name": "choose_log_or_tree",
+                "description": "Convert a held log, otherwise chop the small tree before both wood conversions.",
+                "selector": {
+                  "type": "minestudio_condition",
+                  "condition": {
+                    "type": "inventory_count_at_least",
+                    "items": [
+                      "oak_log"
+                    ],
+                    "count": 1
+                  }
+                },
+                "children": [
+                  {
+                    "type": "seqand",
+                    "node_id": "held_log_conversion",
+                    "name": "convert_held_log",
+                    "description": "Turn the held oak log into enough planks and sticks.",
+                    "children": [
+                      {
+                        "type": "phase",
+                        "node_id": "held_log_to_planks_leaf",
+                        "phase": "craft_planks_from_log",
+                        "executor": {
+                          "type": "script",
+                          "skill": "craft",
+                          "arguments": {
+                            "item": "oak_planks",
+                            "count": 4
+                          }
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "held_log_planks_to_sticks_leaf",
+                        "phase": "craft_sticks_from_log_planks",
+                        "executor": {
+                          "type": "script",
+                          "skill": "craft",
+                          "arguments": {
+                            "item": "stick",
+                            "count": 8
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "seqand",
+                    "node_id": "tree_collection_and_conversion",
+                    "name": "collect_and_convert_tree",
+                    "description": "Collect one oak log from the tree, then convert it into enough planks and sticks.",
+                    "children": [
+                      {
+                        "type": "phase",
+                        "node_id": "tree_to_log_leaf",
+                        "phase": "collect_oak_log_from_tree",
+                        "executor": {
+                          "type": "rl"
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "tree_log_to_planks_leaf",
+                        "phase": "craft_planks_from_tree_log",
+                        "executor": {
+                          "type": "script",
+                          "skill": "craft",
+                          "arguments": {
+                            "item": "oak_planks",
+                            "count": 4
+                          }
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "tree_planks_to_sticks_leaf",
+                        "phase": "craft_sticks_from_tree_planks",
+                        "executor": {
+                          "type": "script",
+                          "skill": "craft",
+                          "arguments": {
+                            "item": "stick",
+                            "count": 8
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "final_item_frame_leaf",
+        "phase": "craft_item_frame",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "item_frame",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Preserve the unchanged inventory-conditioned tree and all demonstrated working leather, rabbit-hide, plank, log, tree, and final-crafting routes. Every cow-start episode failed: twelve consecutive 900-step attempts across four episodes obtained no leather despite nearby CowEntity observations, and some attempts generalized to rose bushes or kelp. Replace the compound cow/leather-drop prompt with the single observable combat behavior 'kill cows', matching the controller's supported short animal-attack pattern. Reduce the attempt timeout to 600 steps because a prior successful cow acquisition completed in 531 steps; this retains a small margin while enabling earlier fresh sampling and preserving enough of the 3000-frame budget for wood conversion and final crafting."
+}

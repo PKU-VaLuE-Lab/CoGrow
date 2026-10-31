@@ -1,0 +1,700 @@
+{
+  "status": "complete",
+  "task": "Door",
+  "method": "beat",
+  "seed": 2,
+  "frames": 524288,
+  "total_budget": 524288,
+  "seconds": 3662.439671065018,
+  "best_development_success": 0.03125,
+  "best_frame": 393216,
+  "planner_calls": 8,
+  "curriculum": {
+    "task": "Door",
+    "revision": 2,
+    "leaves": [
+      {
+        "name": "approach_handle",
+        "success_condition": {
+          "type": "metric_at_least",
+          "metric": "reach",
+          "threshold": 0.8
+        },
+        "reward": {
+          "native": 1.0,
+          "reach": 1.0,
+          "grasp": 0.0,
+          "goal": 0.0,
+          "phase_bonus": 0.0
+        }
+      },
+      {
+        "name": "contact_handle",
+        "success_condition": {
+          "type": "metric_at_least",
+          "metric": "grasp",
+          "threshold": 0.8
+        },
+        "reward": {
+          "native": 1.0,
+          "reach": 0.25,
+          "grasp": 0.75,
+          "goal": 0.0,
+          "phase_bonus": 0.0
+        }
+      },
+      {
+        "name": "native_goal",
+        "success_condition": {
+          "type": "native_success"
+        },
+        "reward": {
+          "native": 1.0,
+          "reach": 0.0,
+          "grasp": 0.25,
+          "goal": 0.75,
+          "phase_bonus": 0.0
+        }
+      }
+    ],
+    "focus_names": [
+      "native_goal",
+      "root"
+    ]
+  },
+  "config": {
+    "learning_rate": 0.0002,
+    "gamma": 0.99,
+    "gae_lambda": 0.8,
+    "entropy_coef": 0.01,
+    "dense_reward_scale": 1.0,
+    "frontier_reset_probability": 1.0,
+    "frontier_replay_supported": true
+  },
+  "focus_queue": [
+    "native_goal",
+    "root"
+  ],
+  "focus_index": 1,
+  "development_history": [
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9600,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.07245590206080431,
+        "grasp": 0.0,
+        "goal": 0.011737564858735419
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 32768,
+      "revision": 0
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9219,
+        381,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.1479214017892423,
+        "grasp": 0.0003125,
+        "goal": 0.007960644227703048
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 65536,
+      "revision": 1
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        8954,
+        431,
+        215
+      ],
+      "mean_metrics": {
+        "reach": 0.11768395901036627,
+        "grasp": 0.0005208333333333333,
+        "goal": 0.011478438006045987
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 98304,
+      "revision": 1
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        8823,
+        777,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.11551665568641596,
+        "grasp": 0.0,
+        "goal": 0.008967816977104142
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 131072,
+      "revision": 1
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9364,
+        236,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.09675850488040186,
+        "grasp": 0.0,
+        "goal": 0.010795008971285791
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 163840,
+      "revision": 1
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        8031,
+        1407,
+        162
+      ],
+      "mean_metrics": {
+        "reach": 0.1625393781905673,
+        "grasp": 0.00020833333333333335,
+        "goal": 0.0074653876394601745
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 196608,
+      "revision": 1
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        8851,
+        749,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.16706937044859796,
+        "grasp": 0.0,
+        "goal": 0.0064226832363035
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 229376,
+      "revision": 1
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9035,
+        264,
+        301
+      ],
+      "mean_metrics": {
+        "reach": 0.18486733308600461,
+        "grasp": 0.0010416666666666667,
+        "goal": 0.005826633579670358
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 262144,
+      "revision": 1
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9600,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.006327631179497957,
+        "grasp": 0.0,
+        "goal": 0.00545867844722894
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 294912,
+      "revision": 1
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9600,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.0014528167578435136,
+        "grasp": 0.0,
+        "goal": 9.564664366909e-05
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 327680,
+      "revision": 1
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        9600,
+        0,
+        0
+      ],
+      "mean_metrics": {
+        "reach": 0.0213311399925959,
+        "grasp": 0.0,
+        "goal": 0.00767825033360919
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 360448,
+      "revision": 2
+    },
+    {
+      "episodes": 32,
+      "successes": 1,
+      "success_rate": 0.03125,
+      "mean_episode_length": 294.46875,
+      "phase_frames": [
+        8737,
+        530,
+        156
+      ],
+      "mean_metrics": {
+        "reach": 0.1716310724163755,
+        "grasp": 0.0008489865223389578,
+        "goal": 0.00929638085617012
+      },
+      "environment_steps": 9423,
+      "seed_start": 70020000,
+      "frames": 393216,
+      "revision": 2
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        7624,
+        1231,
+        745
+      ],
+      "mean_metrics": {
+        "reach": 0.20358629098437087,
+        "grasp": 0.004895833333333334,
+        "goal": 0.006325700613329473
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 425984,
+      "revision": 2
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        8397,
+        684,
+        519
+      ],
+      "mean_metrics": {
+        "reach": 0.1420819981188993,
+        "grasp": 0.0025,
+        "goal": 0.004618103248764866
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 458752,
+      "revision": 2
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        7756,
+        587,
+        1257
+      ],
+      "mean_metrics": {
+        "reach": 0.21118186217447993,
+        "grasp": 0.014895833333333334,
+        "goal": 0.007067476759062763
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 491520,
+      "revision": 2
+    },
+    {
+      "episodes": 32,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_episode_length": 300.0,
+      "phase_frames": [
+        6839,
+        457,
+        2304
+      ],
+      "mean_metrics": {
+        "reach": 0.25052032830664045,
+        "grasp": 0.03947916666666667,
+        "goal": 0.007367463126611256
+      },
+      "environment_steps": 9600,
+      "seed_start": 70020000,
+      "frames": 524288,
+      "revision": 2
+    }
+  ],
+  "decisions": [
+    {
+      "event": "planner_applied",
+      "frames": 54272,
+      "seconds": 244.12,
+      "call": 1,
+      "evidence_frame": 32768,
+      "decision": {
+        "action": "revise_curriculum",
+        "leaves": [
+          {
+            "name": "approach_handle",
+            "success_condition": {
+              "type": "metric_at_least",
+              "metric": "reach",
+              "threshold": 0.8
+            },
+            "reward": {
+              "native": 1.0,
+              "reach": 1.0,
+              "grasp": 0.0,
+              "goal": 0.0,
+              "phase_bonus": 0.0
+            }
+          },
+          {
+            "name": "contact_handle",
+            "success_condition": {
+              "type": "metric_at_least",
+              "metric": "grasp",
+              "threshold": 0.8
+            },
+            "reward": {
+              "native": 1.0,
+              "reach": 0.25,
+              "grasp": 0.75,
+              "goal": 0.0,
+              "phase_bonus": 0.0
+            }
+          },
+          {
+            "name": "native_goal",
+            "success_condition": {
+              "type": "native_success"
+            },
+            "reward": {
+              "native": 1.0,
+              "reach": 0.0,
+              "grasp": 0.25,
+              "goal": 0.75,
+              "phase_bonus": 0.0
+            }
+          }
+        ],
+        "head_sources": {
+          "approach_handle": "native_goal",
+          "contact_handle": "native_goal",
+          "native_goal": "native_goal"
+        },
+        "focus_names": [
+          "approach_handle",
+          "contact_handle",
+          "root"
+        ],
+        "config_changes": {
+          "dense_reward_scale": 1.0,
+          "frontier_reset_probability": 1.0
+        },
+        "reason": "Observed: after 32768 frames, development had 0/32 successes and training had 0/108; mean reach was 0.072 in development and 0.034 in training, grasp was 0 in both, and mean goal was near zero. Hypothesis: sparse native success with dense_reward_scale 0.01 gives too little directional signal for initial approach. Reach and contact handoffs add metric-based training milestones; final success remains the native predicate. Stronger bounded potential shaping should reward approach and door opening, while replay can focus contact training on real reached states when available.",
+        "memory": "Initial evidence: at 32768 frames, development success was 0/32 and training success 0/108; mean reach was 0.072 development and 0.034 training, grasp was 0 in both, and mean goal was 0.012 development and 0.008 training. Hypothesis: sparse native reward plus dense_reward_scale 0.01 is insufficient to teach approach. This revision tests approach then contact training with bounded potential shaping and replay of actual reached states. Metric thresholds are training handoffs only; native success still requires hinge qpos > 0.3. Contact metric is evidence of fingerpad contact, not guaranteed stable grasp. Score this prediction only against exposure after application; development episodes are repeated evidence, not independent final-test evidence.",
+        "experiment": {
+          "hypothesis": "Weak approach progress is caused in part by sparse native reward and very small potential-shaping scale; reach and contact focused stages with stronger bounded shaping will create more real handoffs and increase door opening progress.",
+          "evidence": "At 32768 frames there were 0/32 development and 0/108 training successes, reach means were 0.072 and 0.034 respectively, grasp was zero, and goal means were 0.012 and 0.008.",
+          "predicted_effect": "Over the next 32768 frames, reach threshold crossings should become observable; if actual contact-stage entries are reached, replay should let that focus train from them. Root development should show increased reach, grasp, or goal progress, though success may remain zero.",
+          "failure_signal": "After 32768 frames, reach crossings remain absent or near absent, contact receives no actual entry states or shows no contact progress, and fresh-root development metrics remain flat."
+        },
+        "review_after_frames": 32768
+      },
+      "revision": 1,
+      "next_review": 87040
+    },
+    {
+      "event": "planner_applied",
+      "frames": 110592,
+      "seconds": 585.72,
+      "call": 2,
+      "evidence_frame": 98304,
+      "decision": {
+        "action": "keep_training",
+        "reason": "Since revision 1 was applied, 44032 transitions have elapsed. The predicted reach crossings occurred: there were 10 approach completions. But the current focus completion rate is 10/153 (0.065), below the 0.3 graduation threshold, and exposure is below B/8 (65536), so the focus correctly remains on approach_handle. Development success remains 0/32; reach rose from 0.072 before revision to 0.148 and then 0.118, while grasp and goal remain very low. This suggests some approach progress but little contact or door opening. Contact and root have received no training-focus frames, so replay's effect is not yet assessed. Keep the queue and allow the approach focus more exposure.",
+        "memory": "After revision 1 was applied at frame 54272, 44032 transitions produced 10 approach completions. The prior prediction of observable reach crossings was met; replay impact is not yet assessed because contact_handle has received zero training-focus frames. Current approach completion rate is 10/153=0.065, below the 0.3 graduation rule, and exposure is below B/8=65536. Post-revision fresh-reset development had 0/32 successes; reach means were 0.148 then 0.118 versus 0.072 before revision, while grasp stayed near zero and goal near 0.01. Treat this as weak approach progress, not evidence of stable contact or native success. Door success still requires hinge qpos > 0.3; development episodes are repeated evidence, not independent final-test evidence.",
+        "review_after_frames": 32768
+      },
+      "revision": 1,
+      "next_review": 143360
+    },
+    {
+      "event": "planner_applied",
+      "frames": 144384,
+      "seconds": 773.47,
+      "call": 3,
+      "evidence_frame": 131072,
+      "decision": {
+        "action": "keep_training",
+        "reason": "Revision 1 has produced 15 approach and 10 contact handoffs, but no native successes. The contact focus has received 11,264 transitions and completed 10 of 52 training episodes (0.192), below the 0.3 graduation rate and the 65,536-transition exposure threshold. Keep the current queue and replay setting while this focus gathers exposure. Fresh-reset development remains 0/32 successes; mean reach is 0.116, grasp 0, and goal 0.009. These repeated development episodes do not establish reliable contact or task success.",
+        "memory": "Since revision 1 was applied at frame 54,272, approach handoffs occurred and the training focus has moved to contact_handle. At frame 131,072, contact_handle had 11,264 focus transitions and 10 completions in 52 episodes (0.192), so it has not met either graduation condition. Training recorded 15 approach and 10 contact handoffs but 0 native successes. Fresh-reset development still had 0/32 successes, with reach 0.116, grasp 0, and goal 0.009; treat these repeated episodes as correlated evidence. Door contact is binary evidence of fingerpad contact, not a stable grasp, and native success requires hinge qpos > 0.3. Assess transfer after further contact-focus exposure.",
+        "experiment": {
+          "hypothesis": "Continuing contact-focused training with replay of actual reached states may improve handle contact and prepare the policy for opening, while preserving the native success test.",
+          "evidence": "There are 10 contact handoffs and the contact focus has 11,264 transitions, but its completion rate is 10/52 and fresh-reset development grasp and goal metrics remain near zero.",
+          "predicted_effect": "After more contact-focus exposure, contact completion or development grasp and goal progress may increase; native success may remain absent.",
+          "failure_signal": "Contact completion remains below 0.3 after sufficient exposure, or fresh-reset development grasp and goal progress remain flat."
+        },
+        "review_after_frames": 32768
+      },
+      "revision": 1,
+      "next_review": 177152
+    },
+    {
+      "event": "planner_applied",
+      "frames": 206848,
+      "seconds": 1136.74,
+      "call": 4,
+      "evidence_frame": 196608,
+      "decision": {
+        "action": "keep_training",
+        "reason": "Since the last decision, contact handoffs rose from 10 to 50, and the contact focus received 66,296 transitions, enough to move the queue to root. This supports the predicted increase in training handoffs, but fresh-reset development still shows no native successes and almost no grasp or door-opening progress. Root focus has received only 11,264 transitions so far, with 36 training episodes and 0 successes. Keep the queue and give root more exposure before changing the curriculum.",
+        "memory": "After the prior decision, contact handoffs increased from 10 to 50 and the contact focus reached 66,296 transitions, meeting the B/8 exposure rule; the queue moved to root at frame 185,344. This supports the handoff prediction but does not show reliable transfer: fresh-reset development remains 0/32 successes, with grasp near zero and goal around 0.007\u20130.011. At frame 196,608, root focus had 11,264 transitions, 36 episodes, and 0 successes. Door contact is binary contact evidence, not a stable grasp; goal potential 1 does not prove native success, which requires hinge qpos > 0.3. Development episodes repeat the same seed start and are correlated. Reassess after root receives more exposure.",
+        "experiment": {
+          "hypothesis": "More fresh-reset root training can improve transfer from the approach and contact skills to sustained door opening while preserving the native success predicate.",
+          "evidence": "The contact focus received 66,296 transitions and contact handoffs increased to 50, but five fresh-reset development evaluations still show 0/32 successes each and negligible grasp and goal metrics. Root focus has only 11,264 transitions so far.",
+          "predicted_effect": "After another 32,768 frames, root development may show increased reach, grasp, or goal progress; native success may remain absent.",
+          "failure_signal": "After further root exposure, fresh-reset development metrics remain flat and native success remains absent."
+        },
+        "review_after_frames": 32768
+      },
+      "revision": 1,
+      "next_review": 239616
+    },
+    {
+      "event": "planner_applied",
+      "frames": 275456,
+      "seconds": 1516.47,
+      "call": 5,
+      "evidence_frame": 262144,
+      "decision": {
+        "action": "keep_training",
+        "reason": "Since the previous decision was applied at frame 206848, another 55296 transitions have elapsed. The root focus has received 76800 transitions across 256 episodes, with 0 native successes; as the final focus, it continues for the remaining budget. The prior prediction of increased development progress is only weakly supported: the latest fresh-reset evaluation shows reach rising from 0.163 to 0.185 and grasp from 0.0002 to 0.0010, while goal fell from 0.0075 to 0.0058. Native success remains 0/32. Continue training while reach is improving, without treating contact or small metric changes as reliable task completion.",
+        "memory": "After the prior decision was applied at frame 206848, 55296 transitions elapsed. Root focus began at frame 185344 and has now received 76800 transitions across 256 training episodes, with 0 successes. The latest fresh-reset development evaluation remains 0/32 native successes. Compared with frame 196608, mean reach increased from 0.163 to 0.185, grasp from 0.0002 to 0.0010, and goal decreased from 0.0075 to 0.0058. This weakly supports reach progress but not reliable contact or door opening. Door success requires hinge qpos > 0.3; grasp is binary contact evidence, and development episodes are repeated, correlated evidence.",
+        "experiment": {
+          "hypothesis": "Continued root training may turn the weak reach trend into more reliable handle contact and door opening while retaining the native success predicate.",
+          "evidence": "After 55296 transitions since application, root has 76800 total transitions and 256 episodes. Fresh-reset reach increased modestly, grasp remains near zero, goal did not increase, and native success remains absent.",
+          "predicted_effect": "After another 32768 transitions, fresh-reset development may show further reach improvement and measurable grasp or goal progress; native success may still be absent.",
+          "failure_signal": "Fresh-reset reach stops improving and grasp and goal remain near zero after further root exposure."
+        },
+        "review_after_frames": 32768
+      },
+      "revision": 1,
+      "next_review": 308224
+    },
+    {
+      "event": "planner_applied",
+      "frames": 347136,
+      "seconds": 1902.89,
+      "call": 6,
+      "evidence_frame": 327680,
+      "decision": {
+        "action": "revise_curriculum",
+        "leaves": [
+          {
+            "name": "approach_handle",
+            "success_condition": {
+              "type": "metric_at_least",
+              "metric": "reach",
+              "threshold": 0.8
+            },
+            "reward": {
+              "native": 1.0,
+              "reach": 1.0,
+              "grasp": 0.0,
+              "goal": 0.0,
+              "phase_bonus": 0.0
+            }
+          },
+          {
+            "name": "contact_handle",
+            "success_condition": {
+              "type": "metric_at_least",
+              "metric": "grasp",
+              "threshold": 0.8
+            },
+            "reward": {
+              "native": 1.0,
+              "reach": 0.25,
+              "grasp": 0.75,
+              "goal": 0.0,
+              "phase_bonus": 0.0
+            }
+          },
+          {
+            "name": "native_goal",
+            "success_condition": {
+              "type": "native_success"
+            },
+            "reward": {
+              "native": 1.0,
+              "reach": 0.0,
+              "grasp": 0.25,
+              "goal": 0.75,
+              "phase_bonus": 0.0
+            }
+          }
+        ],
+        "head_sources": {
+          "approach_handle": "approach_handle",
+          "contact_handle": "contact_handle",
+          "native_goal": "native_goal"
+        },
+        "config_changes": {},
+        "focus_names": [
+          "native_goal",
+          "root"
+        ],
+        "reason": "Since the previous decision was applied at frame 275456, 52224 transitions elapsed. Its prediction of further fresh-reset progress failed: development reach was 0.0063 at frame 294912 and 0.00145 at 327680, with grasp 0, goal 0.000096, and 0/32 native successes in the latest evaluation. The root focus has received 142336 transitions and 472 episodes with no training successes; cumulative training shows 48 approach and 58 contact handoffs but no native completions. Hypothesis: the current focus queue gives no dedicated training exposure to native_goal despite actual contact handoffs. Focus native_goal, then root, so the goal policy can train from valid reached snapshots before returning to full-task training. Only the original hinge threshold counts as task success.",
+        "memory": "The prior prediction of improving fresh-reset reach after application at frame 275456 was not supported: post-application development reach was 0.0063 then 0.00145, while grasp and goal stayed near zero and native success remained 0/32. Root received 142336 transitions across 472 episodes with no training successes. Training recorded 48 approach and 58 contact handoffs but zero native completions. Door contact is binary contact evidence, not stable grasp; native success requires hinge qpos > 0.3. Development evaluations repeat the same seed start and are correlated. Focus native_goal to use only actual reached snapshots for additional goal-phase training, then return to root; assess transfer only with fresh-reset development and the exact native predicate.",
+        "experiment": {
+          "hypothesis": "A dedicated native_goal focus using valid contact-frontier snapshots may improve door-opening behavior that has received little training exposure, while preserving full-task root training for the remaining budget.",
+          "evidence": "There have been 58 contact handoffs but no native completions; the current focus queue omits native_goal. Recent fresh-reset development reach collapsed and grasp, goal, and native success remain near zero.",
+          "predicted_effect": "After native_goal-focused exposure, fresh-reset development may show increased grasp or door-angle progress; native success may still be absent.",
+          "failure_signal": "After the focused exposure, fresh-reset development still shows negligible grasp and goal progress with no native successes."
+        },
+        "review_after_frames": 32768
+      },
+      "revision": 2,
+      "next_review": 379904
+    },
+    {
+      "event": "planner_applied",
+      "frames": 402432,
+      "seconds": 2239.55,
+      "call": 7,
+      "evidence_frame": 393216,
+      "decision": {
+        "action": "keep_training",
+        "reason": "Since the decision was applied at frame 347136, native_goal focus has received 46080 transitions across 155 episodes, with 0 current-focus successes. It has not reached the B/8 exposure threshold of 65536 transitions or the 0.3 completion-rate criterion, so keep the queue unchanged. The earlier prediction of increased fresh-reset progress is weakly supported: after application, development reach rose from 0.0213 to 0.1716, goal from 0.0077 to 0.0093, and the latest evaluation recorded 1/32 native successes. Grasp remains near zero, and repeated evaluations use the same seed start, so this is not reliable evidence of transfer. Continue training while progress is emerging; reassess after another 32768 frames.",
+        "memory": "After application at frame 347136, native_goal focus received 46080 transitions and 155 episodes with 0 current-focus successes; it has not met the 65536-transition B/8 threshold or 0.3 completion criterion. Post-application fresh-reset development reach increased from 0.0213 to 0.1716, goal from 0.0077 to 0.0093, and the latest evaluation recorded 1/32 native successes; grasp remains near zero. This weakly supports the prior progress prediction but does not establish reliable transfer because evaluations repeat the same seed start and are correlated. Door success requires hinge qpos > 0.3; grasp contact and clipped goal potential do not prove native success. Continue the current focus until its exposure threshold or completion criterion, then assess fresh-reset root performance.",
+        "experiment": {
+          "hypothesis": "Continuing native_goal focus through its exposure threshold may build on the small fresh-reset reach and door-angle gains while preserving the native success predicate.",
+          "evidence": "Since application, fresh-reset development reach and goal increased and one of 32 episodes succeeded, but grasp remains near zero and current-focus training recorded 0 successes across 155 episodes.",
+          "predicted_effect": "After another 32768 frames, fresh-reset development may retain or extend reach and goal progress; reliable native success may remain absent.",
+          "failure_signal": "Fresh-reset reach and goal return to near-zero levels, or native successes do not recur after the additional focus exposure."
+        },
+        "review_after_frames": 32768
+      },
+      "revision": 2,
+      "next_review": 435200
+    },
+    {
+      "event": "planner_applied",
+      "frames": 441344,
+      "seconds": 2445.0,
+      "call": 8,
+      "evidence_frame": 425984,
+      "decision": {
+        "action": "keep_training",
+        "reason": "Since the previous decision was applied at frame 402432, 23552 transitions have elapsed, short of its predicted 32768-frame interval. Fresh-reset development at frame 425984 shows reach rising from 0.172 to 0.204 and grasp from 0.00085 to 0.00490, while goal fell from 0.00930 to 0.00633; native successes fell from 1/32 to 0/32. This weakly supports reach and contact progress, but not door opening or reliable task success. The current root focus began at frame 412672 and has 44 episodes with 0 successes; it is the final focus and gets the remaining budget. Door success still requires hinge qpos > 0.3, and contact or clipped goal potential alone does not establish it.",
+        "memory": "After the keep decision at frame 402432, 23552 transitions elapsed. Compared with fresh-reset development at 393216, reach rose from 0.1716 to 0.2036 and grasp from 0.00085 to 0.00490, but goal fell from 0.00930 to 0.00633 and native successes went from 1/32 to 0/32. The prior progress prediction is only partly supported, and its full 32768-frame interval has not elapsed. The root focus began at 412672 and currently has 44 training episodes with 0 successes; root is the final focus and receives the remaining budget. Door native success requires hinge qpos > 0.3. Grasp is binary contact evidence, not stable grasp, and development episodes use repeated seeds, so they are correlated evidence.",
+        "experiment": {
+          "hypothesis": "Continued fresh-reset root training may build on the small reach and contact gains and improve transfer to door opening.",
+          "evidence": "Since the prior decision, reach and grasp increased, but goal decreased and the latest development evaluation had 0/32 native successes. Root focus has 44 episodes and 0 successes so far.",
+          "predicted_effect": "After another 32768 transitions, fresh-reset development may retain or extend reach and contact progress; native success may remain absent.",
+          "failure_signal": "Fresh-reset reach and grasp stop improving or regress, with goal and native successes remaining negligible."
+        },
+        "review_after_frames": 32768
+      },
+      "revision": 2,
+      "next_review": 474112
+    }
+  ],
+  "final_test": {
+    "episodes": 256,
+    "successes": 0,
+    "success_rate": 0.0,
+    "mean_episode_length": 300.0,
+    "phase_frames": [
+      71532,
+      2376,
+      2892
+    ],
+    "mean_metrics": {
+      "reach": 0.14559019192198455,
+      "grasp": 0.0020572916666666665,
+      "goal": 0.01015181228434847
+    },
+    "environment_steps": 76800,
+    "seed_start": 120020000,
+    "selected_frame": 393216,
+    "selected_development_success": 0.03125,
+    "selection": "max raw development success; earliest on ties"
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "piston_routing_mixed_r2",
+  "max_steps": 4200,
+  "phases": [
+    {
+      "name": "check_chest_for_piston",
+      "kind": "inspect_chest",
+      "item": "piston",
+      "count": 1,
+      "prompt": "inspect the nearby chest for a piston",
+      "timeout_steps": 60
+    },
+    {
+      "name": "collect_iron_ore",
+      "kind": "mine",
+      "item": "iron_ore",
+      "count": 1,
+      "prompt": "mine iron ore, break the iron ore block, collect the iron ore",
+      "timeout_steps": 850
+    },
+    {
+      "name": "collect_redstone",
+      "kind": "mine",
+      "item": "redstone",
+      "count": 1,
+      "prompt": "mine redstone ore, break the redstone ore, collect redstone",
+      "timeout_steps": 850
+    },
+    {
+      "name": "collect_stripped_oak_log",
+      "kind": "mine",
+      "item": "stripped_oak_log",
+      "count": 1,
+      "prompt": "chop down the tree, break and collect the stripped oak log",
+      "timeout_steps": 700
+    },
+    {
+      "name": "craft_oak_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 3,
+      "prompt": "craft oak planks",
+      "timeout_steps": 240
+    },
+    {
+      "name": "collect_oak_planks",
+      "kind": "mine",
+      "item": "oak_planks",
+      "count": 3,
+      "prompt": "break and collect oak plank blocks, chop the wooden plank blocks, gather the dropped oak planks",
+      "timeout_steps": 600
+    },
+    {
+      "name": "smelt_iron_ingot",
+      "kind": "smelt",
+      "item": "iron_ingot",
+      "count": 1,
+      "prompt": "smelt an iron ingot",
+      "timeout_steps": 360
+    },
+    {
+      "name": "craft_piston",
+      "kind": "craft",
+      "item": "piston",
+      "count": 1,
+      "prompt": "craft a piston",
+      "timeout_steps": 300
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "piston_task_r2",
+    "name": "obtain_piston",
+    "description": "Check the nearby chest, collect all missing corridor sources before opening another GUI, process the materials, and craft one piston.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "chest_piston_leaf_r2",
+        "phase": "check_chest_for_piston",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "piston",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "iron_source_branch_r2",
+        "name": "collect_missing_iron_ore",
+        "description": "Keep a held ingot; otherwise remove and collect the first physical corridor source without interrupting navigation to smelt it yet.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "iron_ingot"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "iron_already_processed_r2",
+            "name": "iron_ingot_held",
+            "description": "The required iron ingot is already held.",
+            "children": []
+          },
+          {
+            "type": "phase",
+            "node_id": "iron_ore_leaf_r2",
+            "phase": "collect_iron_ore",
+            "executor": {
+              "type": "rl"
+            }
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "redstone_inventory_branch_r2",
+        "name": "acquire_missing_redstone",
+        "description": "Skip redstone mining when redstone is already held; otherwise continue forward from the cleared iron source.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "redstone"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "redstone_ready_r2",
+            "name": "redstone_ready",
+            "description": "The required redstone is already held.",
+            "children": []
+          },
+          {
+            "type": "phase",
+            "node_id": "redstone_ore_leaf_r2",
+            "phase": "collect_redstone",
+            "executor": {
+              "type": "rl"
+            }
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "wood_source_branch_r2",
+        "name": "choose_wood_source",
+        "description": "Use the log route when its physical or collected source exists; otherwise collect the supplied plank blocks.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "block_in_range",
+                "blocks": [
+                  "oak_log",
+                  "stripped_oak_log"
+                ],
+                "max_distance": 32
+              },
+              {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "oak_log"
+                ],
+                "count": 1
+              },
+              {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "stripped_oak_log"
+                ],
+                "count": 1
+              }
+            ]
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "log_to_planks_route_r2",
+            "name": "log_to_planks",
+            "description": "Use a held usable log or collect the nearby log, then craft enough planks.",
+            "children": [
+              {
+                "type": "xor",
+                "node_id": "held_log_branch_r2",
+                "name": "check_held_log",
+                "description": "Avoid chopping again when a usable log variant is already held.",
+                "selector": {
+                  "type": "minestudio_condition",
+                  "condition": {
+                    "type": "any",
+                    "conditions": [
+                      {
+                        "type": "inventory_count_at_least",
+                        "items": [
+                          "oak_log"
+                        ],
+                        "count": 1
+                      },
+                      {
+                        "type": "inventory_count_at_least",
+                        "items": [
+                          "stripped_oak_log"
+                        ],
+                        "count": 1
+                      }
+                    ]
+                  }
+                },
+                "children": [
+                  {
+                    "type": "seqand",
+                    "node_id": "log_already_held_r2",
+                    "name": "log_ready",
+                    "description": "A usable log is already held.",
+                    "children": []
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "stripped_oak_log_leaf_r2",
+                    "phase": "collect_stripped_oak_log",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "phase",
+                "node_id": "plank_craft_leaf_r2",
+                "phase": "craft_oak_planks",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "oak_planks",
+                    "count": 3
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "phase",
+            "node_id": "physical_planks_leaf_r2",
+            "phase": "collect_oak_planks",
+            "executor": {
+              "type": "rl"
+            }
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "iron_processing_branch_r2",
+        "name": "finish_iron_processing",
+        "description": "After all physical collection is complete, smelt the collected ore only when an ingot is still missing.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "iron_ingot"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "iron_ingot_ready_r2",
+            "name": "iron_ready",
+            "description": "The required iron ingot is already held.",
+            "children": []
+          },
+          {
+            "type": "phase",
+            "node_id": "iron_smelt_leaf_r2",
+            "phase": "smelt_iron_ingot",
+            "executor": {
+              "type": "script",
+              "skill": "smelt",
+              "arguments": {
+                "item": "iron_ingot",
+                "count": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "piston_craft_leaf_r2",
+        "phase": "craft_piston",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "piston",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Defer smelting until every missing world source has been collected. Iron mining itself succeeded in every observed attempt, but both runs that needed redstone after smelting exhausted the horizon mining stone and coal, whereas redstone was collected in 38 steps when reached before another GUI action. Preserve the successful iron, redstone, log, and GUI behaviors. The physical-plank route failed across all four applicable episodes with zero planks despite nearby visible oak_planks, so broaden its conditioning with related phrases describing the same plank-breaking behavior and shorten each attempt from 1000 to 600 steps to obtain more fresh controller samples within the 4200-frame cap."
+}

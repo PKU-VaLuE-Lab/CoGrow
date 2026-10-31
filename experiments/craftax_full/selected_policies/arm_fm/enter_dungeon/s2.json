@@ -1,0 +1,13 @@
+{
+  "format": "beat_phase_policy_run",
+  "format_version": 1,
+  "config": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/enter_dungeon/s2/config.json",
+  "skills": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/enter_dungeon/s2/inputs/runtime_skills.json",
+  "completed_skills": [],
+  "current_skill": "enter_dungeon",
+  "total_frames": 717225984,
+  "latest_checkpoint": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/enter_dungeon/s2/checkpoints/selected_800M.msgpack",
+  "selection_success_rate": 0.63671875,
+  "source_manifest": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/enter_dungeon/s2/selected_manifest_800M.json",
+  "note": "Selected-policy metadata only; optimizer, training histories, planner memory and weights omitted. A running status in the source describes checkpoint time, not final run completion."
+}

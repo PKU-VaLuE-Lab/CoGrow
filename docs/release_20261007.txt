@@ -1,0 +1,220 @@
+# BEAT
+
+**Bottleneck-Guided Self-Evolution of Embodied Agents for Long-Horizon Tasks.**
+Anonymous research code for Full Craftax, state-based Language Table, and the
+30-task Minecraft mixed-start suite. BEAT adapts task organization through
+execution feedback and trains the associated controllers. Minecraft also
+supports frozen STEVE-1 evaluation and controller fine-tuning ablations.
+
+| Domain | Retained experiments | Entry point |
+|---|---|---|
+| Full Craftax | BEAT, PPO, PQN, SAC, GRPO, fixed-prior PPO, ARM-FM, SkillRL, Voyager adaptations | `python -m beat.craftax.run` |
+| Language Table | BEAT, PPO, SAC; four tasks, three seeds | `python -m beat.language_table.train` |
+| Minecraft | BEAT and Point on 30 tasks; frozen planning baselines; Chain/Code; six-task RL ablation | `python -m beat.minecraft.run` |
+
+The release contains source, task specifications, dependency patches, and
+focused unit tests. Training histories, trained weights, personal paths,
+account configuration, and Git history are excluded. Read
+[REPRODUCTION.md](REPRODUCTION.md) before comparing new runs with paper tables:
+the historical configurations and manuscript are not identical in every detail.
+
+## Installation
+
+Run commands from this directory. Use separate Python environments for the
+three domains. Install BEAT in editable mode so task assets remain available:
+
+```sh
+python -m pip install -e .
+```
+
+Craftax uses Python 3.11 or newer and a JAX-compatible accelerator:
+
+```sh
+python -m pip install -r requirements/craftax.txt
+```
+
+The JAX/Flax/Optax/Orbax versions match the environment used for this release's
+CPU checks. CUDA installation and full training were not rerun for this release.
+For CPU-only checks, replace `jax[cuda12]` with `jax` in the requirements file.
+
+Language Table uses Python 3.10 and PyTorch:
+
+```sh
+python scripts/fetch_dependencies.py language_table
+python -m pip install -r requirements/language_table.txt
+python -m pip install --no-deps -e third_party/language-table
+```
+
+Its small patch replaces TensorFlow file I/O with Python file I/O. The state
+simulator does not need the upstream dataset-training stack. Task dynamics,
+rewards, and observations are unchanged by that patch.
+
+Minecraft uses Python 3.10, Java 8, and a working MineStudio rendering setup:
+
+```sh
+python scripts/fetch_dependencies.py minecraft
+python -m pip install -r requirements/minecraft.txt
+python -m pip install -e third_party/MineStudio
+```
+
+Follow [MineStudio's rendering setup](https://craftjarvis.github.io/MineStudio/overview/installation.html#install-the-rendering-tool)
+for the host machine. The dependency patch preserves the experiment's explicit
+worker ports, bounded concurrent resets, and failed-launch cleanup.
+Download the engine and the pretrained STEVE-1 model separately:
+
+```sh
+export MINESTUDIO_DIR="$PWD/assets/minecraft_runtime"
+python -c 'from minestudio.simulator.entry import check_engine; check_engine(skip_confirmation=True)'
+python -c 'from huggingface_hub import snapshot_download; snapshot_download("CraftJarvis/MineStudio_STEVE-1.official", local_dir="assets/models/steve1")'
+```
+
+Alternatively pass `--jar` and `--steve`, or set `BEAT_MINECRAFT_JAR` and
+`BEAT_STEVE_MODEL`. The jar must remain inside its engine directory at
+`engine/build/libs/mcprec-6.13.jar`. Existing JARVIS assets can be supplied through
+`JARVIS1_ASSETS`. Dependency fetches use new directories; they do not update an
+existing checkout.
+
+## Planner
+
+Adaptive training and planning-baseline compilation call `beat/planner.py`.
+The archived integration uses the Codex CLI, its `codex-code-mode-host` companion,
+Linux `bwrap`, and local authentication in `~/.codex/auth.json`. These executables
+and credentials are external requirements. The integration uses CLI options
+`--ignore-user-config` and `--ignore-rules`; a compatible CLI build is required.
+Model identifiers are not pinned model snapshots. The archived default is
+`gpt-5.6-sol`; availability depends on the account/provider. Frozen Minecraft
+evaluation and native RL baselines require no planner access.
+
+## Full Craftax
+
+```sh
+python -m beat.craftax.run --method beat --task collect_diamond --seed 0 --output runs/craftax/beat/collect_diamond/s0
+python -m beat.craftax.run --method ppo --task collect_diamond --seed 0 --output runs/craftax/ppo/s0
+```
+
+Methods: `beat`, `ppo`, `pqn`, `sac`, `grpo`, `weak_prior`, `strong_prior`,
+`arm_fm`, `skillrl`, `voyager`. Tasks: `collect_diamond`, `enter_dungeon`,
+`unlock_gnomish_ladder`, `enter_gnomish_mines`.
+
+Native PPO/PQN/SAC/GRPO and the archived weak reward prior learn a shared policy
+and report all four goals; run each seed once. BEAT, fixed phase PPO, and the
+structured adaptations train separately for each target. Algorithm constants
+are in `beat/craftax/parameters.py`, `native_parameters.py`, and `pqn.py`.
+The public budget is 800M transitions. BEAT uses 1024 environments, 64-step
+rollouts, four PPO epochs, and eight minibatches. Planner reviews are scheduled
+every 50M transitions. Task rewards and initial organizations live in
+`assets/craftax/`.
+
+BEAT and fixed phase PPO save `manifest.json`, `best_manifest.json`, and
+checkpoints. Best selection uses complete-task development success, and the
+selected manifest preserves its corresponding tree. Evaluate on independent
+fresh worlds:
+
+```sh
+python -m beat.craftax.evaluate --manifest runs/craftax/beat/collect_diamond/s0/best_manifest.json --output runs/craftax/beat/collect_diamond/s0/test.json
+python third_party/craftax_baselines/evaluate_reference.py --algorithm pqn --checkpoint runs/craftax/pqn/s0/checkpoints/SELECTED.msgpack --output runs/craftax/pqn/s0/test.json
+```
+
+The native evaluator also accepts `ppo`, `sac`, and `grpo`. Select a checkpoint
+using development outcomes before final evaluation. ARM-FM has its own evaluator
+at `python -m beat.craftax.baselines.arm_fm.evaluate --help`, since its reward
+machine has a different policy embedding. SkillRL and Voyager use the BEAT tree
+evaluator. Resume phase learners with `--resume-manifest`; this restores policy
+and organization, not an exact in-flight simulator/optimizer replay.
+
+## Language Table
+
+```sh
+python -m beat.language_table.train --method beat --task block_to_absolute --seed 0 --output-dir runs/language_table/beat/block_to_absolute/s0
+```
+
+Repeat for methods `beat`, `ppo`, `sac`, tasks `block_to_absolute`,
+`block_to_block`, `block_to_reloc`, `separate_blocks`, and seeds 0, 1, 2.
+The observation is 31-dimensional privileged geometry, with no RGB or language
+encoder. Policies have width 128. PPO uses 32 environments, 256-step rollouts,
+minibatches of 4096, and ten epochs. BEAT may create at most three leaves.
+
+Training ends at the common 9,961,472-transition comparison point and evaluates
+64 independent episodes per seed. Outputs include the learned curriculum,
+SB3 checkpoints, development history, and final evaluation in `manifest.json`.
+
+## Minecraft
+
+Frozen BEAT evaluation uses the supplied 30 task trees, 32 episodes per task,
+and up to 32 parallel environment workers:
+
+```sh
+python -m beat.minecraft.run --output runs/minecraft/beat
+python -m beat.minecraft.run --method point --output runs/minecraft/point
+```
+
+Use `--tasks bucket iron_nugget` for a subset. `--seed-offset` is added to each
+task's original seed range; the default uses independent seeds. Use the same
+offset for paired method comparisons. The public runner balances 32 episodes
+across each task's starts. An inference actor batches actions for environment
+workers; actor count and GPU devices are separate hardware settings. Select
+devices explicitly with `--actor-device cuda:0` or `cuda:0,cuda:1`. Rollouts
+start from fresh worlds; world-checkpoint reuse is excluded.
+
+To develop new trees, use the original feedback loop:
+
+```sh
+python -m beat.minecraft.mixed_pilot --tasks bucket --output runs/minecraft/development
+python -m beat.minecraft.workbench_pilot --output runs/minecraft/workbench_development
+```
+
+The latter is the crafting-table task. Other tasks use `mixed_pilot`; three
+planner calls create r0, r1, and r2. Lantern's archived artifact uses a fourth
+revision. `mixed_pilot --frozen-sources DIR` freezes the best development tree
+and its JARVIS/XENON plans for a separate seed range. Its `--seeds` value counts
+seeds **per start variant**, unlike the 32-total-episode public runner.
+
+Additional paper comparisons:
+
+```sh
+python -m beat.minecraft.extra_baselines --main-episodes 32 --other-episodes 32 --workers 32 --output runs/minecraft/flat_baselines
+python -m beat.minecraft.offline_baselines --methods plan4mc_frozen reflexion_frozen --output runs/minecraft/planning_baselines
+python -m beat.minecraft.structure_ablation --simple-episodes 32 --other-episodes 32 --output runs/minecraft/structures
+```
+
+These are shared-controller adaptations with frozen evaluation-time plans,
+not the full original agents on their original benchmarks. The suite supplies
+observable mixed starts and shared GUI tools for crafting, smelting, equipment,
+and chests. See `mixed_tasks.py` and `extra_baselines.py` for the task definitions.
+
+Controller PPO for the six-task ablation:
+
+```sh
+python -m beat.minecraft.rl_finetune --task bucket --spec assets/minecraft/specs/bucket.json --updates 10 --output runs/minecraft/rl/bucket
+```
+
+Tasks are Bucket, IronNugget, Shield, TripwireHook, Jukebox, and Crossbow (CLI
+identifiers are listed by `--help`). Fixed settings use 32 workers, 128 collected
+episodes per update, two PPO epochs, learning rate 2e-5, and pretrained-policy
+KL coefficient 0.2. Training and reference devices can be selected independently.
+`rl_finetune_shield_experts` preserves the later phase-expert continuation;
+its source-run and evaluation-control inputs are explicit CLI arguments.
+
+## Layout and scope
+
+`beat/tree` contains the Minecraft control-tree runtime; `beat/craftax/tree.py`
+is its vectorized JAX counterpart. Domain code stays in its own package.
+`third_party/craftax_baselines` retains only the required baseline learner and
+model code. Stable optimizer settings are Python constants rather than a large
+configuration hierarchy. Seeds, task/method selection, device placement,
+external model paths, and checkpoint/output locations remain configurable.
+
+The release excludes the old 67-goal launcher, additional Minecraft calibration
+tasks and hand-written tree bank, online comparison agents, Minecraft ReAct and
+Voyager prototypes, world-state reuse, automatic GPU placement/reservation, and
+unused ICM/E3B/RND exploration branches. The Craftax Voyager adaptation remains.
+
+Validation passed 93 focused unit tests (13 Craftax, 77 Minecraft, 3 Language
+Table). Differential checks preserved 636 Minecraft task/seed starts, 29
+mixed-task JARVIS plans, and all retained observation fields over 120 synthetic
+updates. Two PPO updates on a small synthetic environment matched the previous
+implementation's policy, optimizer, environment, and RNG state. Syntax,
+imports, CLI wiring, and all 30 Minecraft tree assets were also checked.
+No full training run, Minecraft simulation episode, or paper-score reproduction
+was performed during this cleanup. See
+[THIRD_PARTY.md](THIRD_PARTY.md) for dependency sources and licensing.

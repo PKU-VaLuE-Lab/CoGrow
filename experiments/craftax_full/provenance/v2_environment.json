@@ -1,0 +1,19 @@
+{
+  "python": "3.11.15 (main, Jun 11 2026, 15:20:16) [GCC 14.3.0]",
+  "packages": {
+    "jax": "0.6.1",
+    "jaxlib": "0.6.1",
+    "flax": "0.10.6",
+    "optax": "0.2.5",
+    "craftax": "1.6.1"
+  },
+  "environment_sha256": {
+    "game_logic.py": "a33eecd4092163bc565f57735e3812380620b354c19f1444c597c4885d1074ed",
+    "constants.py": "2048f0d5fc77239ca0468c2732fcd8422094daf440a86491073e881fb3b3f66c",
+    "craftax_state.py": "1970e1b6fd073a696e654c4881975f2dcb2a39148d7c47da7ee43e4f9c53f6b5"
+  },
+  "verified_at": "2026-10-19T15:04:22.146642+00:00",
+  "comparison_origin": "runs/beat_online_weak_prior_sol_20261019/environment.json",
+  "source_directory": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/lib/craftax/craftax/craftax",
+  "verification_scope": "Fresh hashes of the three planner-visible original environment files, installed package version metadata, and Python version match the previous study. No simulator execution or model invocation."
+}

@@ -1,0 +1,211 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "lever_mixed_r2",
+  "max_steps": 1000,
+  "phases": [
+    {
+      "name": "inspect_nearby_chest",
+      "kind": "inspect_chest",
+      "item": "lever",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 80
+    },
+    {
+      "name": "craft_lever_ready",
+      "kind": "craft",
+      "item": "lever",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 100
+    },
+    {
+      "name": "craft_oak_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 4,
+      "prompt": "",
+      "timeout_steps": 100
+    },
+    {
+      "name": "craft_sticks",
+      "kind": "craft",
+      "item": "stick",
+      "count": 4,
+      "prompt": "",
+      "timeout_steps": 100
+    },
+    {
+      "name": "craft_lever_from_log",
+      "kind": "craft",
+      "item": "lever",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 100
+    },
+    {
+      "name": "mine_cobblestone",
+      "kind": "mine",
+      "item": "cobblestone",
+      "count": 1,
+      "prompt": "mine stone, go mining, get cobblestone",
+      "timeout_steps": 500
+    },
+    {
+      "name": "craft_lever_from_stone",
+      "kind": "craft",
+      "item": "lever",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 100
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "lever_root",
+    "name": "obtain_lever",
+    "description": "Check the nearby chest first, then use the observed inventory to select the shortest acquisition route.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_chest_leaf",
+        "phase": "inspect_nearby_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "lever",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "cobblestone_router",
+        "name": "route_by_cobblestone",
+        "description": "Held cobblestone distinguishes the ready and log starts from the stone-gathering start; a successful chest transfer ends the episode before routing.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "cobblestone"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "xor",
+            "node_id": "stick_router",
+            "name": "route_by_stick",
+            "description": "Craft immediately when a stick is held; otherwise convert the held log into planks and sticks first.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "stick"
+                ],
+                "count": 1
+              }
+            },
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "ready_lever_leaf",
+                "phase": "craft_lever_ready",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "lever",
+                    "count": 1
+                  }
+                }
+              },
+              {
+                "type": "seqand",
+                "node_id": "log_route",
+                "name": "log_to_lever",
+                "description": "Convert the held oak log through the player crafting grid, then craft the lever.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "planks_leaf",
+                    "phase": "craft_oak_planks",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "oak_planks",
+                        "count": 4
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "sticks_leaf",
+                    "phase": "craft_sticks",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "stick",
+                        "count": 4
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "log_lever_leaf",
+                    "phase": "craft_lever_from_log",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "lever",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "seqand",
+            "node_id": "stone_route",
+            "name": "stone_to_lever",
+            "description": "Collect one cobblestone with the already-selected pickaxe, then craft the lever using the held stick.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "stone_mine_leaf",
+                "phase": "mine_cobblestone",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "stone_lever_leaf",
+                "phase": "craft_lever_from_stone",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "lever",
+                    "count": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "change_reason": "Keep the current tree and phases unchanged. Every supplied episode succeeded across all four starts: chest routes finished in 41 steps, ready-material routes in 109, log routes in 286, and stone routes in 141–353 steps except one 649-step success. In that outlier, the first coherent cobblestone-mining attempt timed out at 513 and a fresh retry succeeded at 546, leaving enough budget to craft the lever. No observed failure or unmet precondition justifies changing the routing, prompt, quantities, or timeouts."
+}

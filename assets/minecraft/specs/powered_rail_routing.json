@@ -1,0 +1,396 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "powered_rail_routing_mixed_r2",
+  "max_steps": 6000,
+  "phases": [
+    {
+      "name": "check_chest",
+      "kind": "inspect_chest",
+      "item": "powered_rail",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 120
+    },
+    {
+      "name": "mine_gold_block",
+      "kind": "mine",
+      "item": "gold_block",
+      "count": 1,
+      "prompt": "break the gold block, collect it, pick up the gold block",
+      "timeout_steps": 900
+    },
+    {
+      "name": "unpack_gold_block",
+      "kind": "craft",
+      "item": "gold_ingot",
+      "count": 9,
+      "prompt": "",
+      "timeout_steps": 300
+    },
+    {
+      "name": "mine_gold_ore",
+      "kind": "mine",
+      "item": "gold_ore",
+      "count": 6,
+      "prompt": "mine gold ore, break gold ore blocks, collect gold ore, pick up gold ore",
+      "timeout_steps": 900
+    },
+    {
+      "name": "smelt_gold_ore",
+      "kind": "smelt",
+      "item": "gold_ingot",
+      "count": 6,
+      "prompt": "",
+      "timeout_steps": 1800
+    },
+    {
+      "name": "mine_redstone_block",
+      "kind": "mine",
+      "item": "redstone_block",
+      "count": 1,
+      "prompt": "break the redstone block, collect it, pick up the redstone block",
+      "timeout_steps": 900
+    },
+    {
+      "name": "unpack_redstone_block",
+      "kind": "craft",
+      "item": "redstone",
+      "count": 9,
+      "prompt": "",
+      "timeout_steps": 300
+    },
+    {
+      "name": "mine_redstone_ore",
+      "kind": "mine",
+      "item": "redstone",
+      "count": 1,
+      "prompt": "mine redstone ore, break redstone ore blocks, collect redstone, pick up redstone",
+      "timeout_steps": 600
+    },
+    {
+      "name": "equip_iron_axe",
+      "kind": "equip",
+      "item": "iron_axe",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 200
+    },
+    {
+      "name": "mine_oak_log",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down the tree, break the oak log, collect wood, pick up the log",
+      "timeout_steps": 1200
+    },
+    {
+      "name": "craft_oak_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 2,
+      "prompt": "",
+      "timeout_steps": 300
+    },
+    {
+      "name": "craft_stick_from_log",
+      "kind": "craft",
+      "item": "stick",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 300
+    },
+    {
+      "name": "mine_oak_planks",
+      "kind": "mine",
+      "item": "oak_planks",
+      "count": 2,
+      "prompt": "break oak plank blocks, collect oak planks, pick up oak planks",
+      "timeout_steps": 600
+    },
+    {
+      "name": "craft_stick_from_planks",
+      "kind": "craft",
+      "item": "stick",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 300
+    },
+    {
+      "name": "craft_powered_rail",
+      "kind": "craft",
+      "item": "powered_rail",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 500
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "powered_rail_root",
+    "name": "obtain_powered_rail",
+    "description": "Check the nearby container, collect each exposed dependency through observation-backed routes, then craft the goal.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "check_chest_leaf",
+        "phase": "check_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "powered_rail",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "gold_source_choice",
+        "name": "choose_gold_source",
+        "description": "Use the physically present gold source.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_in_range",
+            "blocks": [
+              "gold_block"
+            ],
+            "max_distance": 12
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "gold_block_route",
+            "name": "gold_block_route",
+            "description": "Collect and unpack the gold block.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "mine_gold_block_leaf",
+                "phase": "mine_gold_block",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "unpack_gold_block_leaf",
+                "phase": "unpack_gold_block",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "gold_ingot",
+                    "count": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "seqand",
+            "node_id": "gold_ore_route",
+            "name": "gold_ore_route",
+            "description": "Collect and smelt six gold ore.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "mine_gold_ore_leaf",
+                "phase": "mine_gold_ore",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "smelt_gold_ore_leaf",
+                "phase": "smelt_gold_ore",
+                "executor": {
+                  "type": "script",
+                  "skill": "smelt",
+                  "arguments": {
+                    "item": "gold_ingot",
+                    "count": 6
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "redstone_source_choice",
+        "name": "choose_redstone_source",
+        "description": "Use the redstone source exposed after gold removal.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_in_range",
+            "blocks": [
+              "redstone_block"
+            ],
+            "max_distance": 12
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "redstone_block_route",
+            "name": "redstone_block_route",
+            "description": "Collect and unpack the redstone block.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "mine_redstone_block_leaf",
+                "phase": "mine_redstone_block",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "unpack_redstone_block_leaf",
+                "phase": "unpack_redstone_block",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "redstone",
+                    "count": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "phase",
+            "node_id": "mine_redstone_ore_leaf",
+            "phase": "mine_redstone_ore",
+            "executor": {
+              "type": "rl"
+            }
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "equip_iron_axe_leaf",
+        "phase": "equip_iron_axe",
+        "executor": {
+          "type": "script",
+          "skill": "equip",
+          "arguments": {
+            "item": "iron_axe",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "wood_source_choice",
+        "name": "choose_wood_source",
+        "description": "Use the wood source exposed after redstone removal.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_in_range",
+            "blocks": [
+              "oak_log"
+            ],
+            "max_distance": 12
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "oak_log_route",
+            "name": "oak_log_route",
+            "description": "Collect a log and craft the wood intermediates.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "mine_oak_log_leaf",
+                "phase": "mine_oak_log",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "craft_oak_planks_leaf",
+                "phase": "craft_oak_planks",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "oak_planks",
+                    "count": 2
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "craft_stick_from_log_leaf",
+                "phase": "craft_stick_from_log",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "stick",
+                    "count": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "seqand",
+            "node_id": "oak_planks_route",
+            "name": "oak_planks_route",
+            "description": "Collect physical planks and craft a stick.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "mine_oak_planks_leaf",
+                "phase": "mine_oak_planks",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "craft_stick_from_planks_leaf",
+                "phase": "craft_stick_from_planks",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "stick",
+                    "count": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_powered_rail_leaf",
+        "phase": "craft_powered_rail",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "powered_rail",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Preserve the observation-backed routing and the consistently successful gold-block and redstone-block routes. The exact gold-ore prompt failed in all four ore starts, although one episode reached five ore, so strengthen its single coherent mining behavior with break, collect, and pickup phrasing while retaining 900-step attempts. Redstone ore succeeded rapidly once but made no progress across repeated 900-step attempts in two other starts; add the explicit breaking cue and shorten attempts to 600 so failed samples refresh sooner. The exact oak-plank prompt collected zero planks throughout two routes and instead mined dirt, so add collection and pickup cues for the same plank-breaking behavior and use 600-step retries. The working log route and all GUI leaves remain unchanged."
+}

@@ -1,0 +1,101 @@
+Minecraft 2025/2026 新基线核查与本次适配范围
+核查日期：2026-10-30。以下只使用论文、会议录和作者官方代码。
+
+1. 推荐追加：MineEvolve（2026；v1 曾名 Steve-Evolving）
+论文：https://arxiv.org/abs/2603.13131
+版本：首次 2026-03-13；本次按 2026-05-10 v3 方法及当前官方实现。
+代码：https://github.com/xzw-ustc/MC-MineEvolve
+架构：https://github.com/xzw-ustc/MC-MineEvolve/blob/main/docs/architecture.md
+可用性：实际完整 src/mineevolve 模块，非仅 README；MIT。官方执行器为
+MineRL + STEVE-1，支持 CraftJarvis/MineStudio_STEVE-1.official，与当前
+共享低层控制器匹配，无需下载另一套控制权重。本次没有调用其原始环境。
+
+核心不是单条反思 prompt：Monitor 记录目标、结果、状态/物品变化、离散失败
+类型、进展与停滞；Inducer 从成功段提炼 skill、从失败/停滞提炼 remedy；
+Curator 做结构/可执行性/具体性/冲突检查、重复合并与预算约束检索；Adaptor
+保留已完成前缀，仅修复未完成后缀。已逐个核对官方函数：
+  monitor/progress.py: progress_score, detect_stagnation
+  monitor/failure.py: diagnose_failure
+  inducer/induce_skill.py: pass_target_check, induce_skills
+  inducer/induce_remedy.py: need_remedy, induce_remedy_if_needed
+  curator/validation.py: accept；merge.py: merge_into
+  curator/retrieval.py: relevance_score, retrieve
+  adaptor/repair.py: freeze_prefix, assemble_repaired_plan
+以上纯机制可直接移植到本地 JSON skill 接口；实际选择本地重写，避免引入
+其服务器、环境和规划 SDK。官方知识验证本身也是规则/启发式检查，不能把
+其通过验证误称为已经在真实环境验证成功。
+
+本地文件 Minecraft/recent_mineevolve.py 的具体方案：
+  initial_mineevolve(task, context, ask, *, goal) 生成初始 subgoal plan；
+  MineEvolveAgent 记录每次实际执行的 before/after、轨迹坐标、错误；
+  update_mineevolve(artifact, development_rows, ask) 做 typed feedback，
+  批量成功/失败知识诱导、证据检查与合并、预算检索、最多四个失败位置的
+  后缀修复。每个修复只能以真实开发失败及可观察 guard 为条件。
+  评测时 artifact 冻结，仍做监测和检索，匹配实际失败后采用已编译后缀；
+  Python 保留成功或已满足前缀，不让 LLM 改写。没有 episode-time LLM。
+  accept_mineevolve 使用完整规范化 case 配对比较，成功数不下降，平局时
+  交互步数不增加才接受，否则回滚。此接受规则是本地有限预算适配规则。
+
+固定开发预算：每任务四个公开开发 case，初始和候选各跑一次，共八局；
+规划通常最多三次 LLM（initial/induce/adapt，结构错误重试另计），模型
+gpt-6-luna/max。所有开发证据来自 development split，不读 evaluation。
+六代表任务可先运行，再覆盖 30 任务。由统一 runner 共享原有 16 环境池，
+本模块不创建环境、进程或线程。
+
+必须报告的差异：名称用 MineEvolve-frozen / shared-controller adaptation，
+不能声称完整复现原系统。知识诱导与生成修复在开发局间批处理；原方法
+可在在线执行期间产生新知识/新后缀。本版本评测只能选择开发得到的有限
+后缀，知识按任务分开，不复现跨任务持续积累；规划骨干和预算也不同。
+若无坐标观测，空间进展项为零，不据此虚构 NAV_STUCK；不读取 seed、
+start_variant 或隐藏资源。共享的 mine/craft/smelt/equip/inspect_chest 接口
+代替其完整动作/语言接口。诱导得到的 remedy 是待验证建议，不记为成功技能。
+
+2. 2025 候选：Odyssey（IJCAI 2025；arXiv 首发 2024，非 2025 首发）
+会议：https://www.ijcai.org/proceedings/2025/22
+论文：https://arxiv.org/abs/2407.15325
+代码：https://github.com/zju-vipa/Odyssey
+可用性：作者公开代码、数据和 MineMA 模型权重；40 个原语与 183 个组合
+技能、Minecraft Wiki 指令微调模型，采用 Mineflayer/Node.js。
+真实适配应移植组合技能内容/前提，保留技能检索、actor 和 critic 的作用，
+而非仅让 LLM 模仿 Odyssey prompt。其大量 Mineflayer 操作不能直接由
+共享五原语覆盖；原版完整运行又改变低层接口。本次作为第二优先研究对象，
+不为了多一行结果将泛化技能库随意冠名为完整 Odyssey。
+
+3. 2025 候选：ADAM（ICLR 2025；arXiv 首发 2024）
+会议：https://proceedings.iclr.cc/paper_files/paper/2025/hash/392aae924264f2c56d1895b232bb46b6-Abstract-Conference.html
+论文：https://arxiv.org/abs/2410.22194
+代码：https://github.com/OpenCausaLab/ADAM
+可用性：有实际 Adam/ADAM.py、module_utils、环境、视觉 API、技能加载和
+提示文件；主要依赖 API 规划/视觉模型，非可直接替换 STEVE 的单一权重。
+原版 Mineflayer。核心是从交互学习因果世界知识并用于规划；忠实迁移需要
+实际开发交互中的因果发现和图更新，不能把固定配方 DAG 换名为 ADAM。
+当前强先验/小开发预算会削弱其 prior-free 特性，因此不列为最快追加项。
+
+4. 2025 候选：MrSteve（ICLR 2025；arXiv 首发 2024）
+论文：https://arxiv.org/abs/2411.06736
+代码：https://github.com/frechele/MrSteve
+可用性：实际记忆/导航控制代码，prepare_models.sh 提供 MineCLIP、STEVE-1、
+VPT-Nav 下载。Place Event Memory 保存 what/where/when，再进行记忆引导
+导航与探索切换。它改变低层控制与导航策略，不能在固定 STEVE 控制主表中
+用一个高层 memory prompt 冒充；适合作为另列的完整控制器基线/消融。
+
+5. 另筛查：Optimus-3（2025 初版；2026 v2）
+论文：https://arxiv.org/abs/2506.10357
+代码：https://github.com/JiuTian-VL/Optimus-3
+权重：https://huggingface.co/iLearn-Lab/Optimus-3
+官方代码/权重已发布；README 推荐至少 32 GB VRAM。MoE/路由及动作头
+改变规划和控制模型，可作为独立完整系统比较，但不适合快速伪装为同一
+STEVE-1 高层规划适配。新权重部署亦非本次零新增环境研究的工作内容。
+
+6. 最新候选：HiSTEVE 1.0（2026-10-22 首发）
+论文：https://arxiv.org/abs/2610.31162
+代码：https://github.com/Andytonglove/HiSTEVE-1.0
+本次检查时官方仓库发布了规划/执行/验证框架、记忆、任务定义和模型接口；
+README 明确要求用户另接 VLM、VLA、policy-coupled state detector 和环境
+adapter，未在 README 给出论文 VLA/检测器权重下载。不能把接口代码的
+公开等同于论文整套模型已可运行。它使用视觉和原生键鼠 VLA 控制，与
+当前固定 STEVE-1+GUI 口径不同；列入跟踪，暂不计作已复现的主表结果。
+
+结论：本次优先 MineEvolve，因为核心四阶段机制可真实实现且低层原生
+STEVE-1。要增加第二个 2025 方法，优先评估 Odyssey 的官方组合技能可映射
+覆盖率，再决定单独适配；暂不为“年份新”牺牲方法实质和比较口径。

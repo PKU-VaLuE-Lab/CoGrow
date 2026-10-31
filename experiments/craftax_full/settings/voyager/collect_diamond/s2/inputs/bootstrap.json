@@ -1,0 +1,17 @@
+{
+  "immutable_final_goal": {
+    "field": "diamond",
+    "target": 1,
+    "type": "inventory_at_least"
+  },
+  "initial_skill_ids": [
+    "bootstrap_00_prepare_stone_pickaxe",
+    "bootstrap_01_reach_diamond_bearing_floor",
+    "bootstrap_02_collect_diamond"
+  ],
+  "library": "runs/selected_craftax_3seed_20261020/voyager/collect_diamond/s2/skill_library.json",
+  "method": "voyager-craftax",
+  "planner_interval_frames": 50000000,
+  "policy_text_interface": "none",
+  "task": "collect_diamond"
+}

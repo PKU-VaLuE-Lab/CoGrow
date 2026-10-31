@@ -1,0 +1,211 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "bucket_mixed_r2",
+  "max_steps": 2000,
+  "phases": [
+    {
+      "name": "inspect_nearby_chest",
+      "kind": "inspect_chest",
+      "item": "bucket",
+      "count": 1,
+      "prompt": "inspect nearby chest for bucket",
+      "timeout_steps": 80
+    },
+    {
+      "name": "craft_bucket_from_ingots",
+      "kind": "craft",
+      "item": "bucket",
+      "count": 1,
+      "prompt": "craft bucket",
+      "timeout_steps": 300
+    },
+    {
+      "name": "smelt_held_ore",
+      "kind": "smelt",
+      "item": "iron_ingot",
+      "count": 3,
+      "prompt": "smelt iron ore into iron ingots",
+      "timeout_steps": 750
+    },
+    {
+      "name": "craft_bucket_from_held_ore",
+      "kind": "craft",
+      "item": "bucket",
+      "count": 1,
+      "prompt": "craft bucket",
+      "timeout_steps": 300
+    },
+    {
+      "name": "mine_three_iron_ore",
+      "kind": "mine",
+      "item": "iron_ore",
+      "count": 3,
+      "prompt": "mine iron ore, go mining, get iron ore, break iron ore blocks",
+      "timeout_steps": 180
+    },
+    {
+      "name": "smelt_mined_ore",
+      "kind": "smelt",
+      "item": "iron_ingot",
+      "count": 3,
+      "prompt": "smelt iron ore into iron ingots",
+      "timeout_steps": 750
+    },
+    {
+      "name": "craft_bucket_from_mined_ore",
+      "kind": "craft",
+      "item": "bucket",
+      "count": 1,
+      "prompt": "craft bucket",
+      "timeout_steps": 300
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "bucket_acquisition_sequence",
+    "name": "obtain_bucket",
+    "description": "Check the nearby chest first, then use held ingots, held ore, or nearby ore as observed.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_chest_leaf",
+        "phase": "inspect_nearby_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "bucket",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "ingot_route_selector",
+        "name": "select_ingot_route",
+        "description": "Craft immediately when three ingots are already held; otherwise obtain them from ore.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "iron_ingot"
+            ],
+            "count": 3
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "craft_ready_bucket_leaf",
+            "phase": "craft_bucket_from_ingots",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "bucket",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "xor",
+            "node_id": "ore_route_selector",
+            "name": "select_ore_route",
+            "description": "Smelt held ore when sufficient; otherwise collect exactly the required total before smelting.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "iron_ore"
+                ],
+                "count": 3
+              }
+            },
+            "children": [
+              {
+                "type": "seqand",
+                "node_id": "held_ore_sequence",
+                "name": "held_ore_bucket_route",
+                "description": "Smelt the three held ores and craft a bucket.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "smelt_held_ore_leaf",
+                    "phase": "smelt_held_ore",
+                    "executor": {
+                      "type": "script",
+                      "skill": "smelt",
+                      "arguments": {
+                        "item": "iron_ingot",
+                        "count": 3
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "craft_held_ore_bucket_leaf",
+                    "phase": "craft_bucket_from_held_ore",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "bucket",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "seqand",
+                "node_id": "vein_sequence",
+                "name": "vein_bucket_route",
+                "description": "Collect three nearby iron ores, smelt them, and craft a bucket.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "mine_iron_ore_leaf",
+                    "phase": "mine_three_iron_ore",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "smelt_mined_ore_leaf",
+                    "phase": "smelt_mined_ore",
+                    "executor": {
+                      "type": "script",
+                      "skill": "smelt",
+                      "arguments": {
+                        "item": "iron_ingot",
+                        "count": 3
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "craft_mined_ore_bucket_leaf",
+                    "phase": "craft_bucket_from_mined_ore",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "bucket",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "change_reason": "Preserve the chest, ready-ingot, held-ore, smelting, crafting, and inventory-based routing, which succeeded consistently. The remaining weakness is the vein leaf: only three of eight vein episodes completed, while failed runs repeatedly ignored visible iron ore or stalled after collecting one or two ores. Replace its comparatively technical condition with short MineCLIP-style paraphrases describing the single mining behavior. Reduce the attempt timeout from 220 to 180 frames: successful mining attempts completed in 116–170 frames, and the shorter timeout allows fresh samples while still leaving enough of the 2000-frame budget for the roughly 1310 frames required by smelting and crafting."
+}

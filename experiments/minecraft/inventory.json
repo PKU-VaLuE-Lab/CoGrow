@@ -1,0 +1,1805 @@
+{
+  "date": "2026-10-31",
+  "source_root": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond",
+  "source_commit": "4cfbe9f",
+  "source_git_status": [
+    " M Minecraft/paper/minecraft_references.bib",
+    " M Minecraft/rl_bottleneck.py",
+    " M Minecraft/run_rl_bottleneck.sh",
+    " M Minecraft/runner.py",
+    " M Minecraft/test_comparison.py",
+    " M Minecraft/test_rl_bottleneck.py",
+    " M self_evolution/components/rl/backends/minestudio/benchmarks/jarvis1/environment.py",
+    " M self_evolution/components/rl/backends/minestudio/rollout/episode_runtime.py",
+    "?? Minecraft/cleanup_stale_resets.py",
+    "?? Minecraft/continue_recent_baselines.py",
+    "?? Minecraft/eval_main_baselines.py",
+    "?? Minecraft/guard_main_baselines.py",
+    "?? Minecraft/paper/bar_static_adapter_limits_20261030.txt",
+    "?? Minecraft/paper/recent_baselines_survey_20261030.txt",
+    "?? Minecraft/paper/table/minecraft_main_table_echo_rl.tex",
+    "?? Minecraft/paper/table/minecraft_main_table_u00_u25.tex",
+    "?? Minecraft/plot_representative_rl_curves.py",
+    "?? Minecraft/recent_bar.py",
+    "?? Minecraft/recent_baselines.py",
+    "?? Minecraft/recent_mineevolve.py",
+    "?? Minecraft/recent_psn.py",
+    "?? Minecraft/run_main_baselines.sh",
+    "?? Minecraft/run_recent_baselines.sh",
+    "?? Minecraft/start_main_baselines.sh",
+    "?? Minecraft/start_recent_baselines.sh",
+    "?? Minecraft/supervise_recent_baselines.py",
+    "?? Minecraft/test_recent_bar.py",
+    "?? Minecraft/test_recent_mineevolve.py",
+    "?? Minecraft/test_recent_psn.py"
+  ],
+  "source_original_not_modified_by_consolidation": true,
+  "destination_is_git_repository": true,
+  "existing_beat_minecraft_not_modified": true,
+  "latest_main_table": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/paper/table/minecraft_main_table_u00_u25.tex",
+  "stale_paper_warning": "Minecraft/paper/experiments.tex embeds an older September table; main.pdf not latest October table",
+  "columns": [
+    "bucket",
+    "iron_nugget",
+    "simple_macro",
+    "shield_tree_routes8",
+    "tripwire_hook_tree8",
+    "medium_macro",
+    "jukebox_tree_routes8",
+    "crossbow_combat16",
+    "hard_macro",
+    "overall_macro"
+  ],
+  "main_table_rows": [
+    {
+      "label_latex": "GPT-5.6~\\citep{gpt56}",
+      "cells": [
+        {
+          "mean": 6.3,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 3.1,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 19.7,
+          "population_sd_across_tasks": 18.6
+        },
+        {
+          "mean": 0.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 15.6,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 10.6,
+          "population_sd_across_tasks": 7.2
+        },
+        {
+          "mean": 0.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 0.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 3.1,
+          "population_sd_across_tasks": 4.4
+        },
+        {
+          "mean": 11.1,
+          "population_sd_across_tasks": 13.6
+        }
+      ]
+    },
+    {
+      "label_latex": "Reflexion~\\citep{reflexion}",
+      "cells": [
+        {
+          "mean": 84.4,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 28.1,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 80.6,
+          "population_sd_across_tasks": 21.3
+        },
+        {
+          "mean": 28.1,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 37.5,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 37.5,
+          "population_sd_across_tasks": 21.3
+        },
+        {
+          "mean": 0.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 25.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 16.3,
+          "population_sd_across_tasks": 15.7
+        },
+        {
+          "mean": 44.8,
+          "population_sd_across_tasks": 33.2
+        }
+      ]
+    },
+    {
+      "label_latex": "Plan4MC~\\citep{plan4mc}",
+      "cells": [
+        {
+          "mean": 84.4,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 90.6,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 84.7,
+          "population_sd_across_tasks": 10.2
+        },
+        {
+          "mean": 28.1,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 37.5,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 36.9,
+          "population_sd_across_tasks": 19.8
+        },
+        {
+          "mean": 31.3,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 15.6,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 22.5,
+          "population_sd_across_tasks": 11.0
+        },
+        {
+          "mean": 48.0,
+          "population_sd_across_tasks": 30.2
+        }
+      ]
+    },
+    {
+      "label_latex": "DEPS~\\citep{deps}",
+      "cells": [
+        {
+          "mean": 84.4,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 68.8,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 84.4,
+          "population_sd_across_tasks": 11.8
+        },
+        {
+          "mean": 28.1,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 53.1,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 40.3,
+          "population_sd_across_tasks": 20.5
+        },
+        {
+          "mean": 0.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 25.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 16.3,
+          "population_sd_across_tasks": 15.7
+        },
+        {
+          "mean": 47.0,
+          "population_sd_across_tasks": 32.6
+        }
+      ]
+    },
+    {
+      "label_latex": "Optimus-1~\\citep{optimus1}",
+      "cells": [
+        {
+          "mean": 50.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 46.9,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 77.5,
+          "population_sd_across_tasks": 17.9
+        },
+        {
+          "mean": 21.9,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 50.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 35.6,
+          "population_sd_across_tasks": 16.3
+        },
+        {
+          "mean": 15.6,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 31.3,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 21.9,
+          "population_sd_across_tasks": 16.7
+        },
+        {
+          "mean": 45.0,
+          "population_sd_across_tasks": 29.1
+        }
+      ]
+    },
+    {
+      "label_latex": "JARVIS~\\citep{jarvis1}",
+      "cells": [
+        {
+          "mean": 81.3,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 65.6,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 85.6,
+          "population_sd_across_tasks": 12.9
+        },
+        {
+          "mean": 28.1,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 0.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 35.9,
+          "population_sd_across_tasks": 17.7
+        },
+        {
+          "mean": 21.9,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 31.3,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 12.5,
+          "population_sd_across_tasks": 11.7
+        },
+        {
+          "mean": 44.7,
+          "population_sd_across_tasks": 33.7
+        }
+      ]
+    },
+    {
+      "label_latex": "XENON~\\citep{xenon}",
+      "cells": [
+        {
+          "mean": 84.4,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 68.8,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 88.4,
+          "population_sd_across_tasks": 10.1
+        },
+        {
+          "mean": 31.3,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 43.8,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 43.8,
+          "population_sd_across_tasks": 20.4
+        },
+        {
+          "mean": 37.5,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 43.8,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 26.9,
+          "population_sd_across_tasks": 16.8
+        },
+        {
+          "mean": 53.0,
+          "population_sd_across_tasks": 30.7
+        }
+      ]
+    },
+    {
+      "label_latex": "BAR-static (2025)$^{\\dagger}$~\\citep{du2025bar}",
+      "cells": [
+        {
+          "mean": 84.4,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 71.9,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 76.3,
+          "population_sd_across_tasks": 14.7
+        },
+        {
+          "mean": 46.9,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 31.3,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 34.1,
+          "population_sd_across_tasks": 20.9
+        },
+        {
+          "mean": 0.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 25.0,
+          "population_sd_across_tasks": null
+        },
+        null,
+        null
+      ]
+    },
+    {
+      "label_latex": "PSN (2026)$^{\\dagger}$~\\citep{psn2026}",
+      "cells": [
+        {
+          "mean": 78.1,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 81.3,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 79.4,
+          "population_sd_across_tasks": 12.7
+        },
+        {
+          "mean": 34.4,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 46.9,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 35.3,
+          "population_sd_across_tasks": 18.3
+        },
+        {
+          "mean": 25.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 18.8,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 22.8,
+          "population_sd_across_tasks": 18.0
+        },
+        {
+          "mean": 45.8,
+          "population_sd_across_tasks": 29.4
+        }
+      ]
+    },
+    {
+      "label_latex": "MineEvolve (2026)$^{\\dagger}$~\\citep{xie2026mineevolve}",
+      "cells": [
+        {
+          "mean": 75.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 84.4,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 87.8,
+          "population_sd_across_tasks": 6.5
+        },
+        {
+          "mean": 43.8,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 62.5,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 41.3,
+          "population_sd_across_tasks": 18.3
+        },
+        {
+          "mean": 34.4,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 43.8,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 31.9,
+          "population_sd_across_tasks": 14.2
+        },
+        {
+          "mean": 53.6,
+          "population_sd_across_tasks": 28.1
+        }
+      ]
+    },
+    {
+      "label_latex": "ECHO w/o RL",
+      "cells": [
+        {
+          "mean": 84.4,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 90.6,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 94.1,
+          "population_sd_across_tasks": 4.3
+        },
+        {
+          "mean": 34.4,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 68.8,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 41.6,
+          "population_sd_across_tasks": 23.1
+        },
+        {
+          "mean": 43.8,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 18.8,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 22.8,
+          "population_sd_across_tasks": 13.8
+        },
+        {
+          "mean": 52.8,
+          "population_sd_across_tasks": 34.0
+        }
+      ]
+    },
+    {
+      "label_latex": "ECHO",
+      "cells": [
+        {
+          "mean": 84.4,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 96.9,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 94.7,
+          "population_sd_across_tasks": 4.6
+        },
+        {
+          "mean": 62.5,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 75.0,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 53.1,
+          "population_sd_across_tasks": 26.5
+        },
+        {
+          "mean": 65.6,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 21.9,
+          "population_sd_across_tasks": null
+        },
+        {
+          "mean": 28.1,
+          "population_sd_across_tasks": 20.1
+        },
+        {
+          "mean": 58.6,
+          "population_sd_across_tasks": 33.6
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "bar_static_frozen": {
+      "completed_tasks": 28,
+      "requested_tasks": 30,
+      "evaluation_episodes": 896,
+      "missing_tasks": [
+        "lantern",
+        "powered_rail_routing"
+      ],
+      "missing_reason": "adapter unique-producer structural limitation; not measured zeros"
+    },
+    "psn_frozen": {
+      "completed_tasks": 30,
+      "requested_tasks": 30,
+      "evaluation_episodes": 960
+    },
+    "mineevolve_frozen": {
+      "completed_tasks": 30,
+      "requested_tasks": 30,
+      "evaluation_episodes": 960
+    }
+  },
+  "statistical_interpretation": "32 episodes per completed task; unweighted task macro means and population SD across task success rates, not independent seed SD/significance",
+  "recent_method_caveats": [
+    "shared-controller frozen-evaluation adaptations, not original end-to-end systems",
+    "gpt-6-luna/max differs from historical GPT-5.6 planner",
+    "historical raw world snapshots absent; deterministic seed/start recipe reconstructed",
+    "BAR no development episodes; PSN/MineEvolve 4 paired cases before+after repair",
+    "MineEvolve task-local frozen memories/repair candidates; no online induction or cross-task accumulation"
+  ],
+  "curve_interpretation": "Six single-run phase reward/development success CSVs through update30; 32 fixed development cases per evaluation; no fresh held-out claim; not interchangeable with displayed u00_u25 table cells",
+  "copied_runtime_source_files": [
+    "Minecraft/__init__.py",
+    "Minecraft/cleanup_stale_resets.py",
+    "Minecraft/code_agent.py",
+    "Minecraft/eval_main_baselines.py",
+    "Minecraft/extra_baselines.py",
+    "Minecraft/freeze_baselines.py",
+    "Minecraft/methods.py",
+    "Minecraft/mixed_pilot.py",
+    "Minecraft/mixed_tasks.py",
+    "Minecraft/offline_agents.py",
+    "Minecraft/plot_representative_rl_curves.py",
+    "Minecraft/plot_rl_training.py",
+    "Minecraft/recent_bar.py",
+    "Minecraft/recent_baselines.py",
+    "Minecraft/recent_mineevolve.py",
+    "Minecraft/recent_psn.py",
+    "Minecraft/rl_bottleneck.py",
+    "Minecraft/rl_collection.py",
+    "Minecraft/rl_finetune.py",
+    "Minecraft/rl_finetune_shield_experts.py",
+    "Minecraft/rl_trajectory.py",
+    "Minecraft/root.py",
+    "Minecraft/runner.py",
+    "Minecraft/settings.py",
+    "Minecraft/supervise_recent_baselines.py",
+    "Minecraft/test_comparison.py",
+    "Minecraft/test_recent_bar.py",
+    "Minecraft/test_recent_mineevolve.py",
+    "Minecraft/test_recent_psn.py",
+    "Minecraft/test_rl_bottleneck.py",
+    "Minecraft/test_rl_finetune.py",
+    "Minecraft/workbench_pilot.py",
+    "self_evolution/__init__.py",
+    "self_evolution/components/__init__.py",
+    "self_evolution/components/environments/__init__.py",
+    "self_evolution/components/environments/base.py",
+    "self_evolution/components/rl/__init__.py",
+    "self_evolution/components/rl/artifacts.py",
+    "self_evolution/components/rl/backends/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/benchmarks/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/benchmarks/controlled_sheep.py",
+    "self_evolution/components/rl/backends/minestudio/benchmarks/hold_forward.py",
+    "self_evolution/components/rl/backends/minestudio/benchmarks/jarvis1/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/benchmarks/jarvis1/environment.py",
+    "self_evolution/components/rl/backends/minestudio/benchmarks/jarvis1/plans.py",
+    "self_evolution/components/rl/backends/minestudio/benchmarks/jarvis1/shared_spec.py",
+    "self_evolution/components/rl/backends/minestudio/benchmarks/openha/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/benchmarks/openha/environment.py",
+    "self_evolution/components/rl/backends/minestudio/evaluation/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/evaluation/artifacts.py",
+    "self_evolution/components/rl/backends/minestudio/evaluation/evaluate.py",
+    "self_evolution/components/rl/backends/minestudio/gui_skills.py",
+    "self_evolution/components/rl/backends/minestudio/model/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/model/policy_backend.py",
+    "self_evolution/components/rl/backends/minestudio/model/task_heads.py",
+    "self_evolution/components/rl/backends/minestudio/model/vpt_actor.py",
+    "self_evolution/components/rl/backends/minestudio/rollout/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/rollout/episode_runtime.py",
+    "self_evolution/components/rl/backends/minestudio/rollout/persistent_runtime.py",
+    "self_evolution/components/rl/backends/minestudio/rollout/workers.py",
+    "self_evolution/components/rl/backends/minestudio/runtime/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/runtime/core.py",
+    "self_evolution/components/rl/backends/minestudio/runtime/episode.py",
+    "self_evolution/components/rl/backends/minestudio/tasks/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/tasks/dynamic_phase.py",
+    "self_evolution/components/rl/backends/minestudio/tasks/util.py",
+    "self_evolution/components/rl/backends/minestudio/training/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/training/algo_common.py",
+    "self_evolution/components/rl/backends/minestudio/training/fresh_speed.py",
+    "self_evolution/components/rl/backends/minestudio/training/multitask_codex.py",
+    "self_evolution/components/rl/backends/minestudio/training/multitask_fresh_speed.py",
+    "self_evolution/components/rl/backends/minestudio/training/ppo.py",
+    "self_evolution/components/rl/backends/minestudio/training/shared_diagnostics.py",
+    "self_evolution/components/rl/backends/minestudio/training/spec_recovery.py",
+    "self_evolution/components/rl/backends/minestudio/training/tracking.py",
+    "self_evolution/components/rl/backends/minestudio/training/vpt_actor_rl.py",
+    "self_evolution/components/rl/backends/minestudio/utils/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/utils/cuda_memory.py",
+    "self_evolution/components/rl/backends/minestudio/vpt_state.py",
+    "self_evolution/components/rl/base.py",
+    "self_evolution/components/rl/checkpoint_pool.py",
+    "self_evolution/components/rl/phase_result.py",
+    "self_evolution/components/rl/runtime/__init__.py",
+    "self_evolution/components/rl/runtime/arguments.py",
+    "self_evolution/components/rl/runtime/command.py",
+    "self_evolution/components/rl/subprocess.py",
+    "self_evolution/components/rl/tracking.py",
+    "self_evolution/components/rl/validation_bootstrap.py",
+    "self_evolution/components/spec_modes/__init__.py",
+    "self_evolution/components/spec_modes/chain.py",
+    "self_evolution/components/spec_modes/tree/__init__.py",
+    "self_evolution/components/spec_modes/tree/functions.py",
+    "self_evolution/components/spec_modes/tree/model.py",
+    "self_evolution/components/spec_modes/tree/routing.py",
+    "self_evolution/components/spec_modes/tree/runtime.py",
+    "self_evolution/components/tasks/__init__.py",
+    "self_evolution/components/tasks/base.py",
+    "self_evolution/components/tasks/dynamic_phase.py",
+    "self_evolution/config/__init__.py",
+    "self_evolution/config/loader.py",
+    "self_evolution/config/models.py",
+    "self_evolution/core/__init__.py",
+    "self_evolution/core/codex.py",
+    "self_evolution/core/compiler.py",
+    "self_evolution/core/evidence.py",
+    "self_evolution/core/root_evaluation.py",
+    "self_evolution/core/schema.py",
+    "self_evolution/core/state.py",
+    "self_evolution/scripts/evaluate_jarvis_wood_paired.py",
+    "self_evolution/config/minestudio_sheep_single_seed_h600_b32.yaml",
+    "self_evolution/config/minestudio_jarvis_wood_dense_safe.yaml",
+    "Minecraft/run_recent_baselines.sh",
+    "Minecraft/start_recent_baselines.sh",
+    "self_evolution/components/rl/backends/minestudio/benchmarks/jarvis1/table2_public_reconstruction_191.json",
+    "self_evolution/components/rl/backends/minestudio/benchmarks/openha/suites/crossha_train30.json"
+  ],
+  "modified_copied_source_files": [
+    "Minecraft/eval_main_baselines.py",
+    "Minecraft/extra_baselines.py",
+    "Minecraft/mixed_pilot.py",
+    "Minecraft/plot_representative_rl_curves.py",
+    "Minecraft/recent_baselines.py",
+    "Minecraft/rl_bottleneck.py",
+    "Minecraft/runner.py",
+    "Minecraft/settings.py",
+    "Minecraft/supervise_recent_baselines.py",
+    "Minecraft/workbench_pilot.py",
+    "self_evolution/components/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/benchmarks/jarvis1/__init__.py",
+    "self_evolution/components/rl/backends/minestudio/benchmarks/jarvis1/plans.py",
+    "self_evolution/components/rl/backends/minestudio/gui_skills.py",
+    "self_evolution/config/minestudio_sheep_single_seed_h600_b32.yaml",
+    "self_evolution/config/minestudio_jarvis_wood_dense_safe.yaml",
+    "Minecraft/run_recent_baselines.sh",
+    "Minecraft/start_recent_baselines.sh"
+  ],
+  "added_source_files": [
+    "runtime/Minecraft/paths.py",
+    "rebuild.py"
+  ],
+  "runtime_modifications": [
+    "repo-relative or explicit external dependency paths",
+    "standalone MineStudio component factory removes unrelated eager Craftax requirement",
+    "new service unit name beat-minecraft-october; original cgroup-v1 subreaper and process cleanup retained",
+    "historical evaluator and bottleneck worker cap <=16; RL 32-episode batches unchanged",
+    "source numerical algorithm settings and authored tests preserved",
+    "historical update_table accepts the 12-row latest table and preserves the recent-baseline rows"
+  ],
+  "source_run_sizes_bytes": {
+    "recent_baselines_20261029": 906296035,
+    "mineevolve_20261030": 611871785,
+    "rl_curves": 34998887
+  },
+  "raw_copies": [
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029",
+      "destination": "/nfs-shared-2/hekaichen/workspace/BEAT/runs/minecraft_october/recent_baselines_20261029",
+      "file_count": 2337,
+      "bytes": 78399597
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030",
+      "destination": "/nfs-shared-2/hekaichen/workspace/BEAT/runs/minecraft_october/mineevolve_20261030",
+      "file_count": 1385,
+      "bytes": 201788315
+    }
+  ],
+  "raw_selection": [
+    "summary.json",
+    "task_results.csv",
+    "setting.json",
+    "protocol.txt",
+    "errors.json",
+    "per-task frozen.json/initial.json/candidate.json",
+    "evaluation/development_initial/development_candidate summary.json and per-episode result.json"
+  ],
+  "excluded": [
+    ".git",
+    "Codex compilation/session homes",
+    "SQLite/SQLite WAL/SHM",
+    "auth.json and credentials",
+    "logs",
+    "videos/screenshots",
+    "caches",
+    "continuation service/scripts",
+    "standard controller weights and JAR remain external; recovered initial RL checkpoint copied separately"
+  ],
+  "curated_copies": [
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/paper/table/minecraft_main_table_u00_u25.tex",
+      "destination": "paper/table/minecraft_main_table_u00_u25.tex"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/paper/minecraft_references.bib",
+      "destination": "paper/minecraft_references.bib"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/paper/bar_static_adapter_limits_20261030.txt",
+      "destination": "paper/bar_static_adapter_limits_20261030.txt"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/paper/recent_baselines_survey_20261030.txt",
+      "destination": "paper/recent_baselines_survey_20261030.txt"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/paper/minecraft/bucket.png",
+      "destination": "paper/minecraft/bucket.png"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/paper/minecraft/iron_nugget.png",
+      "destination": "paper/minecraft/iron_nugget.png"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/paper/minecraft/shield.png",
+      "destination": "paper/minecraft/shield.png"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/paper/minecraft/tripwire_hook.png",
+      "destination": "paper/minecraft/tripwire_hook.png"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/paper/minecraft/jukebox.png",
+      "destination": "paper/minecraft/jukebox.png"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/paper/minecraft/crossbow.png",
+      "destination": "paper/minecraft/crossbow.png"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/rl_curves/representative_seaborn/crossbow_combat16.png",
+      "destination": "curves/crossbow_combat16.png"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/rl_curves/representative_seaborn/jukebox_tree_routes8.csv",
+      "destination": "curves/jukebox_tree_routes8.csv"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/rl_curves/representative_seaborn/iron_nugget.csv",
+      "destination": "curves/iron_nugget.csv"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/rl_curves/representative_seaborn/shield_tree_routes8.png",
+      "destination": "curves/shield_tree_routes8.png"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/rl_curves/representative_seaborn/crossbow_combat16.csv",
+      "destination": "curves/crossbow_combat16.csv"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/rl_curves/representative_seaborn/bucket.png",
+      "destination": "curves/bucket.png"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/rl_curves/representative_seaborn/iron_nugget.png",
+      "destination": "curves/iron_nugget.png"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/rl_curves/representative_seaborn/bucket.csv",
+      "destination": "curves/bucket.csv"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/rl_curves/representative_seaborn/tripwire_hook_tree8.csv",
+      "destination": "curves/tripwire_hook_tree8.csv"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/rl_curves/representative_seaborn/shield_tree_routes8.csv",
+      "destination": "curves/shield_tree_routes8.csv"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/rl_curves/representative_seaborn/tripwire_hook_tree8.png",
+      "destination": "curves/tripwire_hook_tree8.png"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/rl_curves/representative_seaborn/jukebox_tree_routes8.png",
+      "destination": "curves/jukebox_tree_routes8.png"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/summary.json",
+      "destination": "summaries/recent_baselines_20261029/summary.json"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/task_results.csv",
+      "destination": "summaries/recent_baselines_20261029/task_results.csv"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/setting.json",
+      "destination": "summaries/recent_baselines_20261029/setting.json"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/protocol.txt",
+      "destination": "summaries/recent_baselines_20261029/protocol.txt"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/errors.json",
+      "destination": "summaries/recent_baselines_20261029/errors.json"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/summary.json",
+      "destination": "summaries/mineevolve_20261030/summary.json"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/task_results.csv",
+      "destination": "summaries/mineevolve_20261030/task_results.csv"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/setting.json",
+      "destination": "summaries/mineevolve_20261030/setting.json"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/protocol.txt",
+      "destination": "summaries/mineevolve_20261030/protocol.txt"
+    },
+    {
+      "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/errors.json",
+      "destination": "summaries/mineevolve_20261030/errors.json"
+    }
+  ],
+  "missing_historical_inputs": [
+    {
+      "path": "/scratch/hekaichen/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001",
+      "exists_at_original_path": false,
+      "required_for": "historical RL histories, suite.json, checkpoints, 32 evaluation cases and task summaries"
+    },
+    {
+      "path": "/scratch/hekaichen/tmpdir/minecraft_baselines_rl_seeds_20261019",
+      "exists_at_original_path": false,
+      "required_for": "seven historical frozen baselines: 30 tasks x 32 paired episodes"
+    },
+    {
+      "path": "/scratch/hekaichen/tmpdir/minecraft_offline_four_20260926",
+      "exists_at_original_path": false,
+      "required_for": "Plan4MC/Reflexion frozen artifacts; other offline historical compiles"
+    }
+  ],
+  "historical_source_index": {
+    "jarvis1_frozen": [
+      {
+        "task": "crafting_table",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_workbench_baselines_20260920/jarvis1_frozen"
+      },
+      {
+        "task": "red_wool",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_mixed_acquisition_20260920/red_wool/jarvis1_frozen"
+      },
+      {
+        "task": "torch",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_mixed_acquisition_20260920/torch/jarvis1_frozen"
+      },
+      {
+        "task": "lever",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_mixed_acquisition_20260920/lever/jarvis1_frozen"
+      },
+      {
+        "task": "pumpkin_pie",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_pumpkin_pie_mixed_20260920/pumpkin_pie/jarvis1_frozen"
+      },
+      {
+        "task": "painting",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_painting_mixed_20260920/painting/jarvis1_frozen"
+      },
+      {
+        "task": "bread",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_bread_gui_fixed_20260920/bread/jarvis1_frozen"
+      },
+      {
+        "task": "bucket",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_bucket_recovery_fixed_20260920/bucket/jarvis1_frozen"
+      },
+      {
+        "task": "iron_nugget",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_iron_nugget_mixed_20260920/iron_nugget/jarvis1_frozen"
+      },
+      {
+        "task": "red_carpet",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_red_carpet_mixed_20260920/red_carpet/jarvis1_frozen"
+      },
+      {
+        "task": "white_bed",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_mixed_richer_20260920/white_bed/jarvis1_frozen"
+      },
+      {
+        "task": "redstone_torch",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_redstone_torch_formal_20260921/redstone_torch/jarvis1_frozen"
+      },
+      {
+        "task": "item_frame_combat12",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_item_frame_combat_formal_20260921/item_frame_combat12/jarvis1_frozen"
+      },
+      {
+        "task": "book_field_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_book_field_formal_20260922/book_field_routes8/jarvis1_frozen"
+      },
+      {
+        "task": "shield_tree_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_shield_formal_20260922/shield_tree_routes8/jarvis1_frozen"
+      },
+      {
+        "task": "white_bed_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_white_bed_formal_20260922/white_bed_combat8/jarvis1_frozen"
+      },
+      {
+        "task": "cartography_table_field8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_cartography_formal_20260922/cartography_table_field8/jarvis1_frozen"
+      },
+      {
+        "task": "tripwire_hook_tree8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_tripwire_formal_retry_20260922/tripwire_hook_tree8/jarvis1_frozen"
+      },
+      {
+        "task": "loom_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_loom_formal_20260922/loom_combat8/jarvis1_frozen"
+      },
+      {
+        "task": "white_banner_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_banner_formal_20260922/white_banner_combat8/jarvis1_frozen"
+      },
+      {
+        "task": "lantern",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_adaptive_hard3_formal_20260921/lantern/jarvis1_frozen"
+      },
+      {
+        "task": "bookshelf_combat12",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extreme_bookshelf_formal_20260921/bookshelf_combat12/jarvis1_frozen"
+      },
+      {
+        "task": "piston_routing",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extreme_piston_formal_20260921/piston_routing/jarvis1_frozen"
+      },
+      {
+        "task": "lead_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_lead_formal_20260922/lead_combat8/jarvis1_frozen"
+      },
+      {
+        "task": "powered_rail_routing",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_powered_rail_formal_20260922/powered_rail_routing/jarvis1_frozen"
+      },
+      {
+        "task": "bow_tree_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_bow_formal_20260922/bow_tree_combat8/jarvis1_frozen"
+      },
+      {
+        "task": "fishing_rod_tree_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_fishing_rod_formal_20260922/fishing_rod_tree_combat8/jarvis1_frozen"
+      },
+      {
+        "task": "jukebox_tree_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_jukebox_formal_20260922/jukebox_tree_routes8/jarvis1_frozen"
+      },
+      {
+        "task": "dispenser_combat16",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_dispenser_formal_20260922/dispenser_combat16/jarvis1_frozen"
+      },
+      {
+        "task": "crossbow_combat16",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_crossbow_formal_20260922/crossbow_combat16/jarvis1_frozen"
+      }
+    ],
+    "xenon_star_frozen": [
+      {
+        "task": "crafting_table",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_workbench_baselines_20260920/xenon_star_frozen"
+      },
+      {
+        "task": "red_wool",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_mixed_acquisition_20260920/red_wool/xenon_star_frozen"
+      },
+      {
+        "task": "torch",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_mixed_acquisition_20260920/torch/xenon_star_frozen"
+      },
+      {
+        "task": "lever",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_mixed_acquisition_20260920/lever/xenon_star_frozen"
+      },
+      {
+        "task": "pumpkin_pie",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_pumpkin_pie_mixed_20260920/pumpkin_pie/xenon_star_frozen"
+      },
+      {
+        "task": "painting",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_painting_mixed_20260920/painting/xenon_star_frozen"
+      },
+      {
+        "task": "bread",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_bread_gui_fixed_20260920/bread/xenon_star_frozen"
+      },
+      {
+        "task": "bucket",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_bucket_recovery_fixed_20260920/bucket/xenon_star_frozen"
+      },
+      {
+        "task": "iron_nugget",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_iron_nugget_mixed_20260920/iron_nugget/xenon_star_frozen"
+      },
+      {
+        "task": "red_carpet",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_red_carpet_mixed_20260920/red_carpet/xenon_star_frozen"
+      },
+      {
+        "task": "white_bed",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_mixed_richer_20260920/white_bed/xenon_star_frozen"
+      },
+      {
+        "task": "redstone_torch",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_redstone_torch_formal_20260921/redstone_torch/xenon_star_frozen"
+      },
+      {
+        "task": "item_frame_combat12",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_item_frame_combat_formal_20260921/item_frame_combat12/xenon_star_frozen"
+      },
+      {
+        "task": "book_field_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_book_field_formal_20260922/book_field_routes8/xenon_star_frozen"
+      },
+      {
+        "task": "shield_tree_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_shield_formal_20260922/shield_tree_routes8/xenon_star_frozen"
+      },
+      {
+        "task": "white_bed_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_white_bed_formal_20260922/white_bed_combat8/xenon_star_frozen"
+      },
+      {
+        "task": "cartography_table_field8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_cartography_formal_20260922/cartography_table_field8/xenon_star_frozen"
+      },
+      {
+        "task": "tripwire_hook_tree8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_tripwire_formal_retry_20260922/tripwire_hook_tree8/xenon_star_frozen"
+      },
+      {
+        "task": "loom_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_loom_formal_20260922/loom_combat8/xenon_star_frozen"
+      },
+      {
+        "task": "white_banner_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_banner_formal_20260922/white_banner_combat8/xenon_star_frozen"
+      },
+      {
+        "task": "lantern",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_adaptive_hard3_formal_20260921/lantern/xenon_star_frozen"
+      },
+      {
+        "task": "bookshelf_combat12",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extreme_bookshelf_formal_20260921/bookshelf_combat12/xenon_star_frozen"
+      },
+      {
+        "task": "piston_routing",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extreme_piston_formal_20260921/piston_routing/xenon_star_frozen"
+      },
+      {
+        "task": "lead_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_lead_formal_20260922/lead_combat8/xenon_star_frozen"
+      },
+      {
+        "task": "powered_rail_routing",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_powered_rail_formal_20260922/powered_rail_routing/xenon_star_frozen"
+      },
+      {
+        "task": "bow_tree_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_bow_formal_20260922/bow_tree_combat8/xenon_star_frozen"
+      },
+      {
+        "task": "fishing_rod_tree_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_fishing_rod_formal_20260922/fishing_rod_tree_combat8/xenon_star_frozen"
+      },
+      {
+        "task": "jukebox_tree_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_jukebox_formal_20260922/jukebox_tree_routes8/xenon_star_frozen"
+      },
+      {
+        "task": "dispenser_combat16",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_dispenser_formal_20260922/dispenser_combat16/xenon_star_frozen"
+      },
+      {
+        "task": "crossbow_combat16",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_crossbow_formal_20260922/crossbow_combat16/xenon_star_frozen"
+      }
+    ],
+    "deps_frozen": [
+      {
+        "task": "crafting_table",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/crafting_table/deps_frozen"
+      },
+      {
+        "task": "red_wool",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/red_wool/deps_frozen"
+      },
+      {
+        "task": "torch",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/torch/deps_frozen"
+      },
+      {
+        "task": "lever",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/lever/deps_frozen"
+      },
+      {
+        "task": "pumpkin_pie",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/pumpkin_pie/deps_frozen"
+      },
+      {
+        "task": "painting",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/painting/deps_frozen"
+      },
+      {
+        "task": "bread",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/bread/deps_frozen"
+      },
+      {
+        "task": "bucket",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/bucket/deps_frozen"
+      },
+      {
+        "task": "iron_nugget",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/iron_nugget/deps_frozen"
+      },
+      {
+        "task": "red_carpet",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/red_carpet/deps_frozen"
+      },
+      {
+        "task": "white_bed",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/white_bed/deps_frozen"
+      },
+      {
+        "task": "redstone_torch",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/redstone_torch/deps_frozen"
+      },
+      {
+        "task": "item_frame_combat12",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/item_frame_combat12/deps_frozen"
+      },
+      {
+        "task": "book_field_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/book_field_routes8/deps_frozen"
+      },
+      {
+        "task": "shield_tree_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/shield_tree_routes8/deps_frozen"
+      },
+      {
+        "task": "white_bed_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/white_bed_combat8/deps_frozen"
+      },
+      {
+        "task": "cartography_table_field8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/cartography_table_field8/deps_frozen"
+      },
+      {
+        "task": "tripwire_hook_tree8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/tripwire_hook_tree8/deps_frozen"
+      },
+      {
+        "task": "loom_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/loom_combat8/deps_frozen"
+      },
+      {
+        "task": "white_banner_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/white_banner_combat8/deps_frozen"
+      },
+      {
+        "task": "lantern",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/lantern/deps_frozen"
+      },
+      {
+        "task": "bookshelf_combat12",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/bookshelf_combat12/deps_frozen"
+      },
+      {
+        "task": "piston_routing",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/piston_routing/deps_frozen"
+      },
+      {
+        "task": "lead_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/lead_combat8/deps_frozen"
+      },
+      {
+        "task": "powered_rail_routing",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/powered_rail_routing/deps_frozen"
+      },
+      {
+        "task": "bow_tree_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/bow_tree_combat8/deps_frozen"
+      },
+      {
+        "task": "fishing_rod_tree_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/fishing_rod_tree_combat8/deps_frozen"
+      },
+      {
+        "task": "jukebox_tree_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/jukebox_tree_routes8/deps_frozen"
+      },
+      {
+        "task": "dispenser_combat16",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/dispenser_combat16/deps_frozen"
+      },
+      {
+        "task": "crossbow_combat16",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/crossbow_combat16/deps_frozen"
+      }
+    ],
+    "gpt56_goal_only_frozen": [
+      {
+        "task": "crafting_table",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/crafting_table/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "red_wool",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/red_wool/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "torch",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/torch/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "lever",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/lever/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "pumpkin_pie",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/pumpkin_pie/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "painting",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/painting/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "bread",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/bread/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "bucket",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/bucket/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "iron_nugget",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/iron_nugget/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "red_carpet",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/red_carpet/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "white_bed",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/white_bed/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "redstone_torch",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/redstone_torch/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "item_frame_combat12",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/item_frame_combat12/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "book_field_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/book_field_routes8/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "shield_tree_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/shield_tree_routes8/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "white_bed_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/white_bed_combat8/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "cartography_table_field8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/cartography_table_field8/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "tripwire_hook_tree8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/tripwire_hook_tree8/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "loom_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/loom_combat8/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "white_banner_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/white_banner_combat8/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "lantern",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/lantern/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "bookshelf_combat12",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/bookshelf_combat12/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "piston_routing",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/piston_routing/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "lead_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/lead_combat8/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "powered_rail_routing",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/powered_rail_routing/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "bow_tree_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/bow_tree_combat8/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "fishing_rod_tree_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/fishing_rod_tree_combat8/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "jukebox_tree_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/jukebox_tree_routes8/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "dispenser_combat16",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/dispenser_combat16/gpt56_goal_only_frozen"
+      },
+      {
+        "task": "crossbow_combat16",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/crossbow_combat16/gpt56_goal_only_frozen"
+      }
+    ],
+    "optimus1_frozen": [
+      {
+        "task": "crafting_table",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/crafting_table/optimus1_frozen"
+      },
+      {
+        "task": "red_wool",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/red_wool/optimus1_frozen"
+      },
+      {
+        "task": "torch",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/torch/optimus1_frozen"
+      },
+      {
+        "task": "lever",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/lever/optimus1_frozen"
+      },
+      {
+        "task": "pumpkin_pie",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/pumpkin_pie/optimus1_frozen"
+      },
+      {
+        "task": "painting",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/painting/optimus1_frozen"
+      },
+      {
+        "task": "bread",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/bread/optimus1_frozen"
+      },
+      {
+        "task": "bucket",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/bucket/optimus1_frozen"
+      },
+      {
+        "task": "iron_nugget",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/iron_nugget/optimus1_frozen"
+      },
+      {
+        "task": "red_carpet",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/red_carpet/optimus1_frozen"
+      },
+      {
+        "task": "white_bed",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/white_bed/optimus1_frozen"
+      },
+      {
+        "task": "redstone_torch",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/redstone_torch/optimus1_frozen"
+      },
+      {
+        "task": "item_frame_combat12",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/item_frame_combat12/optimus1_frozen"
+      },
+      {
+        "task": "book_field_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/book_field_routes8/optimus1_frozen"
+      },
+      {
+        "task": "shield_tree_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/shield_tree_routes8/optimus1_frozen"
+      },
+      {
+        "task": "white_bed_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/white_bed_combat8/optimus1_frozen"
+      },
+      {
+        "task": "cartography_table_field8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/cartography_table_field8/optimus1_frozen"
+      },
+      {
+        "task": "tripwire_hook_tree8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/tripwire_hook_tree8/optimus1_frozen"
+      },
+      {
+        "task": "loom_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/loom_combat8/optimus1_frozen"
+      },
+      {
+        "task": "white_banner_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/white_banner_combat8/optimus1_frozen"
+      },
+      {
+        "task": "lantern",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/lantern/optimus1_frozen"
+      },
+      {
+        "task": "bookshelf_combat12",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/bookshelf_combat12/optimus1_frozen"
+      },
+      {
+        "task": "piston_routing",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/piston_routing/optimus1_frozen"
+      },
+      {
+        "task": "lead_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/lead_combat8/optimus1_frozen"
+      },
+      {
+        "task": "powered_rail_routing",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/powered_rail_routing/optimus1_frozen"
+      },
+      {
+        "task": "bow_tree_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/bow_tree_combat8/optimus1_frozen"
+      },
+      {
+        "task": "fishing_rod_tree_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/fishing_rod_tree_combat8/optimus1_frozen"
+      },
+      {
+        "task": "jukebox_tree_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/jukebox_tree_routes8/optimus1_frozen"
+      },
+      {
+        "task": "dispenser_combat16",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/dispenser_combat16/optimus1_frozen"
+      },
+      {
+        "task": "crossbow_combat16",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extra_baselines_20260922/crossbow_combat16/optimus1_frozen"
+      }
+    ],
+    "beat": [
+      {
+        "task": "crafting_table",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_workbench_mixed_20260920_reset_fixed/round_2"
+      },
+      {
+        "task": "red_wool",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_mixed_acquisition_20260920/red_wool/root_r2"
+      },
+      {
+        "task": "torch",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_mixed_acquisition_20260920/torch/root_r2"
+      },
+      {
+        "task": "lever",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_mixed_acquisition_20260920/lever/root_r2"
+      },
+      {
+        "task": "pumpkin_pie",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_pumpkin_pie_mixed_20260920/pumpkin_pie/root_r2"
+      },
+      {
+        "task": "painting",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_painting_mixed_20260920/painting/root_r2"
+      },
+      {
+        "task": "bread",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_bread_gui_fixed_20260920/bread/root_r2"
+      },
+      {
+        "task": "bucket",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_bucket_recovery_fixed_20260920/bucket/root_r2"
+      },
+      {
+        "task": "iron_nugget",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_iron_nugget_mixed_20260920/iron_nugget/root_r2"
+      },
+      {
+        "task": "red_carpet",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_red_carpet_mixed_20260920/red_carpet/root_r2"
+      },
+      {
+        "task": "white_bed",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_mixed_richer_20260920/white_bed/root_r2"
+      },
+      {
+        "task": "redstone_torch",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_redstone_torch_formal_20260921/redstone_torch/root_r2"
+      },
+      {
+        "task": "item_frame_combat12",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_item_frame_combat_formal_20260921/item_frame_combat12/root_r2"
+      },
+      {
+        "task": "book_field_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_book_field_formal_20260922/book_field_routes8/root_r2"
+      },
+      {
+        "task": "shield_tree_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_shield_formal_20260922/shield_tree_routes8/root_r2"
+      },
+      {
+        "task": "white_bed_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_white_bed_formal_20260922/white_bed_combat8/root_r2"
+      },
+      {
+        "task": "cartography_table_field8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_cartography_formal_20260922/cartography_table_field8/root_r2"
+      },
+      {
+        "task": "tripwire_hook_tree8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_tripwire_formal_retry_20260922/tripwire_hook_tree8/root_r2"
+      },
+      {
+        "task": "loom_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_loom_formal_20260922/loom_combat8/root_r2"
+      },
+      {
+        "task": "white_banner_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_banner_formal_20260922/white_banner_combat8/root_r2"
+      },
+      {
+        "task": "lantern",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_adaptive_hard3_formal_20260921/lantern/root_r3"
+      },
+      {
+        "task": "bookshelf_combat12",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extreme_bookshelf_formal_20260921/bookshelf_combat12/root_r2"
+      },
+      {
+        "task": "piston_routing",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_extreme_piston_formal_20260921/piston_routing/root_r2"
+      },
+      {
+        "task": "lead_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_lead_formal_20260922/lead_combat8/root_r2"
+      },
+      {
+        "task": "powered_rail_routing",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_powered_rail_formal_20260922/powered_rail_routing/root_r2"
+      },
+      {
+        "task": "bow_tree_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_bow_formal_20260922/bow_tree_combat8/root_r2"
+      },
+      {
+        "task": "fishing_rod_tree_combat8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_fishing_rod_formal_20260922/fishing_rod_tree_combat8/root_r2"
+      },
+      {
+        "task": "jukebox_tree_routes8",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_jukebox_formal_20260922/jukebox_tree_routes8/root_r2"
+      },
+      {
+        "task": "dispenser_combat16",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_dispenser_formal_20260922/dispenser_combat16/root_r2"
+      },
+      {
+        "task": "crossbow_combat16",
+        "source": "/scratch/hekaichen/tmpdir/minecraft_threshold_crossbow_formal_20260922/crossbow_combat16/root_r2"
+      }
+    ]
+  },
+  "external_runtime_dependencies": [
+    {
+      "path": "/scratch/hekaichen/tmpdir/HeuristicAgent_diamond/models/model.safetensors",
+      "kind": "STEVE-1 weights",
+      "exists": true,
+      "bytes": 1641918400,
+      "copied": false
+    },
+    {
+      "path": "/scratch/hekaichen/tmpdir/HeuristicAgent_diamond/models/config.json",
+      "kind": "STEVE-1 config",
+      "exists": true,
+      "bytes": 1135,
+      "copied": false
+    },
+    {
+      "path": "/scratch/hekaichen/tmpdir/MineStudio_sound_thread.SBbqGL/engine/build/libs/mcprec-6.13.jar",
+      "kind": "MineStudio Java engine",
+      "exists": true,
+      "bytes": 483853571,
+      "copied": false
+    },
+    {
+      "path": "/home/hekaichen/anaconda3/envs/minestudio/bin/python",
+      "kind": "existing MineStudio Python",
+      "exists": true,
+      "bytes": 17165168,
+      "copied": false
+    },
+    {
+      "path": "/nfs-shared-2/hekaichen/workspace/MineStudio",
+      "kind": "existing external MineStudio source",
+      "exists": true,
+      "bytes": null,
+      "copied": false
+    }
+  ],
+  "code_overlap": {
+    "BEAT_runner_lines": 341,
+    "source_runner_lines": 588,
+    "BEAT_runtime_episode_lines": 880,
+    "source_runtime_episode_lines": 1539,
+    "decision": "Independent namespaced snapshot; no overwrite of reduced beat.minecraft API and no symlink back to original project"
+  },
+  "validation": {
+    "rebuild_command": "python experiments/minecraft/rebuild.py",
+    "rebuild": "PASS; CSV/TEX/PNG/PDF exported from bundled table cells/curve CSV",
+    "authored_unit_tests": [
+      "Minecraft.test_recent_bar",
+      "Minecraft.test_recent_psn",
+      "Minecraft.test_recent_mineevolve",
+      "Minecraft.test_rl_bottleneck"
+    ],
+    "authored_unit_test_result": "39 tests PASS (1.016s), no Minecraft environment; mocks only",
+    "shell_syntax": "PASS bash -n two copied launchers",
+    "simulations_launched": 0,
+    "latest_table_adaptation": "PASS targeted temporary-file exercise: 12 rows supported, recent/ECHO values and caption preserved",
+    "cli_import": "PASS Minecraft.recent_baselines --help; no environment created"
+  },
+  "files_before_inventory": 1022,
+  "bytes_before_inventory": 3642858,
+  "copied_initial_checkpoint": {
+    "source": "/scratch/hekaichen/tmpdir/HeuristicAgent_diamond/self_evolution/hold_forward_terminal_native_value_v8/initial_official_native_value.pt",
+    "destination": "/nfs-shared-2/hekaichen/workspace/BEAT/assets/models/minecraft_initial/initial_official_native_value.pt",
+    "bytes": 998439704,
+    "git_ignored": true,
+    "role": "original initial native-value RL checkpoint; no new download"
+  },
+  "retained_historical_telemetry": {
+    "format": "Swanlab :SWL binary backups; not decoded",
+    "meaning": "Potential historical telemetry only; not restored episode datasets or verified scores.",
+    "files": [
+      {
+        "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/swanlog/run-20261001_215118-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "destination": "runs/minecraft_october/historical_telemetry_20261001/run-20261001_215118-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "bytes": 43392
+      },
+      {
+        "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/swanlog/run-20261001_215140-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "destination": "runs/minecraft_october/historical_telemetry_20261001/run-20261001_215140-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "bytes": 75052
+      },
+      {
+        "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/swanlog/run-20261001_220016-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "destination": "runs/minecraft_october/historical_telemetry_20261001/run-20261001_220016-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "bytes": 30322
+      },
+      {
+        "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/swanlog/run-20261001_220022-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "destination": "runs/minecraft_october/historical_telemetry_20261001/run-20261001_220022-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "bytes": 75552
+      },
+      {
+        "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/swanlog/run-20261001_221113-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "destination": "runs/minecraft_october/historical_telemetry_20261001/run-20261001_221113-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "bytes": 30339
+      },
+      {
+        "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/swanlog/run-20261001_221119-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "destination": "runs/minecraft_october/historical_telemetry_20261001/run-20261001_221119-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "bytes": 1294648
+      },
+      {
+        "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/swanlog/run-20261001_234240-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "destination": "runs/minecraft_october/historical_telemetry_20261001/run-20261001_234240-sdpdjbrtmjwp7l7o17u1o/backup.swanlab",
+        "bytes": 62881
+      },
+      {
+        "source": "/nfs-shared-2/hekaichen/workspace/HeuristicAgent_diamond/swanlog/run-20261001_235320-wcvp3f1pb4u6ds4ts9bhs/backup.swanlab",
+        "destination": "runs/minecraft_october/historical_telemetry_20261001/run-20261001_235320-wcvp3f1pb4u6ds4ts9bhs/backup.swanlab",
+        "bytes": 327765
+      }
+    ],
+    "total_bytes": 1939951
+  }
+}

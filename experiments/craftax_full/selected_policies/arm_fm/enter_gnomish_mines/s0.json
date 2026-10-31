@@ -1,0 +1,17 @@
+{
+  "format": "beat_phase_policy_run",
+  "format_version": 1,
+  "config": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_gnomish_mines/s0/config.json",
+  "skills": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_gnomish_mines/s0/inputs/runtime_skills.json",
+  "completed_skills": [
+    "prepare_stone_sword",
+    "enter_first_dungeon",
+    "reach_unlocked_mines_ladder"
+  ],
+  "current_skill": "enter_gnomish_mines",
+  "total_frames": 657784832,
+  "latest_checkpoint": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_gnomish_mines/s0/checkpoints/best.msgpack",
+  "selection_success_rate": 0.01171875,
+  "source_manifest": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_gnomish_mines/s0/best_manifest.json",
+  "note": "Selected-policy metadata only; optimizer, training histories, planner memory and weights omitted. A running status in the source describes checkpoint time, not final run completion."
+}

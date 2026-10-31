@@ -1,0 +1,327 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "bookshelf_combat12_mixed_r2",
+  "max_steps": 4200,
+  "phases": [
+    {
+      "name": "check_nearby_chest",
+      "kind": "inspect_chest",
+      "item": "bookshelf",
+      "count": 1,
+      "prompt": "inspect nearby chest for a bookshelf",
+      "timeout_steps": 120
+    },
+    {
+      "name": "craft_leather_from_hides",
+      "kind": "craft",
+      "item": "leather",
+      "count": 3,
+      "prompt": "craft leather from rabbit hide",
+      "timeout_steps": 240
+    },
+    {
+      "name": "collect_leather_from_cows",
+      "kind": "mine",
+      "item": "leather",
+      "count": 3,
+      "prompt": "kill cows",
+      "timeout_steps": 600
+    },
+    {
+      "name": "craft_paper_from_held_cane",
+      "kind": "craft",
+      "item": "paper",
+      "count": 9,
+      "prompt": "craft paper from sugar cane",
+      "timeout_steps": 240
+    },
+    {
+      "name": "collect_sugar_cane",
+      "kind": "mine",
+      "item": "sugar_cane",
+      "count": 9,
+      "prompt": "harvest sugar cane",
+      "timeout_steps": 400
+    },
+    {
+      "name": "craft_paper_from_collected_cane",
+      "kind": "craft",
+      "item": "paper",
+      "count": 9,
+      "prompt": "craft paper from sugar cane",
+      "timeout_steps": 240
+    },
+    {
+      "name": "craft_planks_from_held_logs",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 6,
+      "prompt": "craft oak planks from oak logs",
+      "timeout_steps": 240
+    },
+    {
+      "name": "collect_dark_oak_logs",
+      "kind": "mine",
+      "item": "dark_oak_log",
+      "count": 2,
+      "prompt": "chop down the nearby tree, gather wood, pick up the logs",
+      "timeout_steps": 900
+    },
+    {
+      "name": "craft_planks_from_collected_dark_logs",
+      "kind": "craft",
+      "item": "dark_oak_planks",
+      "count": 6,
+      "prompt": "craft dark oak planks from dark oak logs",
+      "timeout_steps": 240
+    },
+    {
+      "name": "craft_three_books",
+      "kind": "craft",
+      "item": "book",
+      "count": 3,
+      "prompt": "craft three books",
+      "timeout_steps": 300
+    },
+    {
+      "name": "craft_bookshelf",
+      "kind": "craft",
+      "item": "bookshelf",
+      "count": 1,
+      "prompt": "craft one bookshelf",
+      "timeout_steps": 300
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "bookshelf_route_v2",
+    "name": "obtain_bookshelf",
+    "description": "Check the nearby chest, resolve leather, paper, and wood from held progress or nearby physical sources, then craft the bookshelf.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "check_chest_leaf_v2",
+        "phase": "check_nearby_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "bookshelf",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "leather_source_branch_v2",
+        "name": "resolve_leather",
+        "description": "Craft sufficient rabbit hides when held; otherwise kill nearby cows for leather. An already-complete leather target skips collection.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "rabbit_hide"
+            ],
+            "count": 12
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "hide_to_leather_leaf_v2",
+            "phase": "craft_leather_from_hides",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "leather",
+                "count": 3
+              }
+            }
+          },
+          {
+            "type": "phase",
+            "node_id": "cow_leather_leaf_v2",
+            "phase": "collect_leather_from_cows",
+            "executor": {
+              "type": "rl"
+            }
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "paper_source_branch_v2",
+        "name": "resolve_paper",
+        "description": "Use complete paper or held cane immediately; otherwise harvest the live cane patch before crafting.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "paper"
+                ],
+                "count": 9
+              },
+              {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "sugar_cane"
+                ],
+                "count": 9
+              }
+            ]
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "held_cane_to_paper_leaf_v2",
+            "phase": "craft_paper_from_held_cane",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "paper",
+                "count": 9
+              }
+            }
+          },
+          {
+            "type": "seqand",
+            "node_id": "harvest_then_paper_v2",
+            "name": "harvest_and_craft_paper",
+            "description": "Harvest nine sugar cane and convert it to nine paper.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "cane_harvest_leaf_v2",
+                "phase": "collect_sugar_cane",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "collected_cane_to_paper_leaf_v2",
+                "phase": "craft_paper_from_collected_cane",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "paper",
+                    "count": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "wood_source_branch_v2",
+        "name": "resolve_planks",
+        "description": "Use held oak planks or logs when available; otherwise collect the dark oak logs consistently produced by the nearby physical tree and craft matching planks.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "oak_planks"
+                ],
+                "count": 6
+              },
+              {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "oak_log"
+                ],
+                "count": 2
+              }
+            ]
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "held_logs_to_planks_leaf_v2",
+            "phase": "craft_planks_from_held_logs",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "oak_planks",
+                "count": 6
+              }
+            }
+          },
+          {
+            "type": "seqand",
+            "node_id": "chop_dark_then_planks_v2",
+            "name": "chop_and_craft_dark_planks",
+            "description": "Collect two dark oak logs from the nearby tree and convert them into sufficient planks.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "dark_oak_log_collection_leaf_v2",
+                "phase": "collect_dark_oak_logs",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "dark_logs_to_planks_leaf_v2",
+                "phase": "craft_planks_from_collected_dark_logs",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "dark_oak_planks",
+                    "count": 6
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "books_crafting_leaf_v2",
+        "phase": "craft_three_books",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "book",
+            "count": 3
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "bookshelf_crafting_leaf_v2",
+        "phase": "craft_bookshelf",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "bookshelf",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "The physical wood route had a deterministic item mismatch: all three tested tree episodes acquired dark_oak_log, including inventories reaching 5 and 8 logs, but the oak_log target could never complete. The route now verifies two dark oak logs and crafts dark oak planks, while preserving the successful held oak-log and oak-plank route. Cow collection succeeded in only one of four dependent episodes and frequently generalized to sheep or chickens, so its condition is reduced to the single observable behavior 'kill cows'; the productive 600-step retry cadence is retained. Cane harvesting succeeded quickly in two episodes but repeatedly mined dirt and sand in one, so its prompt is similarly reduced to the single target behavior. Successful chest, hide, held-material, book, and bookshelf routes are otherwise preserved."
+}

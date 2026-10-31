@@ -1,0 +1,226 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "iron_nugget_mixed_r2",
+  "max_steps": 1600,
+  "phases": [
+    {
+      "name": "inspect_chest_for_nugget",
+      "kind": "inspect_chest",
+      "item": "iron_nugget",
+      "count": 1,
+      "prompt": "inspect the chest for an iron nugget",
+      "timeout_steps": 80
+    },
+    {
+      "name": "craft_nugget_from_held_ingot",
+      "kind": "craft",
+      "item": "iron_nugget",
+      "count": 1,
+      "prompt": "craft iron nuggets",
+      "timeout_steps": 120
+    },
+    {
+      "name": "mine_visible_iron_block",
+      "kind": "mine",
+      "item": "iron_block",
+      "count": 1,
+      "prompt": "mine the iron block, break the iron block, pick up the iron block",
+      "timeout_steps": 250
+    },
+    {
+      "name": "craft_ingots_from_block",
+      "kind": "craft",
+      "item": "iron_ingot",
+      "count": 9,
+      "prompt": "craft iron ingots from the iron block",
+      "timeout_steps": 120
+    },
+    {
+      "name": "craft_nugget_from_block_ingots",
+      "kind": "craft",
+      "item": "iron_nugget",
+      "count": 1,
+      "prompt": "craft iron nuggets",
+      "timeout_steps": 120
+    },
+    {
+      "name": "mine_visible_iron_ore",
+      "kind": "mine",
+      "item": "iron_ore",
+      "count": 1,
+      "prompt": "mine iron ore, break the iron ore block, pick up iron ore",
+      "timeout_steps": 450
+    },
+    {
+      "name": "smelt_ore_into_ingot",
+      "kind": "smelt",
+      "item": "iron_ingot",
+      "count": 1,
+      "prompt": "smelt iron ore into an iron ingot",
+      "timeout_steps": 300
+    },
+    {
+      "name": "craft_nugget_from_smelted_ingot",
+      "kind": "craft",
+      "item": "iron_nugget",
+      "count": 1,
+      "prompt": "craft iron nuggets",
+      "timeout_steps": 120
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "acquire_iron_nugget",
+    "name": "acquire iron nugget",
+    "description": "Check the crosshair chest first, then use held ingot or the observable physical iron source; chest success ends the episode immediately.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_chest_leaf",
+        "phase": "inspect_chest_for_nugget",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "iron_nugget",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "held_ingot_branch",
+        "name": "use held ingot when available",
+        "description": "The ready start can immediately craft; other unfinished starts require a physical source.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "iron_ingot"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "craft_ready_nugget_leaf",
+            "phase": "craft_nugget_from_held_ingot",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "iron_nugget",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "xor",
+            "node_id": "physical_source_branch",
+            "name": "select visible iron source",
+            "description": "Iron block and iron ore require distinct observable routes and recipes.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "block_visible",
+                "blocks": [
+                  "iron_block"
+                ]
+              }
+            },
+            "children": [
+              {
+                "type": "seqand",
+                "node_id": "iron_block_route",
+                "name": "iron block route",
+                "description": "Collect the visible iron block and convert it through player crafting.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "mine_iron_block_leaf",
+                    "phase": "mine_visible_iron_block",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "craft_block_ingots_leaf",
+                    "phase": "craft_ingots_from_block",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "iron_ingot",
+                        "count": 9
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "craft_block_nugget_leaf",
+                    "phase": "craft_nugget_from_block_ingots",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "iron_nugget",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "seqand",
+                "node_id": "iron_ore_route",
+                "name": "iron ore route",
+                "description": "Collect the visible ore, smelt one ingot with the supplied furnace and coal, then craft nuggets.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "mine_iron_ore_leaf",
+                    "phase": "mine_visible_iron_ore",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "smelt_iron_ore_leaf",
+                    "phase": "smelt_ore_into_ingot",
+                    "executor": {
+                      "type": "script",
+                      "skill": "smelt",
+                      "arguments": {
+                        "item": "iron_ingot",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "craft_ore_nugget_leaf",
+                    "phase": "craft_nugget_from_smelted_ingot",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "iron_nugget",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "change_reason": "Preserve the successful chest, held-ingot, ore, and iron-block routes and the proven coherent mining prompt. The new evidence contains two iron-block horizon failures in which every 400-frame attempt gathered dirt or unrelated drops, while five of six successful block-mining episodes acquired the block within about 122 frames of inspection; only one successful outlier took 361 frames. Reducing the block attempt timeout from 400 to 250 sacrifices that rare slow trajectory but permits roughly six fresh controller samples within the 1600-frame cap instead of only three complete retries, directly addressing repeated wrong-target behavior without changing working routing or recipes."
+}

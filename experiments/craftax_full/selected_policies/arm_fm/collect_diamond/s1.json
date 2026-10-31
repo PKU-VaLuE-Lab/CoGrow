@@ -1,0 +1,18 @@
+{
+  "format": "beat_phase_policy_run",
+  "format_version": 1,
+  "config": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/collect_diamond/s1/config.json",
+  "skills": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/collect_diamond/s1/inputs/runtime_skills.json",
+  "completed_skills": [
+    "craft_wood_pickaxe",
+    "craft_stone_pickaxe",
+    "craft_iron_pickaxe",
+    "reach_diamond_area"
+  ],
+  "current_skill": "collect_diamond",
+  "total_frames": 799997952,
+  "latest_checkpoint": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/collect_diamond/s1/checkpoints/best.msgpack",
+  "selection_success_rate": 0.08984375,
+  "source_manifest": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/collect_diamond/s1/best_manifest.json",
+  "note": "Selected-policy metadata only; optimizer, training histories, planner memory and weights omitted. A running status in the source describes checkpoint time, not final run completion."
+}

@@ -1,0 +1,7 @@
+{
+  "algorithm": "ppo_rnn",
+  "env_steps": 999948288,
+  "prefix_frames": 0,
+  "new_env_steps": 999948288,
+  "elapsed_seconds": 37206.10061607603
+}

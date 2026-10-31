@@ -1,0 +1,6 @@
+{
+  "algorithm": "ppo_weak_prior",
+  "env_steps": 799997952,
+  "elapsed_seconds": 102634.41457462311,
+  "sps": 7794.656434838808
+}

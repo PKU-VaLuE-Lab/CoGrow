@@ -1,0 +1,7 @@
+torch==2.5.1
+numpy==1.26.4
+pillow
+imageio
+matplotlib
+diskcache==5.6.3
+PyYAML==6.0.2

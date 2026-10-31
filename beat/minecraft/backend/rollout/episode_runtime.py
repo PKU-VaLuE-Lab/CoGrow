@@ -1,0 +1,880 @@
+"""Shared MineStudio policy, process and episode runtime."""
+
+from __future__ import annotations
+
+import argparse
+import atexit
+import json
+import math
+import multiprocessing as mp
+import os
+import queue
+import random
+import subprocess
+import tempfile
+import threading
+import time
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager
+from multiprocessing.connection import Client, Listener
+from pathlib import Path
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+
+import numpy as np
+import torch
+
+from ..benchmarks import (
+    initialize_benchmark_episode,
+    merge_benchmark_info,
+)
+from ..model.policy_backend import (
+    apply_action_profiles,
+    compact_action_profile_logits,
+    forward_policy,
+    initial_policy_state,
+    load_policy,
+    merge_policy_observations,
+    observation_policy_condition,
+    observation_action_profile,
+    sample_rollout_policy_condition,
+)
+from ..model.vpt_actor import load_vpt_state_from_checkpoint
+from ..runtime.episode import (
+    CAMERA_NULL,
+    limit_torch_cpu_threads,
+    runtime_args,
+)
+from ..runtime.core import (
+    build_episode_context,
+    merge_environment_info,
+    prepare_vpt_observation,
+)
+
+
+_CENTRAL_VPT_ADDRESSES: List[str] = []
+_CENTRAL_VPT_CONNECTIONS: Dict[int, Any] = {}
+_CENTRAL_VPT_CHECKPOINT_ACTORS: Dict[str, Tuple[int, ...]] = {}
+
+
+def _load_vpt(
+    device: str,
+    model_path: Optional[str],
+    weights_path: Optional[str],
+    policy_backend: str = "vpt",
+    steve1_model_path: Optional[str] = None,
+) -> Any:
+    if device == "auto":
+        device = "cuda"
+    if str(device).startswith("cuda") and torch.cuda.is_available():
+        torch.cuda.set_device(torch.device(device))
+    return load_policy(
+        str(policy_backend),
+        device=str(device),
+        vpt_model_path=model_path,
+        vpt_weights_path=weights_path,
+        steve1_model_path=steve1_model_path,
+        frozen=True,
+    )
+
+
+def configure_rollout_cuda(device: str) -> None:
+    if not str(device).startswith("cuda") or not torch.cuda.is_available():
+        return
+    cuda_device = torch.device(device)
+    torch.cuda.set_device(cuda_device)
+
+
+def _tensor_scalar(value: Any) -> int:
+    if isinstance(value, torch.Tensor):
+        return int(value.detach().cpu().reshape(-1)[0].item())
+    if isinstance(value, np.ndarray):
+        return int(value.reshape(-1)[0].item())
+    if isinstance(value, (list, tuple)):
+        return _tensor_scalar(value[0]) if value else 0
+    return int(value)
+
+
+def _env_action_from_sample(action: Mapping[str, Any]) -> Dict[str, int]:
+    return {
+        "buttons": _tensor_scalar(action.get("buttons", 0)),
+        "camera": _tensor_scalar(action.get("camera", CAMERA_NULL)),
+    }
+
+
+def _sample_policy_actions(
+    pi_head: Any,
+    logits: Mapping[str, torch.Tensor],
+    *,
+    deterministic: bool,
+    sampling_seeds: Optional[Sequence[int]] = None,
+) -> Dict[str, torch.Tensor]:
+    """Keep stochastic paired-evaluation draws independent of actor batching."""
+    if sampling_seeds is None:
+        return pi_head.sample(logits, deterministic=deterministic)
+    device = logits["buttons"].device
+    samples = []
+    for index, seed in enumerate(sampling_seeds):
+        with torch.random.fork_rng(devices=[device] if device.type == "cuda" else []):
+            if device.type == "cuda":
+                with torch.cuda.device(device):
+                    torch.cuda.manual_seed(int(seed))
+            else:
+                torch.manual_seed(int(seed))
+            samples.append(pi_head.sample(
+                {key: value[index : index + 1] for key, value in logits.items()},
+                deterministic=deterministic,
+            ))
+    return {key: torch.cat([sample[key] for sample in samples], dim=0) for key in samples[0]}
+
+
+def central_vpt_enabled(args_or_payload: Any) -> bool:
+    if isinstance(args_or_payload, Mapping):
+        return int(args_or_payload.get("rollout_vpt_actor_count", 0)) > 0
+    return int(args_or_payload.rollout_vpt_actor_count) > 0
+
+
+def _central_vpt_state_key(payload: Mapping[str, Any], episode_index: int, phase: str) -> str:
+    return f"{payload.get('checkpoint')}:{int(episode_index)}:{phase}"
+
+
+def _central_vpt_actor_index(
+    episode_index: int,
+    checkpoint: Optional[str] = None,
+    checkpoint_actor_map: Optional[Mapping[str, Any]] = None,
+) -> int:
+    checkpoint_key = str(checkpoint or "")
+    actor_indices: Optional[Sequence[int]] = None
+    if checkpoint_actor_map is not None and checkpoint_key in checkpoint_actor_map:
+        raw_indices = checkpoint_actor_map[checkpoint_key]
+        actor_indices = (
+            tuple(int(index) for index in raw_indices)
+            if isinstance(raw_indices, Sequence) and not isinstance(raw_indices, (str, bytes))
+            else (int(raw_indices),)
+        )
+    elif checkpoint_key in _CENTRAL_VPT_CHECKPOINT_ACTORS:
+        actor_indices = _CENTRAL_VPT_CHECKPOINT_ACTORS[checkpoint_key]
+    if actor_indices is not None:
+        return int(actor_indices[int(episode_index) % len(actor_indices)])
+    return int(episode_index) % len(_CENTRAL_VPT_ADDRESSES)
+
+
+def _compact_vpt_observation(obs: Any) -> Any:
+    prepared = prepare_vpt_observation(obs)
+    if isinstance(prepared, Mapping) and prepared.get("image") is not None:
+        compact: Dict[str, Any] = {"image": np.asarray(prepared["image"], dtype=np.uint8)}
+        condition = observation_policy_condition(prepared)
+        if condition is not None:
+            compact["condition"] = dict(condition)
+        action_profile = observation_action_profile(prepared)
+        if action_profile:
+            compact["action_profile"] = action_profile
+        return compact
+    return prepared
+
+
+def _close_central_vpt_connections() -> None:
+    for conn in list(_CENTRAL_VPT_CONNECTIONS.values()):
+        conn.close()
+    _CENTRAL_VPT_CONNECTIONS.clear()
+
+
+def _init_central_vpt_client(addresses: Sequence[str], checkpoint_actor_map: Optional[Mapping[str, Any]] = None) -> None:
+    global _CENTRAL_VPT_ADDRESSES, _CENTRAL_VPT_CHECKPOINT_ACTORS
+    _CENTRAL_VPT_ADDRESSES = [str(address) for address in addresses]
+    normalized: Dict[str, Tuple[int, ...]] = {}
+    for checkpoint, value in dict(checkpoint_actor_map or {}).items():
+        if isinstance(value, Sequence) and not isinstance(value, (str, bytes)):
+            indices = tuple(int(index) for index in value)
+        else:
+            indices = (int(value),)
+        normalized[str(checkpoint)] = indices
+    _CENTRAL_VPT_CHECKPOINT_ACTORS = normalized
+    _close_central_vpt_connections()
+    atexit.register(_close_central_vpt_connections)
+
+
+def _central_vpt_connection(actor_index: int) -> Any:
+    actor_index = int(actor_index)
+    conn = _CENTRAL_VPT_CONNECTIONS.get(actor_index)
+    if conn is not None:
+        return conn
+    conn = Client(_CENTRAL_VPT_ADDRESSES[actor_index], family="AF_UNIX")
+    _CENTRAL_VPT_CONNECTIONS[actor_index] = conn
+    return conn
+
+
+def _central_vpt_rpc(actor_index: int, request: Mapping[str, Any]) -> Dict[str, Any]:
+    conn = _central_vpt_connection(actor_index)
+    conn.send(dict(request))
+    response = conn.recv()
+    response["ok"]
+    return dict(response)
+
+
+def sample_with_central_vpt(
+    payload: Mapping[str, Any],
+    *,
+    episode_index: int,
+    phase: str,
+    obs: Any,
+    aux: np.ndarray,
+    reset_state: bool,
+    deterministic: bool,
+    collect_vpt_input: bool,
+    predict_value: bool,
+    task_index: int = 0,
+    head_index: Optional[int] = None,
+) -> Tuple[Dict[str, int], bool, Dict[str, np.ndarray]]:
+    checkpoint = str(payload.get("checkpoint") or "")
+    actor_index = _central_vpt_actor_index(
+        episode_index,
+        checkpoint,
+        payload.get("central_vpt_checkpoint_actor_map"),
+    )
+    response = _central_vpt_rpc(
+        actor_index,
+        {
+            "cmd": "infer",
+            "checkpoint": checkpoint,
+            "state_key": _central_vpt_state_key(payload, episode_index, phase),
+            "reset_state": bool(reset_state),
+            "obs": _compact_vpt_observation(obs),
+            "aux": np.asarray(aux, dtype=np.float32),
+            "deterministic": bool(deterministic),
+            "collect_vpt_input": bool(collect_vpt_input),
+            "predict_value": bool(predict_value),
+            "task_index": int(task_index),
+            "head_index": int(task_index if head_index is None else head_index),
+            **({"policy_sampling_seed": int(payload["policy_sampling_seed"])}
+               if "policy_sampling_seed" in payload else {}),
+            **({"policy_condition_sampling_seed": int(payload["policy_condition_sampling_seed"])}
+               if "policy_condition_sampling_seed" in payload else {}),
+        },
+    )
+    action = dict(response["action"])
+    transition = dict(response["transition"])
+    transition["aux"] = np.asarray(transition["aux"], dtype=np.float32)
+    transition["latent"] = np.asarray(transition["latent"], dtype=np.float16)
+    transition["base_buttons"] = np.asarray(transition["base_buttons"], dtype=np.float16)
+    transition["base_camera"] = np.asarray(transition["base_camera"], dtype=np.float16)
+    transition["old_buttons"] = np.asarray(transition["old_buttons"], dtype=np.float16)
+    transition["old_camera"] = np.asarray(transition["old_camera"], dtype=np.float16)
+    transition["buttons"] = np.asarray(transition["buttons"], dtype=np.int64)
+    transition["camera"] = np.asarray(transition["camera"], dtype=np.int64)
+    transition["old_logprob"] = np.asarray(transition["old_logprob"], dtype=np.float32)
+    if "value_prediction" in transition:
+        transition["value_prediction"] = np.asarray(transition["value_prediction"], dtype=np.float32)
+    if "vpt_image" in transition:
+        transition["vpt_image"] = np.asarray(transition["vpt_image"], dtype=np.uint8)
+    return action, response["state_present"], transition
+
+
+def clear_central_vpt_episode_state(payload: Mapping[str, Any], episode_index: int) -> None:
+    if not _CENTRAL_VPT_ADDRESSES:
+        return
+    actor_index = _central_vpt_actor_index(
+        episode_index,
+        str(payload.get("checkpoint") or ""),
+        payload.get("central_vpt_checkpoint_actor_map"),
+    )
+    _central_vpt_rpc(
+        actor_index,
+        {
+            "cmd": "clear_prefix",
+            "prefix": f"{payload.get('checkpoint')}:{int(episode_index)}:",
+        },
+    )
+
+
+def _merge_vpt_actor_input(vpt_policy: Any, observations: Sequence[Any]) -> Dict[str, Any]:
+    prepared = [prepare_vpt_observation(obs) for obs in observations]
+    return merge_policy_observations(vpt_policy, prepared)
+
+
+def _state_for_actor_request(vpt_policy: Any, state_cache: Dict[str, List[torch.Tensor]], request: Mapping[str, Any]) -> List[torch.Tensor]:
+    key = str(request["state_key"])
+    if bool(request["reset_state"]) or key not in state_cache:
+        prepared = prepare_vpt_observation(request["obs"])
+        return initial_policy_state(vpt_policy, 1, [observation_policy_condition(prepared)])
+    return state_cache[key]
+
+
+def _apply_central_actor_checkpoint(vpt_policy: Any, checkpoint: str | Path, state_cache: Dict[str, List[torch.Tensor]], current_key: Optional[Tuple[str, int, int]]) -> Tuple[str, int, int]:
+    if not str(checkpoint):
+        update_key = ("__base_vpt__", 0, 0)
+        if current_key != update_key:
+            state_cache.clear()
+        return update_key
+    source = Path(checkpoint)
+    stat = source.stat()
+    update_key = (str(source), int(stat.st_size), int(stat.st_mtime_ns))
+    if current_key != update_key:
+        load_vpt_state_from_checkpoint(vpt_policy, source, device=str(vpt_policy.device))
+        state_cache.clear()
+    return update_key
+
+
+def _process_central_vpt_batch(
+    vpt_policy: Any,
+    state_cache: Dict[str, List[torch.Tensor]],
+    requests: Sequence[Mapping[str, Any]],
+    condition_cache: Optional[Dict[str, Dict[str, Any]]] = None,
+) -> List[Dict[str, Any]]:
+    requests, sampled_conditions = _condition_central_vpt_requests(
+        vpt_policy, state_cache, condition_cache, requests,
+    )
+    input_bt = _merge_vpt_actor_input(vpt_policy, [request["obs"] for request in requests])
+    states = [_state_for_actor_request(vpt_policy, state_cache, request) for request in requests]
+    state = vpt_policy.merge_state(states)
+    with torch.inference_mode():
+        head_indices = torch.as_tensor(
+            [int(request.get("head_index", request["task_index"])) for request in requests],
+            dtype=torch.long,
+            device=vpt_policy.device,
+        )
+        output = forward_policy(vpt_policy, input_bt, state, head_indices=head_indices)
+        pi_h = output.pi_latent
+        state_out = output.state_out
+        policy_logits = output.logits
+        logits = apply_action_profiles(
+            {"buttons": policy_logits["buttons"][:, 0:1], "camera": policy_logits["camera"][:, 0:1]},
+            [observation_action_profile(request["obs"]) for request in requests],
+        )
+        frozen_logits = apply_action_profiles(
+            {"buttons": output.base_logits["buttons"][:, 0:1], "camera": output.base_logits["camera"][:, 0:1]},
+            [observation_action_profile(request["obs"]) for request in requests],
+        )
+        action = _sample_policy_actions(
+            vpt_policy.pi_head, logits,
+            deterministic=bool(requests[0]["deterministic"]),
+            sampling_seeds=(
+                [int(request["policy_sampling_seed"]) for request in requests]
+                if "policy_sampling_seed" in requests[0] else None
+            ),
+        )
+        old_logprob = vpt_policy.pi_head.logprob(action, logits).reshape(-1).detach()
+        value_predictions = None
+        if bool(requests[0]["predict_value"]):
+            value_norm = output.value_norm[:, 0].reshape(-1)
+            value_predictions = vpt_policy.value_head.denormalize(value_norm.reshape(-1, 1)).reshape(-1).detach()
+    split_states = vpt_policy.split_state(state_out, len(requests))
+    responses: List[Dict[str, Any]] = []
+    for index, request in enumerate(requests):
+        state_key = str(request["state_key"])
+        state_cache[state_key] = split_states[index]
+        action_i = {
+            "buttons": action["buttons"][index : index + 1],
+            "camera": action["camera"][index : index + 1],
+        }
+        env_action = _env_action_from_sample(action_i)
+        action_profile = observation_action_profile(request["obs"])
+        transition: Dict[str, Any] = {
+            "latent": (
+                pi_h[index, 0].detach().cpu().numpy().astype(np.float16)
+                if pi_h is not None
+                else np.zeros((1,), dtype=np.float16)
+            ),
+            "aux": np.asarray(request["aux"], dtype=np.float32),
+            "value_latent": output.value_latent[index, 0].detach().cpu().numpy().astype(np.float16),
+            "base_buttons": compact_action_profile_logits(
+                frozen_logits["buttons"][index, 0], action_profile
+            ).detach().cpu().numpy().astype(np.float16),
+            "base_camera": frozen_logits["camera"][index, 0].detach().cpu().numpy().astype(np.float16),
+            "old_buttons": compact_action_profile_logits(
+                logits["buttons"][index, 0], action_profile
+            ).detach().cpu().numpy().astype(np.float16),
+            "old_camera": logits["camera"][index, 0].detach().cpu().numpy().astype(np.float16),
+            "buttons": np.asarray([env_action["buttons"]], dtype=np.int64),
+            "camera": np.asarray([env_action["camera"]], dtype=np.int64),
+            "old_logprob": np.asarray(old_logprob[index].detach().cpu().item(), dtype=np.float32),
+            "task_index": int(request["task_index"]),
+            "head_index": int(request.get("head_index", request["task_index"])),
+        }
+        if bool(request["collect_vpt_input"]):
+            transition["vpt_image"] = input_bt["image"][index, 0].detach().cpu().numpy().astype(np.uint8)
+        if value_predictions is not None:
+            transition["value_prediction"] = np.asarray(value_predictions[index].cpu().item(), dtype=np.float32)
+        if sampled_conditions[index] is not None:
+            transition["policy_condition"] = sampled_conditions[index]
+        responses.append({"ok": True, "action": env_action, "state_present": True, "transition": transition})
+    return responses
+
+
+def _sample_rollout_condition(
+    policy: Any, condition: Mapping[str, Any], sampling_seed: Optional[int] = None,
+) -> Dict[str, Any]:
+    """Optionally pair a stochastic prior draw without changing actor RNG."""
+    if sampling_seed is None:
+        return sample_rollout_policy_condition(policy, condition)
+    device = torch.device(policy.device)
+    with torch.random.fork_rng(devices=[device] if device.type == "cuda" else []):
+        if device.type == "cuda":
+            with torch.cuda.device(device):
+                torch.cuda.manual_seed(int(sampling_seed))
+        else:
+            torch.manual_seed(int(sampling_seed))
+        return sample_rollout_policy_condition(policy, condition)
+
+
+def _condition_central_vpt_requests(
+    policy: Any,
+    state_cache: Mapping[str, Any],
+    condition_cache: Optional[Dict[str, Dict[str, Any]]],
+    requests: Sequence[Mapping[str, Any]],
+) -> Tuple[List[Mapping[str, Any]], List[Optional[Dict[str, Any]]]]:
+    prepared, sampled = [], []
+    for request in requests:
+        condition = observation_policy_condition(request["obs"])
+        fresh = None
+        if condition is not None and not condition.get("prior_deterministic", True):
+            key = str(request["state_key"])
+            if bool(request["reset_state"]) or key not in state_cache:
+                fresh = _sample_rollout_condition(policy, condition, request.get("policy_condition_sampling_seed"))
+                condition_cache[key] = fresh
+            request = dict(request, obs=dict(request["obs"], condition=condition_cache[key]))
+        prepared.append(request)
+        sampled.append(fresh)
+    return prepared, sampled
+
+
+def _central_vpt_actor_main(
+    address: str,
+    device: str,
+    model_path: Optional[str],
+    weights_path: Optional[str],
+    policy_backend: str,
+    steve1_model_path: Optional[str],
+    batch_size: int,
+    max_wait_seconds: float,
+    torch_threads: int,
+    fixed_checkpoint: Optional[str] = None,
+) -> None:
+    limit_torch_cpu_threads(int(torch_threads))
+    if str(device).startswith("cuda"):
+        configure_rollout_cuda(device)
+    Path(address).unlink(missing_ok=True)
+
+    state_cache: Dict[str, List[torch.Tensor]] = {}
+    condition_cache: Dict[str, Dict[str, Any]] = {}
+    checkpoint_key: Optional[Tuple[str, int, int]] = None
+    fixed_checkpoint_value = None if fixed_checkpoint is None else str(fixed_checkpoint)
+    vpt_policy = _load_vpt(
+        str(device),
+        model_path,
+        weights_path,
+        policy_backend,
+        steve1_model_path,
+    )
+    if fixed_checkpoint_value is not None:
+        checkpoint_key = _apply_central_actor_checkpoint(vpt_policy, fixed_checkpoint_value, state_cache, checkpoint_key)
+    request_queue: "queue.Queue[Tuple[Any, Dict[str, Any]]]" = queue.Queue()
+    stop_event = threading.Event()
+    listener = Listener(address, family="AF_UNIX")
+
+    def handle_connection(conn: Any) -> None:
+        while not stop_event.is_set():
+            try:
+                request = conn.recv()
+            except EOFError:
+                break
+            if not isinstance(request, Mapping):
+                conn.send({"ok": False, "error": f"invalid request type: {type(request)!r}"})
+                continue
+            request_queue.put((conn, dict(request)))
+        conn.close()
+
+    def accept_connections() -> None:
+        while not stop_event.is_set():
+            try:
+                conn = listener.accept()
+            except Exception:
+                if not stop_event.is_set():
+                    time.sleep(0.05)
+                continue
+            threading.Thread(target=handle_connection, args=(conn,), daemon=True).start()
+
+    accept_thread = threading.Thread(target=accept_connections, daemon=True)
+    accept_thread.start()
+    pending: List[Tuple[Any, Dict[str, Any]]] = []
+    try:
+        while not stop_event.is_set():
+            if pending:
+                conn, request = pending.pop(0)
+            else:
+                try:
+                    conn, request = request_queue.get(timeout=0.1)
+                except queue.Empty:
+                    continue
+            cmd = str(request["cmd"])
+            batch_items: List[Tuple[Any, Dict[str, Any]]] = [(conn, request)]
+            if cmd == "ping":
+                conn.send({"ok": True, "device": str(device)})
+                continue
+            if cmd == "shutdown":
+                conn.send({"ok": True})
+                stop_event.set()
+                break
+            if cmd == "clear_prefix":
+                prefix = str(request["prefix"])
+                for key in [key for key in state_cache if key.startswith(prefix)]:
+                    state_cache.pop(key, None)
+                    condition_cache.pop(key, None)
+                conn.send({"ok": True})
+                continue
+            if cmd != "infer":
+                conn.send({"ok": False, "error": f"unknown central VPT command: {cmd}"})
+                continue
+
+            requested_checkpoint = str(request["checkpoint"])
+            checkpoint = requested_checkpoint if fixed_checkpoint_value is None else fixed_checkpoint_value
+            deterministic = bool(request["deterministic"])
+            collect_vpt_input = bool(request["collect_vpt_input"])
+            start = time.time()
+            while (
+                len(batch_items) < int(batch_size)
+                and time.time() - start < float(max_wait_seconds)
+            ):
+                timeout = max(0.0, float(max_wait_seconds) - (time.time() - start))
+                try:
+                    next_conn, next_request = request_queue.get(timeout=timeout)
+                except queue.Empty:
+                    break
+                if (
+                    str(next_request["cmd"]) == "infer"
+                    and str(next_request["checkpoint"]) == checkpoint
+                    and bool(next_request["deterministic"]) == deterministic
+                    and bool(next_request["collect_vpt_input"]) == collect_vpt_input
+                    and bool(next_request["predict_value"]) == bool(request["predict_value"])
+                ):
+                    batch_items.append((next_conn, next_request))
+                else:
+                    pending.append((next_conn, next_request))
+                    break
+
+            if fixed_checkpoint_value is None:
+                previous_checkpoint_key = checkpoint_key
+                checkpoint_key = _apply_central_actor_checkpoint(vpt_policy, checkpoint, state_cache, checkpoint_key)
+                if checkpoint_key != previous_checkpoint_key:
+                    condition_cache.clear()
+            responses = _process_central_vpt_batch(
+                vpt_policy, state_cache, [item[1] for item in batch_items], condition_cache,
+            )
+            for (response_conn, _request), response in zip(batch_items, responses):
+                response_conn.send(response)
+    finally:
+        stop_event.set()
+        listener.close()
+        Path(address).unlink(missing_ok=True)
+
+
+def central_vpt_actor_devices(args: argparse.Namespace, count: int) -> List[str]:
+    """Assign actors round-robin to explicitly selected CPU/CUDA devices."""
+    devices = [item.strip() for item in args.rollout_vpt_actor_devices.split(",") if item.strip()]
+    if not devices or "auto" in devices:
+        raise ValueError("Specify actor devices explicitly, for example cuda:0 or cuda:0,cuda:1")
+    return [devices[index % len(devices)] for index in range(count)]
+
+
+class _CentralVPTActorPool:
+    def __init__(self, args: argparse.Namespace):
+        self.args = args
+        self.fixed_checkpoints = [
+            str(checkpoint)
+            for checkpoint in list(args.rollout_vpt_actor_checkpoints)
+        ]
+        self.count = (
+            len(self.fixed_checkpoints)
+            if self.fixed_checkpoints
+            else int(args.rollout_vpt_actor_count)
+        )
+        self.addresses: List[str] = []
+        self.processes: List[mp.Process] = []
+
+    def __enter__(self) -> "_CentralVPTActorPool":
+        if self.count <= 0:
+            return self
+        ctx = mp_context(self.args)
+        devices = central_vpt_actor_devices(self.args, self.count)
+        prefix = f"vpt_actor_{os.getpid()}_{int(time.time() * 1000)}"
+        for index in range(self.count):
+            address = str(Path(tempfile.gettempdir()) / f"{prefix}_{index}.sock")
+            self.addresses.append(address)
+            fixed_checkpoint = self.fixed_checkpoints[index] if self.fixed_checkpoints else None
+            process = ctx.Process(
+                target=_central_vpt_actor_main,
+                args=(
+                    address,
+                    devices[index],
+                    self.args.vpt_model_path,
+                    self.args.vpt_weights_path,
+                    str(self.args.policy_backend),
+                    self.args.steve1_model_path,
+                    int(self.args.rollout_vpt_actor_batch_size),
+                    float(self.args.rollout_vpt_actor_max_wait_seconds),
+                    int(self.args.torch_threads),
+                    fixed_checkpoint,
+                ),
+            )
+            process.daemon = True
+            process.start()
+            self.processes.append(process)
+        deadline = time.time() + float(
+            self.args.rollout_vpt_actor_start_timeout_seconds
+        )
+        for index, address in enumerate(self.addresses):
+            while True:
+                if not self.processes[index].is_alive():
+                    subprocess.CompletedProcess(
+                        ["central_vpt_actor", str(index)],
+                        int(self.processes[index].exitcode or 1),
+                    ).check_returncode()
+                if Path(address).exists():
+                    try:
+                        conn = Client(address, family="AF_UNIX")
+                        conn.send({"cmd": "ping"})
+                        response = conn.recv()
+                        conn.close()
+                        if isinstance(response, Mapping) and response.get("ok"):
+                            break
+                    except Exception:
+                        pass
+                if time.time() >= deadline:
+                    self._shutdown()
+                    subprocess.CompletedProcess(
+                        ["central_vpt_actor", str(index)],
+                        124,
+                    ).check_returncode()
+                time.sleep(0.1)
+        print(
+            json.dumps(
+                {
+                    "central_vpt_actors": [
+                        {
+                            "index": index,
+                            "device": devices[index],
+                            "address": address,
+                            "fixed_checkpoint": self.fixed_checkpoints[index] if self.fixed_checkpoints else None,
+                        }
+                        for index, address in enumerate(self.addresses)
+                    ]
+                },
+                sort_keys=True,
+            ),
+            flush=True,
+        )
+        return self
+
+    def _shutdown(self) -> None:
+        for address in self.addresses:
+            try:
+                conn = Client(address, family="AF_UNIX")
+                conn.send({"cmd": "shutdown"})
+                conn.recv()
+                conn.close()
+            except Exception:
+                pass
+        for process in self.processes:
+            process.join(timeout=5.0)
+            if process.is_alive():
+                process.terminate()
+                process.join(timeout=5.0)
+            if process.is_alive():
+                process.kill()
+                process.join()
+        for address in self.addresses:
+            Path(address).unlink(missing_ok=True)
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self._shutdown()
+
+
+@contextmanager
+def rollout_executor(args: argparse.Namespace, max_workers: int):
+    if central_vpt_enabled(args):
+        with _CentralVPTActorPool(args) as actor_pool:
+            checkpoint_actor_map = dict(
+                args.rollout_vpt_actor_checkpoint_map
+            )
+            with ProcessPoolExecutor(
+                max_workers=max_workers,
+                mp_context=mp_context(args),
+                initializer=_init_central_vpt_client,
+                initargs=(actor_pool.addresses, checkpoint_actor_map),
+            ) as executor:
+                yield executor
+        return
+    with ProcessPoolExecutor(max_workers=max_workers, mp_context=mp_context(args)) as executor:
+        yield executor
+
+
+def patch_minestudio_text_sample_dtype() -> None:
+    from minestudio.simulator.minerl.herobraine.hero import spaces as hero_spaces
+
+    text_cls = getattr(hero_spaces, "Text", None)
+    if text_cls is None or getattr(text_cls, "_rl_text_dtype_patch", False):
+        return
+
+    def sample(self: Any) -> np.ndarray:
+        import string
+
+        total_strings = int(math.floor(np.prod(self.shape)))
+        strings = [
+            "".join(random.choice(string.ascii_lowercase) for _ in range(random.randint(0, self.MAX_STR_LEN)))
+            for _ in range(total_strings)
+        ]
+        return np.asarray(np.reshape(strings, self.shape), dtype=np.unicode_)
+
+    text_cls.sample = sample
+    text_cls._rl_text_dtype_patch = True
+
+
+def _cleanup_minestudio_instances_for_current_process() -> None:
+    """Remove stale MineStudio Java instances owned by this worker process."""
+
+    import minestudio.simulator.minerl.env.database_manager as database_manager
+
+    database = getattr(database_manager, "database", None)
+    if database is None:
+        return
+    current_pid = os.getpid()
+    for instance_uuid in list(database.get("instance_list", [])):
+        record = database.get(instance_uuid)
+        if getattr(record, "parent_pid", None) == current_pid:
+            database_manager.check_instance(str(instance_uuid), force_remove=True)
+
+
+def close_worker_env(env: Any) -> None:
+    env.close()
+    _cleanup_minestudio_instances_for_current_process()
+
+
+def _init_worker_episode(
+    seed: int,
+    max_steps: int,
+    simulator_jar: Optional[str],
+    request_voxels: bool,
+    voxel_range: Sequence[int],
+    voxel_feature_interval: int,
+    voxel_feature_cache_ttl: int,
+    target_phase: str,
+    malmo_port: Optional[int],
+    benchmark_case: Optional[Mapping[str, Any]] = None,
+) -> Tuple[Any, Any, Dict[str, Any], argparse.Namespace]:
+    args = runtime_args(
+        seed,
+        max_steps,
+        simulator_jar,
+        request_voxels,
+        voxel_range,
+        voxel_feature_interval,
+        voxel_feature_cache_ttl,
+        malmo_port=malmo_port,
+    )
+    args.target_skill = str(target_phase)
+    run_id = f"models_phase_rl_{target_phase}_seed_{seed}"
+    info = build_episode_context(args, seed, run_id)
+    env, obs, env_info = initialize_benchmark_episode(args=args, case=benchmark_case)
+    info = merge_environment_info(info, env_info, args, allow_voxel_update=True)
+    info = merge_benchmark_info(info, env_info)
+    return env, obs, info, args
+
+
+def init_worker_episode(
+    seed: int,
+    max_steps: int,
+    simulator_jar: Optional[str],
+    request_voxels: bool,
+    voxel_range: Sequence[int],
+    voxel_feature_interval: int,
+    voxel_feature_cache_ttl: int,
+    target_phase: str,
+    malmo_port_base: Optional[int],
+    malmo_port_pool_size: int,
+    malmo_port_stride: int,
+    episode_index: int,
+    benchmark_case: Optional[Mapping[str, Any]] = None,
+) -> Tuple[Any, Any, Dict[str, Any], argparse.Namespace]:
+    used_malmo_lanes: set[int] = set()
+    for attempt in range(1, 4):
+        malmo_port, _slot, _lane = _malmo_port_for_worker_attempt(
+            malmo_port_base,
+            malmo_port_pool_size,
+            malmo_port_stride,
+            episode_index,
+            used_malmo_lanes,
+        )
+        try:
+            episode = _init_worker_episode(
+                seed,
+                max_steps,
+                simulator_jar,
+                request_voxels,
+                voxel_range,
+                voxel_feature_interval,
+                voxel_feature_cache_ttl,
+                target_phase,
+                malmo_port,
+                benchmark_case,
+            )
+            return episode
+        except (ConnectionError, OSError, RuntimeError, TypeError) as error:
+            retryable = (
+                not isinstance(error, (RuntimeError, TypeError))
+                or "Address already in use" in str(error)
+                or "a bytes-like object is required, not 'NoneType'" in str(error)
+            )
+            _cleanup_minestudio_instances_for_current_process()
+            if not retryable or attempt == 3:
+                raise
+            print(
+                json.dumps(
+                    {
+                        "minecraft_mission_reset_retry": attempt,
+                        "episode_index": int(episode_index),
+                        "malmo_port": malmo_port,
+                        "error": f"{type(error).__name__}: {error}",
+                    },
+                    sort_keys=True,
+                ),
+                flush=True,
+            )
+    raise AssertionError("unreachable")
+
+
+def _current_worker_index() -> Optional[int]:
+    identity = getattr(mp.current_process(), "_identity", ())
+    if identity:
+        return max(0, int(identity[-1]) - 1)
+    return None
+
+
+def _malmo_port_for_worker_attempt(
+    base: Optional[int],
+    pool_size: int,
+    stride: int,
+    episode_index: int,
+    used_lanes: set[int],
+) -> Tuple[Optional[int], Optional[int], Optional[int]]:
+    if base is None:
+        return None, None, None
+    base = int(base)
+    pool_size = int(pool_size)
+    stride = int(stride)
+
+    worker_index = _current_worker_index()
+    slot = (worker_index if worker_index is not None else int(episode_index)) % stride
+    lane_count = ((pool_size - 1 - slot) // stride) + 1
+
+    if len(used_lanes) < lane_count:
+        while True:
+            lane = random.randrange(lane_count)
+            if lane not in used_lanes:
+                break
+    else:
+        lane = random.randrange(lane_count)
+    used_lanes.add(lane)
+    return base + slot + lane * stride, slot, lane
+
+
+def mp_context(args: argparse.Namespace) -> mp.context.BaseContext:
+    return mp.get_context(str(args.mp_start_method))

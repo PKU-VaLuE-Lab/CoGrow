@@ -1,0 +1,284 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "crossbow_combat16_mixed_r2",
+  "max_steps": 5600,
+  "phases": [
+    {
+      "name": "inspect_string_chest",
+      "kind": "inspect_chest",
+      "item": "string",
+      "count": 2,
+      "prompt": "inspect the nearby chest for string",
+      "timeout_steps": 120
+    },
+    {
+      "name": "equip_sword_for_string",
+      "kind": "equip",
+      "item": "iron_sword",
+      "count": 1,
+      "prompt": "equip the iron sword",
+      "timeout_steps": 120
+    },
+    {
+      "name": "collect_string_from_cobwebs",
+      "kind": "mine",
+      "item": "string",
+      "count": 2,
+      "prompt": "cut cobwebs",
+      "timeout_steps": 1200
+    },
+    {
+      "name": "collect_string_from_spiders",
+      "kind": "mine",
+      "item": "string",
+      "count": 2,
+      "prompt": "kill spiders, collect string",
+      "timeout_steps": 1800
+    },
+    {
+      "name": "equip_axe_for_log",
+      "kind": "equip",
+      "item": "iron_axe",
+      "count": 1,
+      "prompt": "equip the iron axe",
+      "timeout_steps": 120
+    },
+    {
+      "name": "collect_oak_log",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down the tree, gather wood, pick up wood, break tree logs",
+      "timeout_steps": 1600
+    },
+    {
+      "name": "craft_oak_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 4,
+      "prompt": "craft oak planks",
+      "timeout_steps": 240
+    },
+    {
+      "name": "craft_sticks",
+      "kind": "craft",
+      "item": "stick",
+      "count": 4,
+      "prompt": "craft sticks",
+      "timeout_steps": 240
+    },
+    {
+      "name": "smelt_iron_ingots",
+      "kind": "smelt",
+      "item": "iron_ingot",
+      "count": 2,
+      "prompt": "smelt iron ore into iron ingots",
+      "timeout_steps": 600
+    },
+    {
+      "name": "craft_tripwire_hook",
+      "kind": "craft",
+      "item": "tripwire_hook",
+      "count": 1,
+      "prompt": "craft a tripwire hook",
+      "timeout_steps": 300
+    },
+    {
+      "name": "craft_crossbow",
+      "kind": "craft",
+      "item": "crossbow",
+      "count": 1,
+      "prompt": "craft a crossbow",
+      "timeout_steps": 360
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "crossbow_sequence",
+    "name": "obtain_crossbow",
+    "description": "Check the nearby chest, acquire any missing string from the observable source, gather one physical oak log, prepare materials, and craft the crossbow.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_string_chest_leaf",
+        "phase": "inspect_string_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "string",
+            "count": 2
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "string_inventory_branch",
+        "name": "string_already_acquired",
+        "description": "Skip physical string gathering when held string or the chest supplied the required two string.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "string"
+            ],
+            "count": 2
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "string_ready_sequence",
+            "name": "string_ready",
+            "description": "The required string is already in inventory.",
+            "children": []
+          },
+          {
+            "type": "seqand",
+            "node_id": "gather_missing_string_sequence",
+            "name": "gather_missing_string",
+            "description": "Equip the sword and use the observable cobweb or spider source.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "equip_sword_for_string_leaf",
+                "phase": "equip_sword_for_string",
+                "executor": {
+                  "type": "script",
+                  "skill": "equip",
+                  "arguments": {
+                    "item": "iron_sword",
+                    "count": 1
+                  }
+                }
+              },
+              {
+                "type": "xor",
+                "node_id": "physical_string_source_branch",
+                "name": "choose_string_source",
+                "description": "Use cobwebs when they are in range; otherwise use the spider route.",
+                "selector": {
+                  "type": "minestudio_condition",
+                  "condition": {
+                    "type": "block_in_range",
+                    "blocks": [
+                      "cobweb"
+                    ],
+                    "max_distance": 24
+                  }
+                },
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "collect_string_from_cobwebs_leaf",
+                    "phase": "collect_string_from_cobwebs",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "collect_string_from_spiders_leaf",
+                    "phase": "collect_string_from_spiders",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "equip_axe_for_log_leaf",
+        "phase": "equip_axe_for_log",
+        "executor": {
+          "type": "script",
+          "skill": "equip",
+          "arguments": {
+            "item": "iron_axe",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "collect_oak_log_leaf",
+        "phase": "collect_oak_log",
+        "executor": {
+          "type": "rl"
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_oak_planks_leaf",
+        "phase": "craft_oak_planks",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "oak_planks",
+            "count": 4
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_sticks_leaf",
+        "phase": "craft_sticks",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "stick",
+            "count": 4
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "smelt_iron_ingots_leaf",
+        "phase": "smelt_iron_ingots",
+        "executor": {
+          "type": "script",
+          "skill": "smelt",
+          "arguments": {
+            "item": "iron_ingot",
+            "count": 2
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_tripwire_hook_leaf",
+        "phase": "craft_tripwire_hook",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "tripwire_hook",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_crossbow_leaf",
+        "phase": "craft_crossbow",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "crossbow",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Preserve the supported inventory/chest, cobweb-versus-spider, iron, and GUI routing. Held-string and chest-string runs repeatedly completed, both held and smelted iron succeeded, and the full GUI pipeline usually worked. The main failures were MineCLIP target selection: every shown cobweb-route failure repeatedly mined dirt while a cobweb remained visible, so its condition is reduced to the canonical single observable behavior 'cut cobwebs'. Spider acquisition succeeded once in 473 frames and partially succeeded once, so that route remains distinct and is shortened to the specific spider behavior without generic combat wording. Logging succeeded in 173–860 frames on several runs but other runs collected dark oak, birch, animals, or dirt while oak_log remained zero; the prompt is therefore changed from item-heavy wording to the paper-style visual behavior for chopping a tree, while the exact oak_log inventory target still enforces the required result. The isolated post-smelting crafting timeout followed a furnace cleanup error despite complete hook ingredients and does not justify changing the otherwise reliable recipes or adding an unavailable station producer."
+}

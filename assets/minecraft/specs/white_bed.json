@@ -1,0 +1,240 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "white_bed_mixed_r2",
+  "max_steps": 2000,
+  "phases": [
+    {
+      "name": "check_nearby_chest",
+      "kind": "inspect_chest",
+      "item": "white_bed",
+      "count": 1,
+      "prompt": "inspect the nearby chest for a white bed",
+      "timeout_steps": 120
+    },
+    {
+      "name": "break_initial_wool_blocks",
+      "kind": "mine",
+      "item": "white_wool",
+      "count": 2,
+      "prompt": "break nearby white wool blocks, pick up the dropped white wool",
+      "timeout_steps": 500
+    },
+    {
+      "name": "collect_last_wool_block",
+      "kind": "mine",
+      "item": "white_wool",
+      "count": 3,
+      "prompt": "break white wool blocks, pick up white wool",
+      "timeout_steps": 400
+    },
+    {
+      "name": "kill_first_white_sheep",
+      "kind": "mine",
+      "item": "white_wool",
+      "count": 1,
+      "prompt": "attack and kill a nearby white sheep, pick up the dropped white wool",
+      "timeout_steps": 600
+    },
+    {
+      "name": "chase_remaining_white_sheep",
+      "kind": "mine",
+      "item": "white_wool",
+      "count": 3,
+      "prompt": "kill sheep, attack and kill nearby white sheep, pick up wool",
+      "timeout_steps": 400
+    },
+    {
+      "name": "planks_already_available",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 3,
+      "prompt": "use the available oak planks",
+      "timeout_steps": 120
+    },
+    {
+      "name": "collect_oak_log",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down the tree, gather wood, pick up wood, break tree",
+      "timeout_steps": 600
+    },
+    {
+      "name": "craft_oak_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 3,
+      "prompt": "craft oak planks",
+      "timeout_steps": 250
+    },
+    {
+      "name": "craft_white_bed",
+      "kind": "craft",
+      "item": "white_bed",
+      "count": 1,
+      "prompt": "craft a white bed",
+      "timeout_steps": 450
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "bed_task_root_v1",
+    "name": "obtain_white_bed",
+    "description": "Check the nearby chest, acquire wool with source-specific behavior, ensure planks, and craft the bed.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "check_chest_leaf_v1",
+        "phase": "check_nearby_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "white_bed",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "choose_wool_source_v1",
+        "name": "choose_wool_source",
+        "description": "Use visible wool blocks when present; otherwise hunt the nearby white sheep. Held wool skips satisfied collection leaves.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_visible",
+            "blocks": [
+              "white_wool"
+            ]
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "collect_block_wool_sequence",
+            "name": "collect_wool_from_blocks",
+            "description": "Break the easy adjacent blocks, then deliberately reposition to collect the block commonly left behind.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "initial_wool_blocks_leaf",
+                "phase": "break_initial_wool_blocks",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "last_wool_block_leaf",
+                "phase": "collect_last_wool_block",
+                "executor": {
+                  "type": "rl"
+                }
+              }
+            ]
+          },
+          {
+            "type": "seqand",
+            "node_id": "collect_sheep_wool_sequence",
+            "name": "collect_wool_from_white_sheep",
+            "description": "Secure the first nearby sheep, then switch to chasing the remaining mobile white sheep.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "first_white_sheep_leaf",
+                "phase": "kill_first_white_sheep",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "remaining_white_sheep_leaf",
+                "phase": "chase_remaining_white_sheep",
+                "executor": {
+                  "type": "rl"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "ensure_planks_v1",
+        "name": "ensure_oak_planks",
+        "description": "Keep supplied planks when present; otherwise collect one oak log and craft planks.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "oak_planks"
+            ],
+            "count": 3
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "existing_planks_leaf_v1",
+            "phase": "planks_already_available",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "oak_planks",
+                "count": 3
+              }
+            }
+          },
+          {
+            "type": "seqand",
+            "node_id": "make_planks_sequence_v1",
+            "name": "make_oak_planks",
+            "description": "Collect one oak log and convert it into planks.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "oak_log_leaf_v1",
+                "phase": "collect_oak_log",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "craft_planks_leaf_v1",
+                "phase": "craft_oak_planks",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "oak_planks",
+                    "count": 3
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_bed_leaf_v1",
+        "phase": "craft_white_bed",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "white_bed",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Keep the successful chest, initial collection, wood, and crafting routes. All 11 failures stalled in the final wool leaf, whereas every initial wool leaf succeeded quickly; the block route consistently reached two wool and the sheep route reached one or two. Replace the ineffective reposition/chase wording with direct paper-aligned single-behavior conditions, and shorten each final-wool attempt from 800/900 to 400 frames. Successful final-wool runs finished within 287 frames, while failed runs showed no useful progress across 800–900 frames, so shorter attempts provide fresh STEVE samples while preserving roughly 450 frames for GUI crafting."
+}

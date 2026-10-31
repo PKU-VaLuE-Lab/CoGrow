@@ -1,0 +1,469 @@
+{
+  "format": "beat_tree_run",
+  "config": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/best_config.json",
+  "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/collect_diamond.json",
+  "planner_prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/collect_diamond.md",
+  "latest_checkpoint": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/checkpoints/best.msgpack",
+  "total_frames": 587726848,
+  "curriculum": {
+    "format": "beat_tree",
+    "format_version": 1,
+    "revision": 7,
+    "skills": [
+      {
+        "name": "stone_tools",
+        "success_condition": {
+          "type": "all",
+          "conditions": [
+            {
+              "type": "tool_tier_at_least",
+              "tool": "pickaxe",
+              "tier": 2
+            },
+            {
+              "type": "tool_tier_at_least",
+              "tool": "sword",
+              "tier": 2
+            }
+          ]
+        },
+        "reward": {
+          "progress": {
+            "type": "tool",
+            "field": "pickaxe",
+            "target": 2
+          },
+          "dense_blocks": [
+            "TREE",
+            "STONE",
+            "CRAFTING_TABLE"
+          ],
+          "achievements": [
+            "MAKE_STONE_SWORD"
+          ]
+        }
+      },
+      {
+        "name": "iron_materials",
+        "success_condition": {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "tool_tier_at_least",
+              "tool": "pickaxe",
+              "tier": 3
+            },
+            {
+              "type": "all",
+              "conditions": [
+                {
+                  "type": "inventory_at_least",
+                  "field": "wood",
+                  "target": 3
+                },
+                {
+                  "type": "inventory_at_least",
+                  "field": "stone",
+                  "target": 2
+                },
+                {
+                  "type": "inventory_at_least",
+                  "field": "coal",
+                  "target": 1
+                },
+                {
+                  "type": "inventory_at_least",
+                  "field": "iron",
+                  "target": 1
+                }
+              ]
+            }
+          ]
+        },
+        "reward": {
+          "progress": {
+            "type": "inventory",
+            "field": "iron",
+            "target": 1
+          },
+          "dense_blocks": [
+            "TREE",
+            "STONE",
+            "COAL",
+            "IRON"
+          ],
+          "achievements": [
+            "COLLECT_COAL",
+            "COLLECT_IRON"
+          ]
+        }
+      },
+      {
+        "name": "iron_pickaxe",
+        "success_condition": {
+          "type": "tool_tier_at_least",
+          "tool": "pickaxe",
+          "tier": 3
+        },
+        "reward": {
+          "progress": {
+            "type": "tool",
+            "field": "pickaxe",
+            "target": 3
+          },
+          "dense_blocks": [
+            "CRAFTING_TABLE",
+            "FURNACE"
+          ],
+          "achievements": [
+            "PLACE_FURNACE",
+            "MAKE_IRON_PICKAXE"
+          ]
+        }
+      },
+      {
+        "name": "collect_diamond",
+        "success_condition": {
+          "type": "inventory_at_least",
+          "field": "diamond",
+          "target": 1
+        },
+        "reward": {
+          "progress": {
+            "type": "inventory",
+            "field": "diamond",
+            "target": 1
+          },
+          "dense_blocks": [
+            "DIAMOND",
+            "CHEST"
+          ],
+          "achievements": [
+            "OPEN_CHEST"
+          ]
+        }
+      },
+      {
+        "name": "dungeon_entry",
+        "success_condition": {
+          "type": "all",
+          "conditions": [
+            {
+              "type": "player_level_equals",
+              "level": 1
+            },
+            {
+              "type": "tool_tier_at_least",
+              "tool": "pickaxe",
+              "tier": 3
+            },
+            {
+              "type": "tool_tier_at_least",
+              "tool": "sword",
+              "tier": 2
+            },
+            {
+              "type": "inventory_at_least",
+              "field": "torches",
+              "target": 1
+            },
+            {
+              "type": "player_health_at_least",
+              "health": 5
+            },
+            {
+              "type": "player_food_at_least",
+              "value": 3
+            },
+            {
+              "type": "player_drink_at_least",
+              "value": 3
+            },
+            {
+              "type": "player_energy_at_least",
+              "value": 3
+            }
+          ]
+        },
+        "reward": {
+          "progress": {
+            "type": "player_level",
+            "target": 1
+          },
+          "dense_blocks": [
+            "TREE",
+            "COAL",
+            "CRAFTING_TABLE",
+            "WATER",
+            "RIPE_PLANT"
+          ],
+          "dense_items": [
+            "LADDER_DOWN"
+          ],
+          "achievements": [
+            "MAKE_TORCH",
+            "ENTER_DUNGEON"
+          ]
+        }
+      },
+      {
+        "name": "underground_diamond",
+        "success_condition": {
+          "type": "inventory_at_least",
+          "field": "diamond",
+          "target": 1
+        },
+        "reward": {
+          "progress": {
+            "type": "inventory",
+            "field": "diamond",
+            "target": 1
+          },
+          "dense_blocks": [
+            "DIAMOND",
+            "CHEST"
+          ],
+          "dense_items": [
+            "LADDER_DOWN"
+          ],
+          "achievements": [
+            "OPEN_CHEST",
+            "ENTER_GNOMISH_MINES"
+          ]
+        }
+      }
+    ],
+    "tree": {
+      "type": "seqand",
+      "node_id": "beat_root",
+      "children": [
+        {
+          "type": "phase",
+          "node_id": "beat_stage_stone",
+          "phase": "stone_tools"
+        },
+        {
+          "type": "seqand",
+          "node_id": "beat_iron_sequence",
+          "children": [
+            {
+              "type": "phase",
+              "node_id": "beat_stage_materials",
+              "phase": "iron_materials"
+            },
+            {
+              "type": "phase",
+              "node_id": "beat_stage_iron",
+              "phase": "iron_pickaxe"
+            }
+          ]
+        },
+        {
+          "type": "xor",
+          "node_id": "beat_diamond_route",
+          "selector": {
+            "type": "current_floor_has_diamond"
+          },
+          "children": [
+            {
+              "type": "phase",
+              "node_id": "beat_stage_diamond",
+              "phase": "collect_diamond"
+            },
+            {
+              "type": "seqand",
+              "node_id": "beat_dungeon_route",
+              "children": [
+                {
+                  "type": "phase",
+                  "node_id": "beat_stage_dungeon_entry",
+                  "phase": "dungeon_entry"
+                },
+                {
+                  "type": "phase",
+                  "node_id": "beat_stage_underground_diamond",
+                  "phase": "underground_diamond"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "stage_node_ids": [
+      "beat_root"
+    ],
+    "stage_names": [
+      "collect_diamond"
+    ],
+    "final_goal_condition": {
+      "type": "inventory_at_least",
+      "field": "diamond",
+      "target": 1
+    },
+    "focus_node_ids": [
+      "beat_root"
+    ]
+  },
+  "focus_node_ids": [
+    "beat_root"
+  ],
+  "selection_success_rate": 0.2421875,
+  "controller": {
+    "config": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/config.json",
+    "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/collect_diamond.json",
+    "prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/collect_diamond.md",
+    "output_dir": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "proxy": "http://127.0.0.1:7891",
+    "max_calls": 12,
+    "allow_architecture_change": true,
+    "performance_target": null,
+    "fixed_review_schedule": false,
+    "first_review": 50000000,
+    "review_interval": 50000000,
+    "minimum_post_review": 100000000,
+    "review_policy": "adaptive",
+    "resume": false,
+    "allow_policy_resume": false,
+    "stop_after_frames": null
+  },
+  "initial_config": {
+    "evaluation_seed": 70020000,
+    "initial_checkpoint": "",
+    "env_id": "Craftax-Symbolic-v1",
+    "always_diamond": false,
+    "model_architecture": "first_layer_shared",
+    "nearest_offset_radius": 30,
+    "nearest_offset_blocks": [
+      "WATER",
+      "STONE",
+      "TREE",
+      "COAL",
+      "IRON",
+      "DIAMOND",
+      "CRAFTING_TABLE",
+      "FURNACE",
+      "PLANT",
+      "RIPE_PLANT",
+      "PATH",
+      "SAND",
+      "LAVA",
+      "WALL",
+      "DARKNESS",
+      "STALAGMITE",
+      "CHEST",
+      "FOUNTAIN"
+    ],
+    "nearest_offset_entities": [
+      "melee_mobs",
+      "passive_mobs",
+      "ranged_mobs",
+      "mob_projectiles",
+      "player_projectiles"
+    ],
+    "max_episode_steps": 100000,
+    "num_envs": 1024,
+    "rollout_steps": 64,
+    "layer_width": 512,
+    "learning_rate": 0.0002,
+    "gamma": 0.99,
+    "gae_lambda": 0.8,
+    "clip_eps": 0.2,
+    "entropy_coef": 0.01,
+    "value_coef": 0.5,
+    "max_grad_norm": 1.0,
+    "update_epochs": 4,
+    "num_minibatches": 8,
+    "reset_ratio": 16,
+    "frontier_reset_probability": 0.9,
+    "dense_reward_scale": 0.01,
+    "health_penalty_scale": 0.1,
+    "total_frames": 800000000,
+    "max_non_goal_skill_frames": 100000000,
+    "evaluation_interval_frames": 10000000,
+    "evaluation_episodes": 256,
+    "graduation_success_rate": 0.3,
+    "goal_success_rate": 0.99,
+    "goal_uses_remaining_budget": true,
+    "deterministic_evaluation": false,
+    "seed": 2,
+    "add_native_reward": false,
+    "reward_clip": null,
+    "kill_progress_scale": 1.0,
+    "goal_completion_bonus": 0.0,
+    "replay_internal_skill_entries": false,
+    "collect_online_diagnostics": true
+  },
+  "config_values": {
+    "evaluation_seed": 70020000,
+    "initial_checkpoint": "",
+    "env_id": "Craftax-Symbolic-v1",
+    "always_diamond": false,
+    "model_architecture": "first_layer_shared",
+    "nearest_offset_radius": 30,
+    "nearest_offset_blocks": [
+      "WATER",
+      "STONE",
+      "TREE",
+      "COAL",
+      "IRON",
+      "DIAMOND",
+      "CRAFTING_TABLE",
+      "FURNACE",
+      "PLANT",
+      "RIPE_PLANT",
+      "PATH",
+      "SAND",
+      "LAVA",
+      "WALL",
+      "DARKNESS",
+      "STALAGMITE",
+      "CHEST",
+      "FOUNTAIN"
+    ],
+    "nearest_offset_entities": [
+      "melee_mobs",
+      "passive_mobs",
+      "ranged_mobs",
+      "mob_projectiles",
+      "player_projectiles"
+    ],
+    "max_episode_steps": 100000,
+    "num_envs": 1024,
+    "rollout_steps": 64,
+    "layer_width": 512,
+    "learning_rate": 0.0002,
+    "gamma": 0.9995,
+    "gae_lambda": 0.95,
+    "clip_eps": 0.2,
+    "entropy_coef": 0.001,
+    "value_coef": 0.5,
+    "max_grad_norm": 1.0,
+    "update_epochs": 4,
+    "num_minibatches": 8,
+    "reset_ratio": 16,
+    "frontier_reset_probability": 0.9,
+    "dense_reward_scale": 0.01,
+    "health_penalty_scale": 0.0,
+    "total_frames": 800000000,
+    "max_non_goal_skill_frames": 100000000,
+    "evaluation_interval_frames": 10000000,
+    "evaluation_episodes": 256,
+    "graduation_success_rate": 0.3,
+    "goal_success_rate": 0.99,
+    "goal_uses_remaining_budget": true,
+    "deterministic_evaluation": false,
+    "seed": 2,
+    "add_native_reward": true,
+    "reward_clip": null,
+    "kill_progress_scale": 1.0,
+    "goal_completion_bonus": 50.0,
+    "replay_internal_skill_entries": true,
+    "collect_online_diagnostics": true
+  },
+  "continuation_is_exact": true,
+  "source_manifest": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/best_manifest.json",
+  "note": "Selected-policy metadata only; optimizer, training histories, planner memory and weights omitted. A running status in the source describes checkpoint time, not final run completion."
+}

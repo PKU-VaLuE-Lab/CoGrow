@@ -1,0 +1,457 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "dispenser_combat16_mixed_r2",
+  "max_steps": 5600,
+  "phases": [
+    {
+      "name": "inspect_nearby_chest_for_string",
+      "kind": "inspect_chest",
+      "item": "string",
+      "count": 1,
+      "prompt": "inspect nearby chest for string",
+      "timeout_steps": 120
+    },
+    {
+      "name": "equip_pickaxe_for_stone",
+      "kind": "equip",
+      "item": "iron_pickaxe",
+      "count": 1,
+      "prompt": "equip iron pickaxe",
+      "timeout_steps": 120
+    },
+    {
+      "name": "mine_cobblestone",
+      "kind": "mine",
+      "item": "cobblestone",
+      "count": 7,
+      "prompt": "mine stone, go mining, get cobblestone",
+      "timeout_steps": 1100
+    },
+    {
+      "name": "equip_pickaxe_for_redstone_block",
+      "kind": "equip",
+      "item": "iron_pickaxe",
+      "count": 1,
+      "prompt": "equip iron pickaxe",
+      "timeout_steps": 120
+    },
+    {
+      "name": "collect_redstone_block",
+      "kind": "mine",
+      "item": "redstone_block",
+      "count": 1,
+      "prompt": "break the redstone block, mine the redstone block",
+      "timeout_steps": 900
+    },
+    {
+      "name": "craft_redstone_from_block",
+      "kind": "craft",
+      "item": "redstone",
+      "count": 1,
+      "prompt": "craft redstone",
+      "timeout_steps": 160
+    },
+    {
+      "name": "equip_sword_for_string",
+      "kind": "equip",
+      "item": "iron_sword",
+      "count": 1,
+      "prompt": "equip iron sword",
+      "timeout_steps": 120
+    },
+    {
+      "name": "cut_cobwebs_for_string",
+      "kind": "mine",
+      "item": "string",
+      "count": 3,
+      "prompt": "cut cobwebs, break cobweb blocks with the sword, collect string from cobwebs",
+      "timeout_steps": 900
+    },
+    {
+      "name": "kill_spiders_for_string",
+      "kind": "mine",
+      "item": "string",
+      "count": 3,
+      "prompt": "kill spiders, attack spiders, fight spiders, collect their string drops",
+      "timeout_steps": 1200
+    },
+    {
+      "name": "equip_axe_for_oak",
+      "kind": "equip",
+      "item": "iron_axe",
+      "count": 1,
+      "prompt": "equip iron axe",
+      "timeout_steps": 120
+    },
+    {
+      "name": "collect_oak_log",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down the oak tree, gather wood, pick up oak log, break the tree",
+      "timeout_steps": 900
+    },
+    {
+      "name": "craft_oak_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 4,
+      "prompt": "craft oak planks",
+      "timeout_steps": 160
+    },
+    {
+      "name": "craft_sticks",
+      "kind": "craft",
+      "item": "stick",
+      "count": 3,
+      "prompt": "craft sticks",
+      "timeout_steps": 160
+    },
+    {
+      "name": "craft_bow",
+      "kind": "craft",
+      "item": "bow",
+      "count": 1,
+      "prompt": "craft bow",
+      "timeout_steps": 240
+    },
+    {
+      "name": "craft_dispenser",
+      "kind": "craft",
+      "item": "dispenser",
+      "count": 1,
+      "prompt": "craft dispenser",
+      "timeout_steps": 300
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "dispenser_sequence_v2",
+    "name": "obtain_dispenser",
+    "description": "Check the nearby chest, secure missing stone and redstone before the potentially long bow route, then craft the dispenser.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_string_chest_leaf_v2",
+        "phase": "inspect_nearby_chest_for_string",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "string",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "cobblestone_held_branch_v2",
+        "name": "cobblestone_route",
+        "description": "Use seven held cobblestone or mine stone with the pickaxe.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "cobblestone"
+            ],
+            "count": 7
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "held_cobblestone_route_v2",
+            "name": "use_held_cobblestone",
+            "description": "Enough cobblestone is already available.",
+            "children": []
+          },
+          {
+            "type": "seqand",
+            "node_id": "physical_cobblestone_route_v2",
+            "name": "mine_missing_cobblestone",
+            "description": "Equip the pickaxe and mine until seven cobblestone are held.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "equip_pickaxe_stone_leaf_v2",
+                "phase": "equip_pickaxe_for_stone",
+                "executor": {
+                  "type": "script",
+                  "skill": "equip",
+                  "arguments": {
+                    "item": "iron_pickaxe",
+                    "count": 1
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "mine_cobblestone_leaf_v2",
+                "phase": "mine_cobblestone",
+                "executor": {
+                  "type": "rl"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "redstone_held_branch_v2",
+        "name": "redstone_route",
+        "description": "Use held redstone or collect and unpack the nearby redstone block.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "redstone"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "held_redstone_route_v2",
+            "name": "use_held_redstone",
+            "description": "Redstone is already available.",
+            "children": []
+          },
+          {
+            "type": "seqand",
+            "node_id": "physical_redstone_route_v2",
+            "name": "collect_physical_redstone",
+            "description": "Equip the pickaxe, collect one redstone block, and craft it into redstone dust.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "equip_pickaxe_redstone_leaf_v2",
+                "phase": "equip_pickaxe_for_redstone_block",
+                "executor": {
+                  "type": "script",
+                  "skill": "equip",
+                  "arguments": {
+                    "item": "iron_pickaxe",
+                    "count": 1
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "collect_redstone_block_leaf_v2",
+                "phase": "collect_redstone_block",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "craft_redstone_from_block_leaf_v2",
+                "phase": "craft_redstone_from_block",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "redstone",
+                    "count": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "bow_already_held_branch_v2",
+        "name": "bow_progress_route",
+        "description": "Use a held bow or complete the observed string-to-bow route.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "bow"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "held_bow_route_v2",
+            "name": "use_held_bow",
+            "description": "The bow is already available.",
+            "children": []
+          },
+          {
+            "type": "seqand",
+            "node_id": "make_bow_route_v2",
+            "name": "make_missing_bow",
+            "description": "Acquire missing string, collect one oak log, and craft the bow.",
+            "children": [
+              {
+                "type": "xor",
+                "node_id": "string_already_held_branch_v2",
+                "name": "string_progress_route",
+                "description": "Use three held string or collect string from the physical source.",
+                "selector": {
+                  "type": "minestudio_condition",
+                  "condition": {
+                    "type": "inventory_count_at_least",
+                    "items": [
+                      "string"
+                    ],
+                    "count": 3
+                  }
+                },
+                "children": [
+                  {
+                    "type": "seqand",
+                    "node_id": "held_string_route_v2",
+                    "name": "use_held_string",
+                    "description": "Enough string is already available.",
+                    "children": []
+                  },
+                  {
+                    "type": "seqand",
+                    "node_id": "physical_string_route_v2",
+                    "name": "collect_physical_string",
+                    "description": "Equip the sword and choose cobweb cutting or spider combat from the observed physical source.",
+                    "children": [
+                      {
+                        "type": "phase",
+                        "node_id": "equip_sword_string_leaf_v2",
+                        "phase": "equip_sword_for_string",
+                        "executor": {
+                          "type": "script",
+                          "skill": "equip",
+                          "arguments": {
+                            "item": "iron_sword",
+                            "count": 1
+                          }
+                        }
+                      },
+                      {
+                        "type": "xor",
+                        "node_id": "string_source_branch_v2",
+                        "name": "physical_string_source",
+                        "description": "Cut nearby cobwebs when present; otherwise fight the mutually exclusive spiders.",
+                        "selector": {
+                          "type": "minestudio_condition",
+                          "condition": {
+                            "type": "block_in_range",
+                            "blocks": [
+                              "cobweb"
+                            ],
+                            "max_distance": 16
+                          }
+                        },
+                        "children": [
+                          {
+                            "type": "phase",
+                            "node_id": "cut_cobwebs_leaf_v2",
+                            "phase": "cut_cobwebs_for_string",
+                            "executor": {
+                              "type": "rl"
+                            }
+                          },
+                          {
+                            "type": "phase",
+                            "node_id": "kill_spiders_leaf_v2",
+                            "phase": "kill_spiders_for_string",
+                            "executor": {
+                              "type": "rl"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "phase",
+                "node_id": "equip_axe_oak_leaf_v2",
+                "phase": "equip_axe_for_oak",
+                "executor": {
+                  "type": "script",
+                  "skill": "equip",
+                  "arguments": {
+                    "item": "iron_axe",
+                    "count": 1
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "collect_oak_log_leaf_v2",
+                "phase": "collect_oak_log",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "craft_oak_planks_leaf_v2",
+                "phase": "craft_oak_planks",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "oak_planks",
+                    "count": 4
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "craft_sticks_leaf_v2",
+                "phase": "craft_sticks",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "stick",
+                    "count": 3
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "craft_bow_leaf_v2",
+                "phase": "craft_bow",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "bow",
+                    "count": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_dispenser_leaf_v2",
+        "phase": "craft_dispenser",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "dispenser",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "The held-bow routes and the existing cobblestone, redstone-block conversion, GUI, and equipment leaves are preserved because they produced five successes, including reliable physical stone and redstone collection. Cobblestone and redstone now precede bow construction: two held-string failures completed the bow only after steps 3477 or 4503 and then exhausted the horizon while seeking later redstone, whereas stone mining also incidentally collected a redstone block in a successful episode. This ordering secures those ingredients while their nearby starting sources are still accessible and lets incidental redstone-block collection skip its mine target. The oak, cobweb, and spider prompts are strengthened only with phrases describing the same observable behavior. Oak collection repeatedly wandered or selected birch, cobweb collection failed in every cobweb episode, and spider control killed at least one spider but generalized to other animals and did not accumulate three string. Their targets, route conditions, explicit tools, and retry-friendly timeouts remain unchanged."
+}

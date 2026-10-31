@@ -1,0 +1,702 @@
+{
+  "updated_at": "2026-10-23T15:14:07.125668+00:00",
+  "scope": "Original 1B curves at the 800M continuation boundary, with a secondary check of endpoints in the retained <=800M plot.",
+  "v2_trajectories": [
+    {
+      "method": "v2",
+      "task": "collect_diamond",
+      "seed": 0,
+      "source_run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/collect_diamond/s0",
+      "extension_run": "runs/selected_craftax_3seed_20261020/extensions_1B/v2/collect_diamond/s0",
+      "changed_config": {
+        "total_frames": [
+          800000000,
+          1000000000
+        ]
+      },
+      "curriculum_unchanged": true,
+      "focus_unchanged": true,
+      "post_boundary_events": [
+        {
+          "event": "beat_run_complete",
+          "frames": 799997952
+        },
+        {
+          "event": "budget_extended",
+          "frames": 799997952
+        },
+        {
+          "event": "learner_resumed",
+          "frames": 799997952
+        },
+        {
+          "event": "beat_run_complete",
+          "frames": 999948288
+        }
+      ],
+      "base_lr": 0.0002,
+      "optimizer_start_frame": 0,
+      "lr_old_boundary": 0,
+      "lr_new_boundary": 3.9992135273299255e-05,
+      "historical_exact_flag": true
+    },
+    {
+      "method": "v2",
+      "task": "enter_dungeon",
+      "seed": 0,
+      "source_run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/enter_dungeon/s0",
+      "extension_run": "runs/selected_craftax_3seed_20261020/extensions_1B/v2/enter_dungeon/s0",
+      "changed_config": {
+        "total_frames": [
+          800000000,
+          1000000000
+        ]
+      },
+      "curriculum_unchanged": true,
+      "focus_unchanged": true,
+      "post_boundary_events": [
+        {
+          "event": "beat_run_complete",
+          "frames": 799997952
+        },
+        {
+          "event": "budget_extended",
+          "frames": 799997952
+        },
+        {
+          "event": "learner_resumed",
+          "frames": 799997952
+        },
+        {
+          "event": "beat_run_complete",
+          "frames": 999948288
+        }
+      ],
+      "base_lr": 0.0002,
+      "optimizer_start_frame": 0,
+      "lr_old_boundary": 0,
+      "lr_new_boundary": 3.9992135273299255e-05,
+      "historical_exact_flag": true
+    },
+    {
+      "method": "v2",
+      "task": "unlock_gnomish_ladder",
+      "seed": 0,
+      "source_run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0",
+      "extension_run": "runs/selected_craftax_3seed_20261020/extensions_1B/v2/unlock_gnomish_ladder/s0",
+      "changed_config": {
+        "total_frames": [
+          800000000,
+          1000000000
+        ]
+      },
+      "curriculum_unchanged": true,
+      "focus_unchanged": true,
+      "post_boundary_events": [
+        {
+          "event": "beat_run_complete",
+          "frames": 799997952
+        },
+        {
+          "event": "budget_extended",
+          "frames": 799997952
+        },
+        {
+          "event": "learner_resumed",
+          "frames": 799997952
+        },
+        {
+          "event": "beat_run_complete",
+          "frames": 999948288
+        }
+      ],
+      "base_lr": 0.0002,
+      "optimizer_start_frame": 0,
+      "lr_old_boundary": 0,
+      "lr_new_boundary": 3.9992135273299255e-05,
+      "historical_exact_flag": true
+    },
+    {
+      "method": "v2",
+      "task": "enter_gnomish_mines",
+      "seed": 0,
+      "source_run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/enter_gnomish_mines/s0",
+      "extension_run": "runs/selected_craftax_3seed_20261020/extensions_1B/v2/enter_gnomish_mines/s0",
+      "changed_config": {
+        "total_frames": [
+          800000000,
+          1000000000
+        ]
+      },
+      "curriculum_unchanged": true,
+      "focus_unchanged": true,
+      "post_boundary_events": [
+        {
+          "event": "beat_run_complete",
+          "frames": 799997952
+        },
+        {
+          "event": "budget_extended",
+          "frames": 799997952
+        },
+        {
+          "event": "learner_resumed",
+          "frames": 799997952
+        },
+        {
+          "event": "beat_run_complete",
+          "frames": 999948288
+        }
+      ],
+      "base_lr": 0.0002,
+      "optimizer_start_frame": 0,
+      "lr_old_boundary": 0,
+      "lr_new_boundary": 3.9992135273299255e-05,
+      "historical_exact_flag": true
+    },
+    {
+      "method": "v2",
+      "task": "collect_diamond",
+      "seed": 1,
+      "source_run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/collect_diamond/s1",
+      "extension_run": "runs/selected_craftax_3seed_20261020/extensions_1B/v2/collect_diamond/s1",
+      "changed_config": {
+        "total_frames": [
+          800000000,
+          1000000000
+        ]
+      },
+      "curriculum_unchanged": true,
+      "focus_unchanged": true,
+      "post_boundary_events": [
+        {
+          "event": "beat_run_complete",
+          "frames": 799997952
+        },
+        {
+          "event": "budget_extended",
+          "frames": 799997952
+        },
+        {
+          "event": "learner_resumed",
+          "frames": 799997952
+        },
+        {
+          "event": "beat_run_complete",
+          "frames": 999948288
+        }
+      ],
+      "base_lr": 0.0002,
+      "optimizer_start_frame": 0,
+      "lr_old_boundary": 0,
+      "lr_new_boundary": 3.9992135273299255e-05,
+      "historical_exact_flag": true
+    },
+    {
+      "method": "v2",
+      "task": "enter_dungeon",
+      "seed": 1,
+      "source_run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/enter_dungeon/s1",
+      "extension_run": "runs/selected_craftax_3seed_20261020/extensions_1B/v2/enter_dungeon/s1",
+      "changed_config": {
+        "total_frames": [
+          800000000,
+          1000000000
+        ]
+      },
+      "curriculum_unchanged": true,
+      "focus_unchanged": true,
+      "post_boundary_events": [
+        {
+          "event": "beat_run_complete",
+          "frames": 799997952
+        },
+        {
+          "event": "budget_extended",
+          "frames": 799997952
+        },
+        {
+          "event": "learner_resumed",
+          "frames": 799997952
+        },
+        {
+          "event": "beat_run_complete",
+          "frames": 999948288
+        }
+      ],
+      "base_lr": 5e-05,
+      "optimizer_start_frame": 390922240,
+      "lr_old_boundary": 0,
+      "lr_new_boundary": 9.998365682556764e-06,
+      "historical_exact_flag": true
+    },
+    {
+      "method": "v2",
+      "task": "unlock_gnomish_ladder",
+      "seed": 1,
+      "source_run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s1",
+      "extension_run": "runs/selected_craftax_3seed_20261020/extensions_1B/v2/unlock_gnomish_ladder/s1",
+      "changed_config": {
+        "total_frames": [
+          800000000,
+          1000000000
+        ]
+      },
+      "curriculum_unchanged": true,
+      "focus_unchanged": true,
+      "post_boundary_events": [
+        {
+          "event": "beat_run_complete",
+          "frames": 799997952
+        },
+        {
+          "event": "budget_extended",
+          "frames": 799997952
+        },
+        {
+          "event": "learner_resumed",
+          "frames": 799997952
+        },
+        {
+          "event": "beat_run_complete",
+          "frames": 999948288
+        }
+      ],
+      "base_lr": 0.0002,
+      "optimizer_start_frame": 0,
+      "lr_old_boundary": 0,
+      "lr_new_boundary": 3.9992135273299255e-05,
+      "historical_exact_flag": true
+    },
+    {
+      "method": "v2",
+      "task": "enter_gnomish_mines",
+      "seed": 1,
+      "source_run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/enter_gnomish_mines/s1",
+      "extension_run": "runs/selected_craftax_3seed_20261020/extensions_1B/v2/enter_gnomish_mines/s1",
+      "changed_config": {
+        "total_frames": [
+          800000000,
+          1000000000
+        ]
+      },
+      "curriculum_unchanged": true,
+      "focus_unchanged": true,
+      "post_boundary_events": [
+        {
+          "event": "beat_run_complete",
+          "frames": 799997952
+        },
+        {
+          "event": "budget_extended",
+          "frames": 799997952
+        },
+        {
+          "event": "learner_resumed",
+          "frames": 799997952
+        },
+        {
+          "event": "beat_run_complete",
+          "frames": 999948288
+        }
+      ],
+      "base_lr": 0.0002,
+      "optimizer_start_frame": 0,
+      "lr_old_boundary": 0,
+      "lr_new_boundary": 3.9992135273299255e-05,
+      "historical_exact_flag": true
+    },
+    {
+      "method": "v2",
+      "task": "collect_diamond",
+      "seed": 2,
+      "source_run": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2",
+      "extension_run": "runs/selected_craftax_3seed_20261020/extensions_1B/v2/collect_diamond/s2",
+      "changed_config": {
+        "total_frames": [
+          800000000,
+          1000000000
+        ]
+      },
+      "curriculum_unchanged": true,
+      "focus_unchanged": true,
+      "post_boundary_events": [
+        {
+          "event": "beat_run_complete",
+          "frames": 799997952
+        },
+        {
+          "event": "budget_extended",
+          "frames": 799997952
+        },
+        {
+          "event": "learner_resumed",
+          "frames": 799997952
+        },
+        {
+          "event": "beat_run_complete",
+          "frames": 999948288
+        }
+      ],
+      "base_lr": 0.0002,
+      "optimizer_start_frame": 0,
+      "lr_old_boundary": 0,
+      "lr_new_boundary": 3.9992135273299255e-05,
+      "historical_exact_flag": true
+    },
+    {
+      "method": "v2",
+      "task": "enter_dungeon",
+      "seed": 2,
+      "source_run": "runs/selected_craftax_3seed_20261020/v2/enter_dungeon/s2",
+      "extension_run": "runs/selected_craftax_3seed_20261020/extensions_1B/v2/enter_dungeon/s2",
+      "changed_config": {
+        "total_frames": [
+          800000000,
+          1000000000
+        ]
+      },
+      "curriculum_unchanged": true,
+      "focus_unchanged": true,
+      "post_boundary_events": [
+        {
+          "event": "beat_run_complete",
+          "frames": 799997952
+        },
+        {
+          "event": "budget_extended",
+          "frames": 799997952
+        },
+        {
+          "event": "learner_resumed",
+          "frames": 799997952
+        },
+        {
+          "event": "beat_run_complete",
+          "frames": 999948288
+        }
+      ],
+      "base_lr": 0.0002,
+      "optimizer_start_frame": 0,
+      "lr_old_boundary": 0,
+      "lr_new_boundary": 3.9992135273299255e-05,
+      "historical_exact_flag": true
+    },
+    {
+      "method": "v2",
+      "task": "unlock_gnomish_ladder",
+      "seed": 2,
+      "source_run": "runs/selected_craftax_3seed_20261020/v2/unlock_gnomish_ladder/s2",
+      "extension_run": "runs/selected_craftax_3seed_20261020/extensions_1B/v2/unlock_gnomish_ladder/s2",
+      "changed_config": {
+        "total_frames": [
+          800000000,
+          1000000000
+        ]
+      },
+      "curriculum_unchanged": true,
+      "focus_unchanged": true,
+      "post_boundary_events": [
+        {
+          "event": "beat_run_complete",
+          "frames": 799997952
+        },
+        {
+          "event": "budget_extended",
+          "frames": 799997952
+        },
+        {
+          "event": "learner_resumed",
+          "frames": 799997952
+        },
+        {
+          "event": "beat_run_complete",
+          "frames": 999948288
+        }
+      ],
+      "base_lr": 0.0002,
+      "optimizer_start_frame": 0,
+      "lr_old_boundary": 0,
+      "lr_new_boundary": 3.9992135273299255e-05,
+      "historical_exact_flag": true
+    },
+    {
+      "method": "v2",
+      "task": "enter_gnomish_mines",
+      "seed": 2,
+      "source_run": "runs/selected_craftax_3seed_20261020/v2/enter_gnomish_mines/s2",
+      "extension_run": "runs/selected_craftax_3seed_20261020/extensions_1B/v2/enter_gnomish_mines/s2",
+      "changed_config": {
+        "total_frames": [
+          800000000,
+          1000000000
+        ]
+      },
+      "curriculum_unchanged": true,
+      "focus_unchanged": true,
+      "post_boundary_events": [
+        {
+          "event": "beat_run_complete",
+          "frames": 799997952
+        },
+        {
+          "event": "budget_extended",
+          "frames": 799997952
+        },
+        {
+          "event": "learner_resumed",
+          "frames": 799997952
+        },
+        {
+          "event": "beat_run_complete",
+          "frames": 999948288
+        }
+      ],
+      "base_lr": 0.0002,
+      "optimizer_start_frame": 0,
+      "lr_old_boundary": 0,
+      "lr_new_boundary": 3.9992135273299255e-05,
+      "historical_exact_flag": true
+    }
+  ],
+  "v2_matched_three_seed_boundary": [
+    {
+      "task": "collect_diamond",
+      "before_frames": 799997952,
+      "after_frames": 806879232,
+      "n_seeds": 3,
+      "before_raw_percent": 24.869791666666668,
+      "after_raw_percent": 21.614583333333332,
+      "delta_raw_pp": -3.2552083333333335
+    },
+    {
+      "task": "enter_dungeon",
+      "before_frames": 799997952,
+      "after_frames": 806879232,
+      "n_seeds": 3,
+      "before_raw_percent": 90.88541666666667,
+      "after_raw_percent": 92.31770833333333,
+      "delta_raw_pp": 1.4322916666666667
+    },
+    {
+      "task": "unlock_gnomish_ladder",
+      "before_frames": 799997952,
+      "after_frames": 806879232,
+      "n_seeds": 3,
+      "before_raw_percent": 31.770833333333332,
+      "after_raw_percent": 24.348958333333332,
+      "delta_raw_pp": -7.421875
+    },
+    {
+      "task": "enter_gnomish_mines",
+      "before_frames": 799997952,
+      "after_frames": 806879232,
+      "n_seeds": 3,
+      "before_raw_percent": 17.838541666666668,
+      "after_raw_percent": 15.234375,
+      "delta_raw_pp": -2.6041666666666665
+    }
+  ],
+  "checkpoint_inspection": {
+    "method": "v2",
+    "task": "unlock_gnomish_ladder",
+    "seed": 1,
+    "frames": 799997952,
+    "recovery": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s1/recovery.msgpack",
+    "train_state_fields": [
+      "opt_state",
+      "params",
+      "step"
+    ],
+    "runner_fields": [
+      "environment_state",
+      "frontier_states",
+      "frontier_valid",
+      "memory",
+      "observation",
+      "rng",
+      "skill_ids",
+      "visited"
+    ],
+    "train_step": 390624,
+    "optimizer_counter_paths": [
+      [
+        "/1/0/count",
+        390624
+      ],
+      [
+        "/1/1/count",
+        390624
+      ]
+    ],
+    "expected_optimizer_count": 390624,
+    "params_equal_to_latest_policy": true,
+    "parameter_leaves_compared": 16,
+    "lr_last_old_minibatch": 5.125999069655052e-10,
+    "lr_old_schedule_next": 0.0,
+    "lr_extended_schedule_next": 3.999213004135527e-05,
+    "explanation": "Serialized TrainState contains step/params/opt_state but not the optimizer transformation or LR closure. online.run constructs that closure from the patched total_frames before restoring the saved counters.",
+    "limitation": "This verifies saved state and the exact schedule computation; no counterfactual learning run was performed."
+  },
+  "baseline_continuation": "PPO/PQN/weak-prior and the applicable ARM/Voyager extensions rebuild optimizer/environment/RNG in addition to starting a nonzero LR tail. PPO-RNN/SCALAR and new ARM/Voyager 1B runs have no 800M restart.",
+  "retained_plot_endpoint_cohort_changes": [
+    {
+      "method": "voyager",
+      "task": "collect_diamond",
+      "before": {
+        "method": "voyager",
+        "task": "collect_diamond",
+        "frames": "797245440",
+        "n_seeds": "3",
+        "seed_ids": "0;1;2",
+        "mean_percent": "2.207390437845803",
+        "sample_sd_percent": "0.4847140408285726"
+      },
+      "after": {
+        "method": "voyager",
+        "task": "collect_diamond",
+        "frames": "799997952",
+        "n_seeds": "2",
+        "seed_ids": "0;1",
+        "mean_percent": "2.4389969189774074",
+        "sample_sd_percent": "0.21568032711503476"
+      }
+    },
+    {
+      "method": "arm_fm",
+      "task": "enter_dungeon",
+      "before": {
+        "method": "arm_fm",
+        "task": "enter_dungeon",
+        "frames": "796917760",
+        "n_seeds": "3",
+        "seed_ids": "0;1;2",
+        "mean_percent": "64.51089521650324",
+        "sample_sd_percent": "6.024862729921494"
+      },
+      "after": {
+        "method": "arm_fm",
+        "task": "enter_dungeon",
+        "frames": "799997952",
+        "n_seeds": "2",
+        "seed_ids": "0;1",
+        "mean_percent": "68.25173607159039",
+        "sample_sd_percent": "3.3904043727457545"
+      }
+    },
+    {
+      "method": "arm_fm",
+      "task": "unlock_gnomish_ladder",
+      "before": {
+        "method": "arm_fm",
+        "task": "unlock_gnomish_ladder",
+        "frames": "796917760",
+        "n_seeds": "3",
+        "seed_ids": "0;1;2",
+        "mean_percent": "3.079047234669462",
+        "sample_sd_percent": "0.7158098523909233"
+      },
+      "after": {
+        "method": "arm_fm",
+        "task": "unlock_gnomish_ladder",
+        "frames": "799997952",
+        "n_seeds": "2",
+        "seed_ids": "0;1",
+        "mean_percent": "3.3595859190715185",
+        "sample_sd_percent": "0.9394312778087407"
+      }
+    },
+    {
+      "method": "arm_fm",
+      "task": "enter_gnomish_mines",
+      "before": {
+        "method": "arm_fm",
+        "task": "enter_gnomish_mines",
+        "frames": "797573120",
+        "n_seeds": "3",
+        "seed_ids": "0;1;2",
+        "mean_percent": "0.27756104667664",
+        "sample_sd_percent": "0.19043158946947886"
+      },
+      "after": {
+        "method": "arm_fm",
+        "task": "enter_gnomish_mines",
+        "frames": "799997952",
+        "n_seeds": "2",
+        "seed_ids": "0;1",
+        "mean_percent": "0.3603686829983416",
+        "sample_sd_percent": "0.13735389314963162"
+      }
+    },
+    {
+      "method": "voyager",
+      "task": "enter_dungeon",
+      "before": {
+        "method": "voyager",
+        "task": "enter_dungeon",
+        "frames": "796917760",
+        "n_seeds": "3",
+        "seed_ids": "0;1;2",
+        "mean_percent": "66.3833523138568",
+        "sample_sd_percent": "4.90976754571414"
+      },
+      "after": {
+        "method": "voyager",
+        "task": "enter_dungeon",
+        "frames": "799997952",
+        "n_seeds": "2",
+        "seed_ids": "0;1",
+        "mean_percent": "69.636363522813",
+        "sample_sd_percent": "1.2668412771762876"
+      }
+    },
+    {
+      "method": "voyager",
+      "task": "unlock_gnomish_ladder",
+      "before": {
+        "method": "voyager",
+        "task": "unlock_gnomish_ladder",
+        "frames": "796917760",
+        "n_seeds": "3",
+        "seed_ids": "0;1;2",
+        "mean_percent": "2.571820760492652",
+        "sample_sd_percent": "1.3406882553866526"
+      },
+      "after": {
+        "method": "voyager",
+        "task": "unlock_gnomish_ladder",
+        "frames": "799997952",
+        "n_seeds": "2",
+        "seed_ids": "0;1",
+        "mean_percent": "2.1257644277906054",
+        "sample_sd_percent": "1.416637845126898"
+      }
+    },
+    {
+      "method": "voyager",
+      "task": "enter_gnomish_mines",
+      "before": {
+        "method": "voyager",
+        "task": "enter_gnomish_mines",
+        "frames": "796917760",
+        "n_seeds": "3",
+        "seed_ids": "0;1;2",
+        "mean_percent": "0.12970185981154772",
+        "sample_sd_percent": "0.1913596142622874"
+      },
+      "after": {
+        "method": "voyager",
+        "task": "enter_gnomish_mines",
+        "frames": "799997952",
+        "n_seeds": "2",
+        "seed_ids": "0;1",
+        "mean_percent": "0.17682172456585782",
+        "sample_sd_percent": "0.250063681003236"
+      }
+    }
+  ],
+  "interpretation": "The LR discontinuity is demonstrated by the saved optimizer count and the actual schedule function. Performance drops are present in matched three-seed raw evaluations; their exact causal attribution needs controlled continuation experiments.",
+  "historical_flag_issue": "continuation_is_exact remained True because it was inherited from the full-state source. This flag did not account for reconstructing the LR schedule under the changed budget and is not evidence of unchanged training dynamics.",
+  "main_report_unchanged": true,
+  "new_training_performed": false
+}

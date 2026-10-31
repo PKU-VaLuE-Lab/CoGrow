@@ -1,0 +1,60 @@
+{
+  "config": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/enter_dungeon/s2/config.json",
+  "curriculum": {
+    "final_goal_condition": {
+      "level": 1,
+      "type": "player_level_at_least"
+    },
+    "format": "beat_tree",
+    "format_version": 1,
+    "revision": 0,
+    "skills": [
+      {
+        "name": "enter_first_dungeon",
+        "reward": {
+          "achievements": [
+            "ENTER_DUNGEON"
+          ],
+          "dense_blocks": [],
+          "dense_items": [
+            "LADDER_DOWN"
+          ],
+          "progress": {
+            "target": 1,
+            "type": "player_level"
+          }
+        },
+        "success_condition": {
+          "level": 1,
+          "type": "player_level_at_least"
+        }
+      }
+    ],
+    "stage_names": [
+      "enter_first_dungeon"
+    ],
+    "stage_node_ids": [
+      "beat_stage_00"
+    ],
+    "tree": {
+      "children": [
+        {
+          "node_id": "beat_stage_00",
+          "phase": "enter_first_dungeon",
+          "type": "phase"
+        }
+      ],
+      "node_id": "beat_root",
+      "type": "seqand"
+    }
+  },
+  "format": "beat_tree_run",
+  "format_version": 1,
+  "latest_checkpoint": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/enter_dungeon/s2/checkpoints/selected_800M.msgpack",
+  "planner_prior": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/enter_dungeon/s2/inputs/planner_prior.md",
+  "selection_success_rate": 0.65234375,
+  "skills": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/enter_dungeon/s2/inputs/initial_skills.json",
+  "total_frames": 717225984,
+  "source_manifest": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/enter_dungeon/s2/selected_manifest_800M.json",
+  "note": "Selected-policy metadata only; optimizer, training histories, planner memory and weights omitted. A running status in the source describes checkpoint time, not final run completion."
+}

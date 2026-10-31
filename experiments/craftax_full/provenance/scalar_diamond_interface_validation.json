@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "checks": [
+    "all three tool tier boundaries on floors 0 and 2",
+    "one sparse reward per corresponding tool achievement",
+    "diamond inventory succeeds on overworld",
+    "entering mines alone does not count as Diamond success"
+  ]
+}

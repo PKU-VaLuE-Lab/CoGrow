@@ -1,0 +1,75 @@
+{
+  "library_format": "voyager_craftax_typed_skill_library_v2",
+  "library_root_goal_sha256": "0b5c785ce1c703b97e269d1ad6c6721967c24578ba167d6e4b1a0a7c513c81bd",
+  "library_skill_ids": [
+    "bootstrap_00_prepare_stone_sword_in_dungeon",
+    "bootstrap_01_unlock_gnomish_ladder"
+  ],
+  "skills": [
+    {
+      "name": "prepare_stone_sword_in_dungeon",
+      "reward": {
+        "achievements": [
+          "ENTER_DUNGEON",
+          "MAKE_STONE_SWORD"
+        ],
+        "dense_blocks": [
+          "TREE",
+          "STONE",
+          "CRAFTING_TABLE"
+        ],
+        "dense_items": [],
+        "progress": {
+          "field": "sword",
+          "target": 2,
+          "type": "tool"
+        }
+      },
+      "success_condition": {
+        "conditions": [
+          {
+            "level": 1,
+            "type": "player_level_equals"
+          },
+          {
+            "tier": 2,
+            "tool": "sword",
+            "type": "tool_tier_at_least"
+          }
+        ],
+        "type": "all"
+      }
+    },
+    {
+      "name": "unlock_gnomish_ladder",
+      "reward": {
+        "achievements": [
+          "DEFEAT_ORC_SOLIDER",
+          "DEFEAT_ORC_MAGE"
+        ],
+        "dense_blocks": [],
+        "dense_items": [
+          "LADDER_DOWN"
+        ],
+        "progress": {
+          "target": 8,
+          "type": "current_level_kills"
+        }
+      },
+      "success_condition": {
+        "conditions": [
+          {
+            "level": 1,
+            "type": "player_level_equals"
+          },
+          {
+            "kills": 8,
+            "type": "current_level_kills_at_least"
+          }
+        ],
+        "type": "all"
+      }
+    }
+  ],
+  "source": "voyager append-only library materialization"
+}

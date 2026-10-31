@@ -1,0 +1,30 @@
+{
+  "library_format": "voyager_craftax_typed_skill_library_v2",
+  "library_root_goal_sha256": "65b92ea5984fca3b61e38561d6bca2d97ee983ef83efd6a111eb5119f9de7573",
+  "library_skill_ids": [
+    "bootstrap_00_enter_first_dungeon"
+  ],
+  "skills": [
+    {
+      "name": "enter_first_dungeon",
+      "reward": {
+        "achievements": [
+          "ENTER_DUNGEON"
+        ],
+        "dense_blocks": [],
+        "dense_items": [
+          "LADDER_DOWN"
+        ],
+        "progress": {
+          "target": 1,
+          "type": "player_level"
+        }
+      },
+      "success_condition": {
+        "level": 1,
+        "type": "player_level_at_least"
+      }
+    }
+  ],
+  "source": "voyager append-only library materialization"
+}

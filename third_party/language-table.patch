@@ -1,0 +1,27 @@
+--- a/language_table/environments/utils/utils_pybullet.py
++++ b/language_table/environments/utils/utils_pybullet.py
+@@ -28,7 +28,6 @@
+ import numpy as np
+ from scipy.spatial import transform
+ import six
+-import tensorflow as tf
+ 
+ 
+ import pybullet
+@@ -425,14 +424,14 @@
+       'task': task,
+       'actions': actions if actions is not None else [],
+   }
+-  with tf.io.gfile.GFile(filename, 'wb') as fdata:
++  with open(filename, 'wb') as fdata:
+     with gzip.GzipFile(fileobj=fdata) as fzip:
+       fzip.write(json.dumps(data).encode('utf-8'))
+ 
+ 
+ def read_pybullet_state(filename):
+   """Deserialize pybullet state from json file."""
+-  with tf.io.gfile.GFile(filename, 'rb') as fdata:
++  with open(filename, 'rb') as fdata:
+     with gzip.GzipFile(fileobj=fdata) as fzip:
+       data = json.loads(fzip.read().decode('utf-8'))
+ 

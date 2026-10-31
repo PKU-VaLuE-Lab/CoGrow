@@ -1,0 +1,14 @@
+{
+  "immutable_final_goal": {
+    "level": 1,
+    "type": "player_level_at_least"
+  },
+  "initial_skill_ids": [
+    "bootstrap_00_enter_first_dungeon"
+  ],
+  "library": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_dungeon/s0/skill_library.json",
+  "method": "voyager-craftax",
+  "planner_interval_frames": 50000000,
+  "policy_text_interface": "none",
+  "task": "enter_dungeon"
+}

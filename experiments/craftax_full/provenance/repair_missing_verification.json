@@ -1,0 +1,17 @@
+{
+  "training_smoke": {
+    "arm_fm": {
+      "schedule_frames": 320,
+      "execution_frames": 128,
+      "status": "total_budget_exhausted"
+    },
+    "voyager": {
+      "schedule_frames": 320,
+      "execution_frames": 128,
+      "status": "total_budget_exhausted"
+    }
+  },
+  "table": "rejects incomplete seeds; exact-count means/ranks; LaTeX compiles",
+  "curve_validation": "original 91 unchanged; replacement histories checked; tampering rejected",
+  "completed_at": "2026-10-24T14:51:19.924640+00:00"
+}

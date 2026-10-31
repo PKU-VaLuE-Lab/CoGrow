@@ -1,0 +1,64 @@
+{
+  "curriculum": {
+    "task": "Door",
+    "revision": 2,
+    "leaves": [
+      {
+        "name": "approach_handle",
+        "success_condition": {
+          "type": "metric_at_least",
+          "metric": "reach",
+          "threshold": 0.8
+        },
+        "reward": {
+          "native": 1.0,
+          "reach": 1.0,
+          "grasp": 0.0,
+          "goal": 0.0,
+          "phase_bonus": 0.0
+        }
+      },
+      {
+        "name": "contact_handle",
+        "success_condition": {
+          "type": "metric_at_least",
+          "metric": "grasp",
+          "threshold": 0.8
+        },
+        "reward": {
+          "native": 1.0,
+          "reach": 0.25,
+          "grasp": 0.75,
+          "goal": 0.0,
+          "phase_bonus": 0.0
+        }
+      },
+      {
+        "name": "native_goal",
+        "success_condition": {
+          "type": "native_success"
+        },
+        "reward": {
+          "native": 1.0,
+          "reach": 0.0,
+          "grasp": 0.25,
+          "goal": 0.75,
+          "phase_bonus": 0.0
+        }
+      }
+    ],
+    "focus_names": [
+      "native_goal",
+      "root"
+    ]
+  },
+  "config": {
+    "learning_rate": 0.0002,
+    "gamma": 0.99,
+    "gae_lambda": 0.8,
+    "entropy_coef": 0.01,
+    "dense_reward_scale": 1.0,
+    "frontier_reset_probability": 1.0,
+    "frontier_replay_supported": true
+  }
+}

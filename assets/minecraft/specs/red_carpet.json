@@ -1,0 +1,177 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "red_carpet_mixed_r2",
+  "max_steps": 1600,
+  "phases": [
+    {
+      "name": "check_chest_for_carpet",
+      "kind": "inspect_chest",
+      "item": "red_carpet",
+      "count": 1,
+      "prompt": "inspect the nearby chest for red carpet",
+      "timeout_steps": 80
+    },
+    {
+      "name": "collect_first_wool_block",
+      "kind": "mine",
+      "item": "white_wool",
+      "count": 1,
+      "prompt": "break a nearby white wool block and pick up the dropped white wool",
+      "timeout_steps": 220
+    },
+    {
+      "name": "collect_second_wool_block",
+      "kind": "mine",
+      "item": "white_wool",
+      "count": 2,
+      "prompt": "break another nearby white wool block and pick up the dropped white wool",
+      "timeout_steps": 320
+    },
+    {
+      "name": "collect_first_sheep_wool",
+      "kind": "mine",
+      "item": "white_wool",
+      "count": 1,
+      "prompt": "attack and kill a nearby white sheep, pick up its dropped wool",
+      "timeout_steps": 180
+    },
+    {
+      "name": "collect_second_sheep_wool",
+      "kind": "mine",
+      "item": "white_wool",
+      "count": 2,
+      "prompt": "hunt and kill another nearby white sheep, pick up its dropped wool",
+      "timeout_steps": 220
+    },
+    {
+      "name": "craft_two_red_wool",
+      "kind": "craft",
+      "item": "red_wool",
+      "count": 2,
+      "prompt": "craft red wool",
+      "timeout_steps": 180
+    },
+    {
+      "name": "craft_red_carpet",
+      "kind": "craft",
+      "item": "red_carpet",
+      "count": 1,
+      "prompt": "craft red carpet",
+      "timeout_steps": 180
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "obtain_red_carpet_sequence_r2",
+    "name": "obtain red carpet",
+    "description": "Check the nearby chest, collect two wool from the observable source with a fresh controller sample after the first item, dye both wool, then craft carpet.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "check_chest_leaf_r2",
+        "phase": "check_chest_for_carpet",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "red_carpet",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "choose_wool_source_r2",
+        "name": "choose visible wool source",
+        "description": "Use visible wool blocks when present; otherwise collect wool from nearby sheep. Inventory-satisfied collection leaves are skipped.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_visible",
+            "blocks": [
+              "white_wool"
+            ]
+          }
+        },
+        "children": [
+          {
+            "type": "seqand",
+            "node_id": "collect_block_wool_sequence",
+            "name": "collect wool from blocks",
+            "description": "Collect one block, then resample the controller to target another block for the second wool.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "first_wool_block_leaf",
+                "phase": "collect_first_wool_block",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "second_wool_block_leaf",
+                "phase": "collect_second_wool_block",
+                "executor": {
+                  "type": "rl"
+                }
+              }
+            ]
+          },
+          {
+            "type": "seqand",
+            "node_id": "collect_sheep_wool_sequence",
+            "name": "collect wool from sheep",
+            "description": "Kill one sheep, then resample the controller with an explicit observable goal of hunting another sheep.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "first_sheep_wool_leaf",
+                "phase": "collect_first_sheep_wool",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "second_sheep_wool_leaf",
+                "phase": "collect_second_sheep_wool",
+                "executor": {
+                  "type": "rl"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "red_wool_craft_leaf_r2",
+        "phase": "craft_two_red_wool",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "red_wool",
+            "count": 2
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "red_carpet_craft_leaf_r2",
+        "phase": "craft_red_carpet",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "red_carpet",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Preserve the chest, ready-inventory, source-selection, and GUI routes, which were consistently successful. The four horizon failures and the slow block episodes shared a specific plateau: one wool was collected, then the same count-two STEVE leaf repeatedly timed out without acquiring the second. Successful two-wool collections normally took only 48–95 frames. Splitting at the observed one-wool transition ends the first controller sample immediately after its successful target and starts a fresh, behaviorally adjusted leaf aimed at another block or sheep. The shorter first-item timeouts cover all observed normal successes, while the second block leaf retains extra time for the slower physical pickup case and the sheep leaf permits several fresh attempts within the 1600-frame budget."
+}

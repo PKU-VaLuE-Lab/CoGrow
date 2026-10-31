@@ -1,0 +1,269 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "redstone_torch_mixed_r2",
+  "max_steps": 2200,
+  "phases": [
+    {
+      "name": "check_nearby_chest",
+      "kind": "inspect_chest",
+      "item": "redstone",
+      "count": 1,
+      "prompt": "inspect the nearby chest for redstone",
+      "timeout_steps": 100
+    },
+    {
+      "name": "craft_torch_from_chest",
+      "kind": "craft",
+      "item": "redstone_torch",
+      "count": 1,
+      "prompt": "craft one redstone torch",
+      "timeout_steps": 150
+    },
+    {
+      "name": "mine_exposed_block_with_ready_pickaxe",
+      "kind": "mine",
+      "item": "redstone_block",
+      "count": 1,
+      "prompt": "break the redstone block",
+      "timeout_steps": 300
+    },
+    {
+      "name": "convert_ready_route_block_to_redstone",
+      "kind": "craft",
+      "item": "redstone",
+      "count": 1,
+      "prompt": "craft redstone from the redstone block",
+      "timeout_steps": 150
+    },
+    {
+      "name": "craft_torch_after_ready_pickaxe_route",
+      "kind": "craft",
+      "item": "redstone_torch",
+      "count": 1,
+      "prompt": "craft one redstone torch",
+      "timeout_steps": 150
+    },
+    {
+      "name": "craft_required_iron_pickaxe",
+      "kind": "craft",
+      "item": "iron_pickaxe",
+      "count": 1,
+      "prompt": "craft one iron pickaxe",
+      "timeout_steps": 350
+    },
+    {
+      "name": "equip_required_iron_pickaxe",
+      "kind": "equip",
+      "item": "iron_pickaxe",
+      "count": 1,
+      "prompt": "equip the iron pickaxe",
+      "timeout_steps": 100
+    },
+    {
+      "name": "mine_exposed_block_with_crafted_pickaxe",
+      "kind": "mine",
+      "item": "redstone_block",
+      "count": 1,
+      "prompt": "break the redstone block, collect the redstone block, pick up the redstone block",
+      "timeout_steps": 200
+    },
+    {
+      "name": "convert_crafted_route_block_to_redstone",
+      "kind": "craft",
+      "item": "redstone",
+      "count": 1,
+      "prompt": "craft redstone from the redstone block",
+      "timeout_steps": 150
+    },
+    {
+      "name": "craft_torch_after_crafted_pickaxe_route",
+      "kind": "craft",
+      "item": "redstone_torch",
+      "count": 1,
+      "prompt": "craft one redstone torch",
+      "timeout_steps": 150
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "redstone_torch_task",
+    "name": "obtain_one_redstone_torch",
+    "description": "Check the nearby chest first, then use the exposed redstone block only if redstone was not obtained.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "check_chest_leaf",
+        "phase": "check_nearby_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "redstone",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "redstone_source_branch",
+        "name": "choose_redstone_source",
+        "description": "Use chest redstone when inspection succeeded; otherwise acquire the exposed redstone block.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "redstone"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "chest_torch_leaf",
+            "phase": "craft_torch_from_chest",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "redstone_torch",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "xor",
+            "node_id": "pickaxe_availability_branch",
+            "name": "prepare_block_mining_tool",
+            "description": "Mine immediately with an existing iron pickaxe or craft and equip one from the supplied materials.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "iron_pickaxe"
+                ],
+                "count": 1
+              }
+            },
+            "children": [
+              {
+                "type": "seqand",
+                "node_id": "ready_pickaxe_block_route",
+                "name": "ready_pickaxe_redstone_block_route",
+                "description": "Mine the exposed block, convert it to redstone, and craft the torch.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "ready_mine_block_leaf",
+                    "phase": "mine_exposed_block_with_ready_pickaxe",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "ready_convert_block_leaf",
+                    "phase": "convert_ready_route_block_to_redstone",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "redstone",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "ready_craft_torch_leaf",
+                    "phase": "craft_torch_after_ready_pickaxe_route",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "redstone_torch",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "seqand",
+                "node_id": "crafted_pickaxe_block_route",
+                "name": "crafted_pickaxe_redstone_block_route",
+                "description": "Craft and equip the required pickaxe, mine the exposed block, convert it, and craft the torch.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "craft_pickaxe_leaf",
+                    "phase": "craft_required_iron_pickaxe",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "iron_pickaxe",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "equip_pickaxe_leaf",
+                    "phase": "equip_required_iron_pickaxe",
+                    "executor": {
+                      "type": "script",
+                      "skill": "equip",
+                      "arguments": {
+                        "item": "iron_pickaxe",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "crafted_mine_block_leaf",
+                    "phase": "mine_exposed_block_with_crafted_pickaxe",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "crafted_convert_block_leaf",
+                    "phase": "convert_crafted_route_block_to_redstone",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "redstone",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "crafted_craft_torch_leaf",
+                    "phase": "craft_torch_after_crafted_pickaxe_route",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "redstone_torch",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "change_reason": "Keep the successful chest-first and inventory-grounded route structure unchanged. All four chest episodes succeeded in 156 steps, and both ready-pickaxe block episodes succeeded after fresh samples, so those leaves are preserved. Both crafted-pickaxe episodes instead spent every 300-frame mining attempt breaking dirt or plants and reached the 2200-frame horizon despite successfully crafting and equipping the pickaxe. The crafted-route mine prompt is strengthened only with related phrases describing the same observable behavior, and its timeout is reduced to 200 so more fresh controller samples fit into the roughly 1740 frames remaining after tool preparation."
+}

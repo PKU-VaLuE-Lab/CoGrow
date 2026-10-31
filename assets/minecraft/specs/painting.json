@@ -1,0 +1,180 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "painting_mixed_r2",
+  "max_steps": 1800,
+  "phases": [
+    {
+      "name": "inspect_nearby_chest",
+      "kind": "inspect_chest",
+      "item": "painting",
+      "count": 1,
+      "prompt": "inspect nearby chest for painting",
+      "timeout_steps": 120
+    },
+    {
+      "name": "collect_wool_from_sheep",
+      "kind": "mine",
+      "item": "white_wool",
+      "count": 1,
+      "prompt": "kill sheep, attack the nearby sheep, collect dropped wool",
+      "timeout_steps": 600
+    },
+    {
+      "name": "craft_painting_with_held_sticks",
+      "kind": "craft",
+      "item": "painting",
+      "count": 1,
+      "prompt": "craft painting",
+      "timeout_steps": 300
+    },
+    {
+      "name": "collect_oak_log",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop the nearby oak tree, break oak logs, pick up oak logs",
+      "timeout_steps": 600
+    },
+    {
+      "name": "craft_oak_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 4,
+      "prompt": "craft oak planks",
+      "timeout_steps": 240
+    },
+    {
+      "name": "craft_eight_sticks",
+      "kind": "craft",
+      "item": "stick",
+      "count": 8,
+      "prompt": "craft sticks",
+      "timeout_steps": 240
+    },
+    {
+      "name": "craft_painting_after_sticks",
+      "kind": "craft",
+      "item": "painting",
+      "count": 1,
+      "prompt": "craft painting",
+      "timeout_steps": 300
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "painting_root",
+    "name": "obtain_one_painting",
+    "description": "Check the nearby chest, obtain missing wool, then use held sticks or produce them from one oak log before crafting the painting.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_chest_leaf",
+        "phase": "inspect_nearby_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "painting",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "wool_leaf",
+        "phase": "collect_wool_from_sheep",
+        "executor": {
+          "type": "rl"
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "sticks_route",
+        "name": "select_stick_source",
+        "description": "Avoid gathering wood when eight sticks are already held; otherwise obtain one log and craft the required sticks.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "stick"
+            ],
+            "count": 8
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "direct_painting_leaf",
+            "phase": "craft_painting_with_held_sticks",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "painting",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "seqand",
+            "node_id": "wood_stick_route",
+            "name": "produce_sticks_and_painting",
+            "description": "Collect one oak log, convert it into enough planks and sticks, then craft the painting.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "oak_log_leaf",
+                "phase": "collect_oak_log",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "oak_planks_leaf",
+                "phase": "craft_oak_planks",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "oak_planks",
+                    "count": 4
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "eight_sticks_leaf",
+                "phase": "craft_eight_sticks",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "stick",
+                    "count": 8
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "wood_route_painting_leaf",
+                "phase": "craft_painting_after_sticks",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "painting",
+                    "count": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "change_reason": "Keep the proven chest, sheep, ready, and crafting routes unchanged. Most wood episodes succeeded, but both failures followed slow or incorrect oak-log collection; one run gathered four birch logs after two oak-target timeouts, and another reached oak only after 947 steps, leaving the later GUI route vulnerable to the horizon. The oak leaf prompt is narrowed to one coherent behavior and repeats the exact oak-log target, removing the generic 'gather wood' and 'break tree' wording associated with wrong-target generalization. The 600-step timeout is preserved because fresh retries helped one successful run obtain oak at step 617."
+}

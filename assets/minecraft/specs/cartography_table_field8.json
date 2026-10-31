@@ -1,0 +1,308 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "cartography_table_field8_mixed_r2",
+  "max_steps": 3800,
+  "phases": [
+    {
+      "name": "inspect_nearby_chest_for_paper",
+      "kind": "inspect_chest",
+      "item": "paper",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 120
+    },
+    {
+      "name": "paper_already_ready",
+      "kind": "craft",
+      "item": "paper",
+      "count": 2,
+      "prompt": "",
+      "timeout_steps": 120
+    },
+    {
+      "name": "craft_held_cane_into_paper",
+      "kind": "craft",
+      "item": "paper",
+      "count": 2,
+      "prompt": "",
+      "timeout_steps": 240
+    },
+    {
+      "name": "harvest_nearby_sugar_cane",
+      "kind": "mine",
+      "item": "sugar_cane",
+      "count": 3,
+      "prompt": "harvest sugar cane, break sugar cane, gather sugar cane, pick up sugar cane",
+      "timeout_steps": 600
+    },
+    {
+      "name": "harvest_field_sugar_cane",
+      "kind": "mine",
+      "item": "sugar_cane",
+      "count": 3,
+      "prompt": "find and harvest sugar cane beside water in the plains, break sugar cane, gather sugar cane, pick up sugar cane",
+      "timeout_steps": 800
+    },
+    {
+      "name": "craft_harvested_cane_into_paper",
+      "kind": "craft",
+      "item": "paper",
+      "count": 2,
+      "prompt": "",
+      "timeout_steps": 240
+    },
+    {
+      "name": "equip_axe_for_oak",
+      "kind": "equip",
+      "item": "iron_axe",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 120
+    },
+    {
+      "name": "collect_compact_oak_log",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "break the oak log, chop the tree, pick up the oak log, gather wood",
+      "timeout_steps": 900
+    },
+    {
+      "name": "collect_separated_oak_log",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down an oak tree in the plains, break oak logs, gather oak logs, pick up oak logs",
+      "timeout_steps": 900
+    },
+    {
+      "name": "craft_oak_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 4,
+      "prompt": "",
+      "timeout_steps": 240
+    },
+    {
+      "name": "craft_cartography_table",
+      "kind": "craft",
+      "item": "cartography_table",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 300
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "cartography_task",
+    "name": "obtain_cartography_table",
+    "description": "Check the nearby chest, secure paper through the applicable inventory or field route, collect one physical oak log, and craft the goal.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_paper_chest_leaf",
+        "phase": "inspect_nearby_chest_for_paper",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "paper",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "paper_ready_choice",
+        "name": "paper_ready_after_chest",
+        "description": "Avoid cane work when two paper are already held.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "paper"
+            ],
+            "count": 2
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "paper_ready_guard_leaf",
+            "phase": "paper_already_ready",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "paper",
+                "count": 2
+              }
+            }
+          },
+          {
+            "type": "xor",
+            "node_id": "cane_source_choice",
+            "name": "held_or_physical_cane",
+            "description": "Craft held cane immediately or collect cane from the field.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "sugar_cane"
+                ],
+                "count": 3
+              }
+            },
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "held_cane_craft_leaf",
+                "phase": "craft_held_cane_into_paper",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "paper",
+                    "count": 2
+                  }
+                }
+              },
+              {
+                "type": "seqand",
+                "node_id": "field_cane_route",
+                "name": "harvest_and_craft_paper",
+                "description": "Select direct harvesting for a nearby patch or field harvesting when cane is not close, then craft paper.",
+                "children": [
+                  {
+                    "type": "xor",
+                    "node_id": "cane_distance_choice",
+                    "name": "nearby_or_field_cane",
+                    "description": "Use measured block range to distinguish immediately harvestable cane from a patch requiring field search.",
+                    "selector": {
+                      "type": "minestudio_condition",
+                      "condition": {
+                        "type": "block_in_range",
+                        "blocks": [
+                          "sugar_cane"
+                        ],
+                        "max_distance": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "phase",
+                        "node_id": "nearby_cane_leaf",
+                        "phase": "harvest_nearby_sugar_cane",
+                        "executor": {
+                          "type": "rl"
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "field_cane_leaf",
+                        "phase": "harvest_field_sugar_cane",
+                        "executor": {
+                          "type": "rl"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "harvested_cane_craft_leaf",
+                    "phase": "craft_harvested_cane_into_paper",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "paper",
+                        "count": 2
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "axe_equip_leaf",
+        "phase": "equip_axe_for_oak",
+        "executor": {
+          "type": "script",
+          "skill": "equip",
+          "arguments": {
+            "item": "iron_axe",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "oak_layout_choice",
+        "name": "compact_or_separated_oak",
+        "description": "Use direct block collection when oak is close and oak-specific plains logging otherwise.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_in_range",
+            "blocks": [
+              "oak_log"
+            ],
+            "max_distance": 12
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "compact_oak_leaf",
+            "phase": "collect_compact_oak_log",
+            "executor": {
+              "type": "rl"
+            }
+          },
+          {
+            "type": "phase",
+            "node_id": "separated_oak_leaf",
+            "phase": "collect_separated_oak_log",
+            "executor": {
+              "type": "rl"
+            }
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "oak_planks_leaf",
+        "phase": "craft_oak_planks",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "oak_planks",
+            "count": 4
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "cartography_craft_leaf",
+        "phase": "craft_cartography_table",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "cartography_table",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Preserve the successful chest, held-cane, nearby-cane, compact-oak, and recipe routes. Nearby cane collection succeeded in 21–24 frames, while two field starts spent three 1200-frame attempts digging terrain without obtaining cane, so a supported block-range split keeps the proven direct prompt and gives out-of-range cane an explicit plains-water harvesting behavior with shorter attempts for fresh MineCLIP samples. Oak succeeded in 317, 520, and 943 frames, but two paper-ready runs exhausted repeated 1100-frame attempts; one generalized to spruce logs and the other dug dirt. The separated-oak prompt now repeats the exact oak-log target and removes generic wood wording, while a 900-frame attempt retains realistic travel time and leaves more budget for a fresh sample and the final GUI crafts. The single repeated station_not_opened episode is isolated against four successful paper crafts, so the GUI structure remains unchanged."
+}

@@ -1,0 +1,200 @@
+Minecraft recent baseline extension — protocol, 2026-10-29
+
+Scope and status
+----------------
+Add BAR-static (2025) and PSN (2026) to the existing 30-task main table:
+Minecraft/paper/table/minecraft_main_table_u00_u25.tex.
+Both are explicitly shared-controller, frozen-evaluation adaptations. They are
+not full reproductions of the original agents or their published benchmark
+scores. This file states the intended full-run protocol, not completion status.
+Actual completed counts come from this directory's task_results.csv, summary.json,
+and per-episode result.json files. Existing table rows and old raw data are not
+rerun, replaced, or relabeled by this extension.
+
+Common environment and controller
+---------------------------------
+Use the existing custom Minecraft 1.16.5 mixed-start acquisition suite, ten tasks
+per Simple/Medium/Hard tier. Each episode seeks at least one target item in the
+actual inventory within its existing frame budget. Starts vary in inventory,
+nearby materials, chests, and (for relevant tasks) combat/source routes.
+This is not unrestricted from-scratch Minecraft survival.
+
+Both new methods share the frozen official STEVE-1 checkpoint, the existing
+MineStudio engine, GUI craft/smelt/equip/chest skills, and task initialization
+functions. No low-level policy training is performed. GUI operations consume
+the same episode frame budget as physical collection. Setup commands belong to
+the shared environment initialization, not the evaluated planner's action space.
+Planner inputs may include public recipes, the disclosed start distribution,
+and permitted observed feedback. Policies never receive the hidden start label
+or seed for route selection. All measured rollouts have zero high-level LLM
+calls; development-time model calls occur only between rollout batches.
+
+Authoritative local definitions:
+  Minecraft/extra_baselines.py: ALL_TASKS, SEED_START, variants, case_for, task_context
+  Minecraft/mixed_tasks.py: task horizons, variants, recipes, and mixed_case
+  Minecraft/workbench_pilot.py: crafting-table mixed starts
+  Minecraft/runner.py: shared skill execution and inventory-based success logging
+
+Formal evaluation cases and historical-data limitation
+-----------------------------------------------------
+Each method is evaluated on exactly 32 episodes for each of all 30 tasks:
+960 evaluation episodes per method, 1,920 across the two new methods.
+For task t, let names = variants(t), in the existing insertion order. Case i is:
+  variant = names[i % len(names)]
+  seed = SEED_START[t] + 3,000,000 + i // len(names),  i = 0,...,31
+  case = case_for(t, seed, variant)
+This reproduces the deterministic case recipe in rl_bottleneck.episode_cases
+and its dev_seed_start, without selecting cases by new outcomes. The 12-variant
+tasks retain the historical uneven allocation: the first eight variants occur
+three times and the remaining four occur twice. Do not rebalance them silently.
+
+The old October RL/evaluation raw snapshots were not available on this host:
+  /scratch/hekaichen/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001
+  /scratch/hekaichen/tmpdir/minecraft_baselines_rl_seeds_20261019
+Cases are regenerated from retained code and seed rules, not loaded from those
+missing result.json files. This establishes matching nominal configuration;
+it does not prove byte-identical historical world state or random action draws.
+
+The +3,000,000 cases were repeatedly evaluated during the historical RL work.
+They are NOT a new independent holdout for ECHO or the old main-table rows.
+For these two new methods they are excluded from compilation and development
+feedback. Describe these results as evaluations under the reconstructed
+historical protocol; do not call the combined table a fresh held-out comparison.
+
+Method adaptation and development budgets
+----------------------------------------
+BAR-static: recursive backward goal decomposition, executable dependency and
+quantity expansion, reverse-stack ordering, then a separate state-consistency
+scoring pass and optional correction of low-score anchor windows. The resulting
+plan is frozen before evaluation. The implementation is the static variant:
+no online dynamic planning or stage-memory learning, and no development
+environment episodes. One item-keyed decomposition selects one producer per
+item; this does not reproduce the original agent's full alternative-route
+capabilities. Existing shared executor skips satisfied inventory goals and
+handles missing-material repair. Initial-inventory accounting uses only
+disclosed common/observed inventory, not a privileged start label.
+Source implementation: Minecraft/recent_bar.py.
+
+PSN: an inventory-parameterized compositional skill DSL interpreted over the
+same STEVE-1/GUI primitives. It supports explicit prerequisites and outputs,
+nested child calls, observed block/mob applicability, backward chaining guided
+by empirical reliability, and per-invocation parent/child execution traces.
+Development failures produce a separate REFLECT diagnosis and maturity-gated,
+bottom-up modifications restricted to executed skills. An all-success batch
+permits deterministic duplicate-skill refactoring. This limited adaptation
+does not reproduce unrestricted JavaScript synthesis, the Mineflayer controller,
+an open-ended continual task stream, or test-time LLM planning.
+Source implementation: Minecraft/recent_psn.py.
+
+PSN uses four unique development cases per task, generated with +9,000,000
+instead of +3,000,000 and the same variant ordering. Thus development is
+disjoint from evaluation, but covers only the first four variants when a task
+has more than four variants. Evaluate the initial network on those four cases;
+make at most one candidate update; evaluate the candidate on the SAME four
+cases. This is 4 + 4 = 8 development rollouts, not eight independent cases.
+Across 30 tasks the budget is 240 development rollouts. Including formal
+evaluation, the complete two-method schedule contains 2,160 rollouts.
+
+Acceptance uses paired development cases only. Prefer higher success count;
+on an equal count require no increase in total frames. Otherwise retain the
+initial network. This conservative rollback differs from the original PSN
+paper's recent-task-window tolerance and must not be described as identical.
+Record candidate and acceptance artifacts. Freeze the chosen artifact before
+all 32 evaluation episodes; do not feed evaluation outcomes into the planner.
+
+The unequal development budgets are intentional and explicit: BAR-static has
+0 environment-feedback rollouts, PSN has 4 initial + 4 candidate rollouts.
+Neither this extension nor the historical table establishes equal total
+development compute across every method.
+
+Planner backbone
+----------------
+New compilation/repair calls use gpt-6-luna, reasoning_effort=max, as requested.
+The existing baseline/planner artifacts were produced under the historical
+GPT-5.6 setup; they are not recompiled here. The new-vs-historical comparison
+therefore changes high-level model backbone as well as method. It is a useful
+recent-method extension, not a controlled same-LLM ablation. Save prompts and
+answers under compilation/; do not expose other methods' results to the new
+planner. Episode-time model-call count remains zero for both new methods.
+
+Tasks and unchanged frame budgets
+--------------------------------
+Simple:
+  crafting_table 2000; red_wool 1200; torch 1000; lever 1000;
+  pumpkin_pie 1400; painting 1800; bread 1800; bucket 2000;
+  iron_nugget 1600; red_carpet 1600.
+Medium:
+  white_bed 2000; redstone_torch 2200; item_frame_combat12 3000;
+  book_field_routes8 3000; shield_tree_routes8 3600; white_bed_combat8 3000;
+  cartography_table_field8 3800; tripwire_hook_tree8 3800;
+  loom_combat8 3400; white_banner_combat8 3800.
+Hard:
+  lantern 2600; bookshelf_combat12 4200; piston_routing 4200;
+  lead_combat8 4200; powered_rail_routing 6000; bow_tree_combat8 3600;
+  fishing_rod_tree_combat8 3600; jukebox_tree_routes8 3800;
+  dispenser_combat16 5600; crossbow_combat16 5600.
+
+Reporting
+---------
+Each task rate is actual successes / 32. Tier means average ten task rates;
+Overall averages all 30 task rates, with equal weight per task. Superscript
+standard deviations are population standard deviations ACROSS TASK RATES,
+not across independent training seeds and not confidence intervals.
+Main-table representative columns remain Bucket, Iron Nugget, Shield,
+Tripwire Hook, Jukebox, and Crossbow. Fill a task cell only after its 32 results
+exist, and a tier/Overall aggregate only after all required tasks are complete.
+Interrupted or incomplete cells stay unreported; no inferred/published score
+may substitute for a missing local result. Keep development outcomes separate.
+
+Parallelism and process lifetime
+-------------------------------
+At most 16 live Minecraft environments in total, including other Minecraft
+jobs belonging to this user; do not launch an additional independent 16-worker
+queue. The formal launcher shares one pool of at most 16 environment workers
+between both methods and tasks, with at most four simultaneous resets and two
+shared GPU inference actors. Model-compilation concurrency is separately limited
+and does not create Minecraft environments.
+
+Use start_recent_baselines.sh -> supervise_recent_baselines.py ->
+run_recent_baselines.sh. The systemd unit uses KillMode=control-group and no
+automatic restart. The supervisor acts as a child subreaper, records live
+Minecraft counts in resources.jsonl, and collects exited children. On normal
+completion, failure, or requested stop, cleanup targets this unit's children
+only: terminate, escalate remaining children, and wait/reap. Never use broad
+kill-by-name against unrelated Java jobs. Before claiming finished cleanup,
+inspect the actual unit/process state and confirm no remaining owned Minecraft
+children or zombies; launcher intentions alone are not evidence of cleanup.
+
+References and naming
+---------------------
+BAR: Du et al., Findings of ACL 2025, pp. 6126--6149.
+  https://aclanthology.org/2025.findings-acl.318/
+  https://github.com/SCUNLP/BAR
+PSN: Shi, Yuan, and Liu, Evolving Programmatic Skill Networks, arXiv:2601.03509,
+  2026 (method reference v2, 2026-06-22).
+  https://arxiv.org/html/2601.03509v2
+  https://github.com/evolving-skill-networks/psn
+BibTeX keys du2025bar and psn2026 are in Minecraft/paper/minecraft_references.bib.
+Main-table labels must retain the shared-controller/frozen adaptation footnote.
+
+Operational continuation and validation
+---------------------------------------
+Interface-invalid planner outputs may receive at most two structural correction
+attempts using the original prompt, previous answer, and validation error only.
+No evaluation success/failure is used for these corrections. Invalid compilation
+is an unfinished task, not a zero-success measurement. Original and corrected
+answers are retained in separate compilation directories.
+
+The first formal launch was stopped once to activate validation/reporting fixes.
+All 42 completed episode files were retained; unfinished episodes are rerun.
+Shutdown was checked: no owned Java processes or zombies remained before restart.
+The compatible runtime is /home/hekaichen/anaconda3/envs/minestudio.
+
+The optional minecraft-recent-baselines-continuation.service watches the main
+unit and performs at most two continuations after complete process cleanup.
+Completed episodes and frozen artifacts are reused; only missing work is run.
+It writes continuation.json and never launches while another owned Minecraft
+environment is present. To stop all work, create STOP_REQUESTED in this output
+directory, then stop both units:
+  systemctl --user stop minecraft-recent-baselines-continuation.service minecraft-recent-baselines.service
+The stop marker must be removed intentionally before a later requested resume.

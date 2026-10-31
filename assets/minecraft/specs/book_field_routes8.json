@@ -1,0 +1,193 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "book_field_routes8_mixed_r2",
+  "max_steps": 3000,
+  "phases": [
+    {
+      "name": "craft_leather_from_hide",
+      "kind": "craft",
+      "item": "leather",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 200
+    },
+    {
+      "name": "check_nearby_chest_for_leather",
+      "kind": "inspect_chest",
+      "item": "leather",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 200
+    },
+    {
+      "name": "hunt_cows_for_leather",
+      "kind": "mine",
+      "item": "leather",
+      "count": 1,
+      "prompt": "hunt cows, attack and kill cows, keep fighting cows, collect dropped leather",
+      "timeout_steps": 800
+    },
+    {
+      "name": "harvest_nearby_sugar_cane",
+      "kind": "mine",
+      "item": "sugar_cane",
+      "count": 3,
+      "prompt": "harvest sugar cane, break sugar cane plants, gather sugar cane, pick up sugar cane",
+      "timeout_steps": 700
+    },
+    {
+      "name": "find_and_harvest_sugar_cane",
+      "kind": "mine",
+      "item": "sugar_cane",
+      "count": 3,
+      "prompt": "find sugar cane plants near water, harvest sugar cane, break sugar cane plants, collect sugar cane",
+      "timeout_steps": 1000
+    },
+    {
+      "name": "craft_paper",
+      "kind": "craft",
+      "item": "paper",
+      "count": 3,
+      "prompt": "",
+      "timeout_steps": 400
+    },
+    {
+      "name": "craft_book",
+      "kind": "craft",
+      "item": "book",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 300
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "book_route_v2",
+    "name": "obtain_book",
+    "description": "Acquire one leather through held materials, the nearby chest, or cow combat; choose a proximity-supported cane behavior; then craft paper and the book.",
+    "children": [
+      {
+        "type": "xor",
+        "node_id": "hide_route_choice_v2",
+        "name": "rabbit_hide_or_external_leather",
+        "description": "Convert four held rabbit hides; otherwise inspect the nearby chest before hunting cows. Absolute leather targets skip unnecessary leaves.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "rabbit_hide"
+            ],
+            "count": 4
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "craft_hide_leather_leaf_v2",
+            "phase": "craft_leather_from_hide",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "leather",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "seqand",
+            "node_id": "chest_then_cows_route_v2",
+            "name": "check_chest_then_hunt_cows",
+            "description": "Try the nearby crosshair container first, then hunt cows only while leather remains absent.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "inspect_leather_chest_leaf_v2",
+                "phase": "check_nearby_chest_for_leather",
+                "executor": {
+                  "type": "script",
+                  "skill": "inspect_chest",
+                  "arguments": {
+                    "item": "leather",
+                    "count": 1
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "hunt_cows_leaf_v2",
+                "phase": "hunt_cows_for_leather",
+                "executor": {
+                  "type": "rl"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "cane_proximity_choice",
+        "name": "nearby_or_search_cane",
+        "description": "Directly harvest cane measured within range; otherwise use a search-and-harvest condition for the farther live layout.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_in_range",
+            "blocks": [
+              "sugar_cane"
+            ],
+            "max_distance": 12
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "nearby_cane_leaf",
+            "phase": "harvest_nearby_sugar_cane",
+            "executor": {
+              "type": "rl"
+            }
+          },
+          {
+            "type": "phase",
+            "node_id": "search_cane_leaf",
+            "phase": "find_and_harvest_sugar_cane",
+            "executor": {
+              "type": "rl"
+            }
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "paper_craft_leaf_v2",
+        "phase": "craft_paper",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "paper",
+            "count": 3
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "book_craft_leaf_v2",
+        "phase": "craft_book",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "book",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Keep the current revision pending evaluation. It already preserves the successful held-leather, hide-conversion, and chest routes while directly addressing the observed failures: a range-supported split distinguishes the two live cane layouts, the distant layout receives search-and-harvest conditioning, cow combat explicitly targets repeated cow kills and leather collection after prior wrong-target behavior, and paper crafting has the larger setup allowance justified by the observed GUI delay. The supplied episodes do not test these revised leaves, so further structural or timeout changes would not yet be evidence-based."
+}

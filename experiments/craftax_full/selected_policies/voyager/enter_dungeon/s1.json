@@ -1,0 +1,60 @@
+{
+  "config": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_dungeon/s1/config.json",
+  "curriculum": {
+    "final_goal_condition": {
+      "level": 1,
+      "type": "player_level_at_least"
+    },
+    "format": "beat_tree",
+    "format_version": 1,
+    "revision": 0,
+    "skills": [
+      {
+        "name": "enter_first_dungeon",
+        "reward": {
+          "achievements": [
+            "ENTER_DUNGEON"
+          ],
+          "dense_blocks": [],
+          "dense_items": [
+            "LADDER_DOWN"
+          ],
+          "progress": {
+            "target": 1,
+            "type": "player_level"
+          }
+        },
+        "success_condition": {
+          "level": 1,
+          "type": "player_level_at_least"
+        }
+      }
+    ],
+    "stage_names": [
+      "enter_first_dungeon"
+    ],
+    "stage_node_ids": [
+      "beat_stage_00"
+    ],
+    "tree": {
+      "children": [
+        {
+          "node_id": "beat_stage_00",
+          "phase": "enter_first_dungeon",
+          "type": "phase"
+        }
+      ],
+      "node_id": "beat_root",
+      "type": "seqand"
+    }
+  },
+  "format": "beat_tree_run",
+  "format_version": 1,
+  "latest_checkpoint": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_dungeon/s1/checkpoints/best.msgpack",
+  "planner_prior": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_dungeon/s1/inputs/planner_prior.md",
+  "selection_success_rate": 0.7421875,
+  "skills": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_dungeon/s1/inputs/initial_skills.json",
+  "total_frames": 799997952,
+  "source_manifest": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_dungeon/s1/best_manifest.json",
+  "note": "Selected-policy metadata only; optimizer, training histories, planner memory and weights omitted. A running status in the source describes checkpoint time, not final run completion."
+}

@@ -1,0 +1,147 @@
+{
+  "decided_at": "2026-10-19T21:46:57.009137+00:00",
+  "decision": "launch_prepared_v2",
+  "reason": "All v1 training and 104 held-out evaluations are complete and independently validated. The four-task SOTA objective was not achieved: Diamond and Unlock remain below the strongest comparator; Dungeon superiority is not Holm-supported; Mines has strong variation between the two training seeds.",
+  "previous_result_validation": {
+    "path": "runs/beat_online_weak_prior_sol_20261019/validation/completed_final_results.json",
+    "sha256": "04eca7a43d9c38e70a2a3930cb99a64bb5e924eeafbc42b12dde8b61d1691eee"
+  },
+  "previous_task_outcomes": [
+    {
+      "task": "collect_diamond",
+      "online_successes": 292,
+      "episodes": 2048,
+      "online_seed_successes": [
+        193,
+        99
+      ],
+      "fixed_successes": 0,
+      "best_comparator_methods": [
+        "beat_prior_engineered"
+      ],
+      "best_comparator_successes": 761,
+      "strict_mean_superiority": false,
+      "all_comparators_holm_supported_superiority": false
+    },
+    {
+      "task": "enter_dungeon",
+      "online_successes": 1789,
+      "episodes": 2048,
+      "online_seed_successes": [
+        862,
+        927
+      ],
+      "fixed_successes": 1531,
+      "best_comparator_methods": [
+        "beat_prior_engineered"
+      ],
+      "best_comparator_successes": 1757,
+      "strict_mean_superiority": true,
+      "all_comparators_holm_supported_superiority": false
+    },
+    {
+      "task": "unlock_gnomish_ladder",
+      "online_successes": 194,
+      "episodes": 2048,
+      "online_seed_successes": [
+        95,
+        99
+      ],
+      "fixed_successes": 29,
+      "best_comparator_methods": [
+        "beat_prior_engineered"
+      ],
+      "best_comparator_successes": 258,
+      "strict_mean_superiority": false,
+      "all_comparators_holm_supported_superiority": false
+    },
+    {
+      "task": "enter_gnomish_mines",
+      "online_successes": 69,
+      "episodes": 2048,
+      "online_seed_successes": [
+        69,
+        0
+      ],
+      "fixed_successes": 0,
+      "best_comparator_methods": [
+        "beat_prior_engineered"
+      ],
+      "best_comparator_successes": 22,
+      "strict_mean_superiority": true,
+      "all_comparators_holm_supported_superiority": true
+    }
+  ],
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "original_input_checks": [
+    {
+      "path": "assets/craftax/initial/collect_diamond.json",
+      "sha256": "8c7e542d33e85e26c6521f9e45d53f3bd2f28231c67b8aa1dcb65b2b44d01856"
+    },
+    {
+      "path": "assets/craftax/priors/collect_diamond.md",
+      "sha256": "bf0a6038b38ec658d80b719db7a86bd5b209195fed13b4ccb7f3dd0b36699a25"
+    },
+    {
+      "path": "assets/craftax/initial/enter_dungeon.json",
+      "sha256": "8b679461ff8497d4c7b7bdd3bf95a1064da9f40107a815fddf24ed6d572cdb67"
+    },
+    {
+      "path": "assets/craftax/priors/enter_dungeon.md",
+      "sha256": "d9282671c7bae8be0467cab220c64d663cd44d0567493971eb090f6e487044c2"
+    },
+    {
+      "path": "assets/craftax/initial/unlock_gnomish_ladder.json",
+      "sha256": "15e8a50df32a69204236f81d6d0ed66819ad2e433737fa8593088ad532a55322"
+    },
+    {
+      "path": "assets/craftax/priors/unlock_gnomish_ladder.md",
+      "sha256": "83ef9188cf4566509a308fa0f5badaf9fe10f9012f4d3414c7144ecc7e60da7c"
+    },
+    {
+      "path": "assets/craftax/initial/enter_gnomish_mines.json",
+      "sha256": "c8f19489f423bcedc1bc5741674c2551e8f42f36eb3292ad3ff22474d475bde9"
+    },
+    {
+      "path": "assets/craftax/priors/enter_gnomish_mines.md",
+      "sha256": "eaa938c8855244d62d75e89fa1d8c3729449d3df7518ef6da115b1629b3f2ffe"
+    }
+  ],
+  "reused_fixed_core_checks": [
+    {
+      "path": "beat/craftax/train.py",
+      "sha256": "8a399b9824aba3c7c7eeb794560442e0775c19ac5822f6093b09114eaff56df5"
+    },
+    {
+      "path": "beat/craftax/model.py",
+      "sha256": "3d3a88cd3b27213e93bcc702ba60706dbef4e0898e52dcba698996ca8ef96e87"
+    },
+    {
+      "path": "beat/craftax/tree.py",
+      "sha256": "8d037aa86f6b83a55edc748e7c7ce5a0213599ac0e71aaa1e83837a7434e7f7c"
+    },
+    {
+      "path": "beat/craftax/parameters.py",
+      "sha256": "4823091ca61681b9dd780b450ae74f7861651940b210556a6e5947b4c6a50a71"
+    }
+  ],
+  "frozen_source_files": 100,
+  "new_online_trainings": 8,
+  "retained_transitions_per_run": 799997952,
+  "reused_fixed_policies": 8,
+  "expected_final_evaluations": 112,
+  "expected_paired_comparisons": 52,
+  "final_world_seeds": [
+    110000000,
+    110010000
+  ],
+  "episodes_per_policy": 1024,
+  "hypothesis": "Test the already-prepared generic controller feedback, observation documentation, stale-response guard and local-isolated-I/O improvements under the original weak task priors. The bundled experiment does not isolate any single refinement.",
+  "source_changes_after_v1_final_results": 0,
+  "task_specific_recipes_injected": 0,
+  "final_test_scores_provided_to_online_controller": false,
+  "previous_policy_selections_changed": false,
+  "goal_complete": false,
+  "sota_verified": false
+}

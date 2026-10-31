@@ -1,0 +1,6 @@
+{
+  "algorithm": "ppo",
+  "env_steps": 799997952,
+  "elapsed_seconds": 103814.46194601059,
+  "sps": 7706.0554474197
+}

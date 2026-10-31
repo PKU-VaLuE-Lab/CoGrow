@@ -1,0 +1,103 @@
+{
+  "config": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_gnomish_mines/s0/config.json",
+  "curriculum": {
+    "final_goal_condition": {
+      "level": 2,
+      "type": "player_level_at_least"
+    },
+    "format": "beat_tree",
+    "format_version": 1,
+    "revision": 0,
+    "skills": [
+      {
+        "name": "prepare_stone_sword_in_dungeon",
+        "reward": {
+          "achievements": [
+            "ENTER_DUNGEON",
+            "MAKE_STONE_SWORD"
+          ],
+          "dense_blocks": [
+            "TREE",
+            "STONE",
+            "CRAFTING_TABLE"
+          ],
+          "dense_items": [],
+          "progress": {
+            "field": "sword",
+            "target": 2,
+            "type": "tool"
+          }
+        },
+        "success_condition": {
+          "conditions": [
+            {
+              "level": 1,
+              "type": "player_level_equals"
+            },
+            {
+              "tier": 2,
+              "tool": "sword",
+              "type": "tool_tier_at_least"
+            }
+          ],
+          "type": "all"
+        }
+      },
+      {
+        "name": "enter_gnomish_mines",
+        "reward": {
+          "achievements": [
+            "DEFEAT_ORC_SOLIDER",
+            "DEFEAT_ORC_MAGE",
+            "ENTER_GNOMISH_MINES"
+          ],
+          "dense_blocks": [],
+          "dense_items": [
+            "LADDER_DOWN"
+          ],
+          "progress": {
+            "target": 2,
+            "type": "player_level"
+          }
+        },
+        "success_condition": {
+          "level": 2,
+          "type": "player_level_at_least"
+        }
+      }
+    ],
+    "stage_names": [
+      "prepare_stone_sword_in_dungeon",
+      "enter_gnomish_mines"
+    ],
+    "stage_node_ids": [
+      "beat_stage_00",
+      "beat_stage_01"
+    ],
+    "tree": {
+      "children": [
+        {
+          "node_id": "beat_stage_00",
+          "phase": "prepare_stone_sword_in_dungeon",
+          "type": "phase"
+        },
+        {
+          "node_id": "beat_stage_01",
+          "phase": "enter_gnomish_mines",
+          "type": "phase"
+        }
+      ],
+      "node_id": "beat_root",
+      "type": "seqand"
+    }
+  },
+  "format": "beat_tree_run",
+  "format_version": 1,
+  "latest_checkpoint": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_gnomish_mines/s0/checkpoints/best.msgpack",
+  "planner_prior": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_gnomish_mines/s0/inputs/planner_prior.md",
+  "selection_success_rate": 0.0,
+  "skills": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_gnomish_mines/s0/inputs/initial_skills.json",
+  "total_frames": 0,
+  "source_manifest": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_gnomish_mines/s0/best_manifest.json",
+  "note": "Selected-policy metadata only; optimizer, training histories, planner memory and weights omitted. A running status in the source describes checkpoint time, not final run completion."
+}

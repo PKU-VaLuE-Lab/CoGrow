@@ -1,0 +1,21 @@
+{
+  "method": "SCALAR (released recipe)",
+  "online_llm_refinement": false,
+  "recipe": "scripts/ablations/network_ablations/run_craftax_enter_gnomish_shared1.sh",
+  "paper": "https://arxiv.org/html/2603.09036v1#A4.SS2",
+  "recipe_override": "frontier reset probability 0.9, matching paper Sections D.2/D.4",
+  "source": {
+    "learner_commit": "e0d940fc2b193d1d884038b8139d77cffbc7b6e2",
+    "environment_commit": "96cd5e1706d02b09500e28d7498e635e578e4815",
+    "changes": [
+      "expose unmodified PPO update for checkpointed chunks",
+      "equivalent categorical and space operations; lazy textures",
+      "use benchmark chest RNG/loot implementation",
+      "omit upstream CLI, remote logging, obsolete Orbax interface"
+    ]
+  },
+  "skill_module_source": {
+    "source": "paper_experiments/craftax_enter_gnomish_shared1/1.py",
+    "selection": "First 10 published stages, through requested goal"
+  }
+}

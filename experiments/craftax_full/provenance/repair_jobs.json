@@ -1,0 +1,236 @@
+[
+  {
+    "id": "arm_fm_enter_dungeon_s2",
+    "method": "arm_fm",
+    "task": "enter_dungeon",
+    "seed": 2,
+    "directory": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/enter_dungeon/s2",
+    "cwd": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source",
+    "ready": true,
+    "commands": [
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/repair_missing_800m.py",
+        "train",
+        "--run",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/enter_dungeon/s2"
+      ],
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/repair_missing_800m.py",
+        "select",
+        "--run",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/enter_dungeon/s2"
+      ],
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/evaluate_craftax_frozen.py",
+        "--method",
+        "arm_fm",
+        "--task",
+        "enter_dungeon",
+        "--best-manifest",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/enter_dungeon/s2/selected_manifest_800M.json",
+        "--world-seed",
+        "110020000",
+        "--holdout-index",
+        "2",
+        "--episodes",
+        "1024",
+        "--output",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/final_tests/arm_fm/enter_dungeon/s2.json",
+        "--machine",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/enter_dungeon/s2/inputs/machine.json"
+      ]
+    ]
+  },
+  {
+    "id": "voyager_enter_dungeon_s2",
+    "method": "voyager",
+    "task": "enter_dungeon",
+    "seed": 2,
+    "directory": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/enter_dungeon/s2",
+    "cwd": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source",
+    "ready": true,
+    "commands": [
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/repair_missing_800m.py",
+        "train",
+        "--run",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/enter_dungeon/s2"
+      ],
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/repair_missing_800m.py",
+        "select",
+        "--run",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/enter_dungeon/s2"
+      ],
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/evaluate_craftax_frozen.py",
+        "--method",
+        "voyager",
+        "--task",
+        "enter_dungeon",
+        "--best-manifest",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/enter_dungeon/s2/selected_manifest_800M.json",
+        "--world-seed",
+        "110020000",
+        "--holdout-index",
+        "2",
+        "--episodes",
+        "1024",
+        "--output",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/final_tests/voyager/enter_dungeon/s2.json"
+      ]
+    ]
+  },
+  {
+    "id": "arm_fm_unlock_gnomish_ladder_s2",
+    "method": "arm_fm",
+    "task": "unlock_gnomish_ladder",
+    "seed": 2,
+    "directory": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/unlock_gnomish_ladder/s2",
+    "cwd": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source",
+    "ready": true,
+    "commands": [
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/repair_missing_800m.py",
+        "train",
+        "--run",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/unlock_gnomish_ladder/s2"
+      ],
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/repair_missing_800m.py",
+        "select",
+        "--run",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/unlock_gnomish_ladder/s2"
+      ],
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/evaluate_craftax_frozen.py",
+        "--method",
+        "arm_fm",
+        "--task",
+        "unlock_gnomish_ladder",
+        "--best-manifest",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/unlock_gnomish_ladder/s2/selected_manifest_800M.json",
+        "--world-seed",
+        "110020000",
+        "--holdout-index",
+        "2",
+        "--episodes",
+        "1024",
+        "--output",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/final_tests/arm_fm/unlock_gnomish_ladder/s2.json",
+        "--machine",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/unlock_gnomish_ladder/s2/inputs/machine.json"
+      ]
+    ]
+  },
+  {
+    "id": "voyager_unlock_gnomish_ladder_s2",
+    "method": "voyager",
+    "task": "unlock_gnomish_ladder",
+    "seed": 2,
+    "directory": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/unlock_gnomish_ladder/s2",
+    "cwd": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source",
+    "ready": true,
+    "commands": [
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/repair_missing_800m.py",
+        "train",
+        "--run",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/unlock_gnomish_ladder/s2"
+      ],
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/repair_missing_800m.py",
+        "select",
+        "--run",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/unlock_gnomish_ladder/s2"
+      ],
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/evaluate_craftax_frozen.py",
+        "--method",
+        "voyager",
+        "--task",
+        "unlock_gnomish_ladder",
+        "--best-manifest",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/unlock_gnomish_ladder/s2/selected_manifest_800M.json",
+        "--world-seed",
+        "110020000",
+        "--holdout-index",
+        "2",
+        "--episodes",
+        "1024",
+        "--output",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/final_tests/voyager/unlock_gnomish_ladder/s2.json"
+      ]
+    ]
+  },
+  {
+    "id": "voyager_enter_gnomish_mines_s2",
+    "method": "voyager",
+    "task": "enter_gnomish_mines",
+    "seed": 2,
+    "directory": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/enter_gnomish_mines/s2",
+    "cwd": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source",
+    "ready": true,
+    "commands": [
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/repair_missing_800m.py",
+        "train",
+        "--run",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/enter_gnomish_mines/s2"
+      ],
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/repair_missing_800m.py",
+        "select",
+        "--run",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/enter_gnomish_mines/s2"
+      ],
+      [
+        "/home/hekaichen/anaconda3/envs/heuristic-agent-diamond/bin/python",
+        "-u",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source/scripts/evaluate_craftax_frozen.py",
+        "--method",
+        "voyager",
+        "--task",
+        "enter_gnomish_mines",
+        "--best-manifest",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/enter_gnomish_mines/s2/selected_manifest_800M.json",
+        "--world-seed",
+        "110020000",
+        "--holdout-index",
+        "2",
+        "--episodes",
+        "1024",
+        "--output",
+        "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/final_tests/voyager/enter_gnomish_mines/s2.json"
+      ]
+    ]
+  }
+]

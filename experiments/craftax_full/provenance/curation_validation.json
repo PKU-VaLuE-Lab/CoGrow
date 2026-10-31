@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "scope": "curation consistency and standalone reporting only; no simulations/training/LLM calls",
+  "heldout_results": 96,
+  "distinct_training_trajectories": 60,
+  "source_world_rows_checked_per_result": 1024,
+  "aggregate_means_and_sample_sd": "recomputed from success counts; matches retained summary",
+  "source_snapshot_python_syntax": "all parsed",
+  "symlinks_weights_raw_logs": "none in bundle",
+  "reporting": "existing plotting script regenerates byte-identical plotted-statistics CSV from bundled results; existing table script regenerates byte-identical LaTeX",
+  "commands": [
+    "python scripts/plot_craftax_800m_complete.py --study experiments/craftax_full/results --output NEW_DIRECTORY",
+    "python scripts/write_craftax_table_800m.py --study COPY_OF_BUNDLED_RESULTS"
+  ]
+}

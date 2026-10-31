@@ -1,0 +1,13 @@
+{
+  "format": "beat_phase_policy_run",
+  "format_version": 1,
+  "config": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_dungeon/s0/config.json",
+  "skills": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_dungeon/s0/inputs/runtime_skills.json",
+  "completed_skills": [],
+  "current_skill": "enter_dungeon",
+  "total_frames": 799997952,
+  "latest_checkpoint": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_dungeon/s0/checkpoints/best.msgpack",
+  "selection_success_rate": 0.703125,
+  "source_manifest": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_dungeon/s0/best_manifest.json",
+  "note": "Selected-policy metadata only; optimizer, training histories, planner memory and weights omitted. A running status in the source describes checkpoint time, not final run completion."
+}

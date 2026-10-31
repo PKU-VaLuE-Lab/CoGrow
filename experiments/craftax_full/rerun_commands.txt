@@ -1,0 +1,100 @@
+Commands and entrypoints (run from the repository root)
+
+These commands were not executed during curation. Use a compatible environment
+and new output directories. Do not run archived jobs.json as a fresh queue: its
+commands address historical runs and include historical scheduling decisions.
+
+Regenerate the final figure from the bundled measurements, without simulation:
+
+  python scripts/plot_craftax_800m_complete.py \
+    --study experiments/craftax_full/results \
+    --output runs/craftax_bundle_replot
+
+Regenerate the table in a COPY of results/ with:
+
+  python scripts/write_craftax_table_800m.py --study NEW_RESULTS_COPY
+
+Fresh BEAT v2, four tasks and three seeds, using its frozen implementation:
+
+  python experiments/craftax_full/source_snapshots/v2_20261019/scripts/run_craftax_online.py \
+    --output "$PWD/runs/craftax_v2_fresh" \
+    --python "$(command -v python)" --arms online --seeds 0 1 2 --gpus 0 1 2 3 \
+    --total-frames 800000000 --model gpt-6.1-sol --reasoning-effort xhigh \
+    --review-policy adaptive --max-calls 12 --first-review 50000000 \
+    --review-interval 50000000 --minimum-post-review 100000000 \
+    --allow-architecture-change
+
+The launcher supplies original single-leaf inputs and priors, not the selected
+final trees in selected_policies/. Set HTTPS_PROXY only if required by the
+local authenticated planner. Model availability/output may differ now. After
+training, evaluate its development-selected manifest with the same frozen
+source's scripts/evaluate_craftax_frozen.py, e.g.:
+
+  python experiments/craftax_full/source_snapshots/v2_20261019/scripts/evaluate_craftax_frozen.py \
+    --method beat --task collect_diamond \
+    --best-manifest "$PWD/runs/craftax_v2_fresh/online/collect_diamond/s0/best_manifest.json" \
+    --world-seed 110000000 --holdout-index 0 --episodes 1024 \
+    --output "$PWD/runs/craftax_v2_fresh/final_tests/collect_diamond/s0.json"
+
+Historical-world replay uses those seeds. A new scientific confirmation should
+predeclare a NEW held-out cohort; do not optimize against the already known table.
+
+Native PPO, PQN, and release Weak-prior: one shared policy per seed:
+
+  python scripts/craftax_baseline_job.py --method METHOD --task shared --seed SEED \
+    --total-frames 800000000 --output NEW_ABSOLUTE_RUN_DIR
+  python scripts/evaluate_selected_native.py --method METHOD --seed SEED \
+    --run NEW_ABSOLUTE_RUN_DIR --output NEW_ABSOLUTE_FINAL_RESULTS_DIR
+
+METHOD is ppo, pqn, or weak_prior; SEED is 0, 1, or 2. The first driver also
+retains earlier 256-world tests; the selected-study evaluator produces the
+1024-world cohort used here. Select per task using repeated 256-world development
+evaluations only. Frozen historical native code is also retained in the v2
+source snapshot; current code has later checkpoint/recovery support.
+
+ARM-FM / Voyager: scripts/craftax_baseline_job.py --method arm_fm|voyager
+--task TASK --seed SEED --total-frames SCHEDULE --output NEW_DIR
+--codex-model MODEL --codex-reasoning-effort xhigh. Preserve each trajectory's
+settings/config.json: original schedule is 800M or 1B, not a uniform rewrite.
+For missing-checkpoint replacement semantics, use the dated repair snapshot,
+its copied original inputs, and stop_after_frames=800000000 in the initial
+config. The low-level entrypoints are beat.craftax.baselines.arm_fm.train and
+beat.craftax.baselines.voyager.train. Original command arrays are in
+provenance/selected_jobs.json and repair_jobs.json; those arrays are provenance,
+not a directly runnable relocated queue. Rebase all input/output/config paths.
+
+PPO-RNN historically trained with a 1B schedule:
+
+  python -m beat.craftax.selected_native --method ppo_rnn --seed SEED \
+    --total-frames 1000000000 --output NEW_ABSOLUTE_RUN_DIR
+
+This command trains to 1B and its default final output is NOT the 800M result.
+For the retained comparison, choose only raw development points <=800M,
+earliest on ties, then evaluate those checkpoints using
+scripts/evaluate_retained_prefix.py with a new selection.json (status=pending,
+new final_test paths). The bundled provenance/selection.json documents the
+schema and the historical choices; never reuse those choices for a new run.
+The original learner has no separate execution-cap CLI for this entrypoint;
+a newly capped implementation is a new implementation, not silently identical.
+
+SCALAR: keep its original 1B schedule and cap execution at 800M, using the
+copied task module (always supply the corrected published module for Diamond):
+
+  python scripts/run_selected_scalar.py --task TASK --seed SEED \
+    --output NEW_ABSOLUTE_RUN_DIR --total-frames 1000000000 \
+    --stop-after-frames 800000000 \
+    --reward-module "$PWD/experiments/craftax_full/settings/scalar/TASK/sSEED/inputs/reward_module.py" \
+    --checkpoint-retention selected --final-output NEW_ABSOLUTE_RESULT_JSON
+
+Replace TASK/SEED in that path before execution. The adjacent module provenance
+JSON is included. scripts/prepare_scalar_runtime.py prepares the separate
+SCALAR fork/runtime; --runtime-dir can select an already prepared compatible
+runtime. The frozen symbolic runtime code is retained under
+source_snapshots/scalar_diamond_20261026/runtime. See README.txt for exact
+upstream identities and image-asset exclusions.
+
+The old orchestration scripts retain absolute historical assumptions. A fresh
+all-method study must use new output paths and recreate its run/selection index;
+the inventory preserves all initial settings and the actual original commands
+available, but this bundle does not pretend one command reconstructs a mixed
+historical prefix/replacement study or restores excluded checkpoints.

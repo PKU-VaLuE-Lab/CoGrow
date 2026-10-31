@@ -1,0 +1,26 @@
+{
+  "skills": [
+    {
+      "name": "enter_dungeon",
+      "reward": {
+        "achievements": [
+          "ENTER_DUNGEON"
+        ],
+        "dense_blocks": [],
+        "dense_items": [
+          "LADDER_DOWN"
+        ],
+        "progress": {
+          "target": 1,
+          "type": "player_level"
+        }
+      },
+      "success_condition": {
+        "level": 1,
+        "type": "player_level_at_least"
+      }
+    }
+  ],
+  "source": "ARM-FM fixed reward-machine state chain",
+  "task": "enter_dungeon"
+}

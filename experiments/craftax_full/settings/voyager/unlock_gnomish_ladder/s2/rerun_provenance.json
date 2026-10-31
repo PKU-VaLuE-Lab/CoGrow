@@ -1,0 +1,35 @@
+{
+  "method": "voyager",
+  "task": "unlock_gnomish_ladder",
+  "seed": 2,
+  "run": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/unlock_gnomish_ladder/s2",
+  "reused": false,
+  "original_run": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/unlock_gnomish_ladder/s2",
+  "superseded_run": "runs/selected_craftax_3seed_20261020/voyager/unlock_gnomish_ladder/s2",
+  "extension_runs": [],
+  "final_test": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/final_tests/voyager/unlock_gnomish_ladder/s2.json",
+  "source_training_budget": 1000000000,
+  "target_frames": 800000000,
+  "planner_model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "original_config": "runs/selected_craftax_3seed_20261020/voyager/unlock_gnomish_ladder/s2/config.json",
+  "original_config_sha256": "7014957719f08c26f9a31fe39853036af54bdfed495092d2f43be692b7e1e6fc",
+  "config_changes": {
+    "stop_after_frames": 800000000
+  },
+  "reason": "Selected <=800M policy overwritten by later 1B training; no full recovery state available.",
+  "initialization": "Fresh seed 2; original frozen inputs; original 1B LR schedule; stop at <=800M.",
+  "source_snapshot": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/source",
+  "copied_inputs": [
+    {
+      "original": "runs/selected_craftax_3seed_20261020/voyager/unlock_gnomish_ladder/s2/inputs/initial_skills.json",
+      "copy": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/unlock_gnomish_ladder/s2/inputs/initial_skills.json",
+      "sha256": "42adc7a7483e30121098b5adbe24fe672250067189387b6e696b58c1da8f3dc7"
+    },
+    {
+      "original": "runs/selected_craftax_3seed_20261020/voyager/unlock_gnomish_ladder/s2/inputs/planner_prior.md",
+      "copy": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/unlock_gnomish_ladder/s2/inputs/planner_prior.md",
+      "sha256": "e9c48f9f5f2bd37ddb0c9c9e0b64473a95d92e4c4338a4a6dc9295394a840534"
+    }
+  ]
+}

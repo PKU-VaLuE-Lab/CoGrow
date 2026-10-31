@@ -1,0 +1,88 @@
+{
+  "date": "2026-10-31",
+  "purpose": "Adapter infrastructure smoke only; random actions are not a policy-training result.",
+  "runtime": {
+    "python": "3.11.11",
+    "robocasa": "1.0.1",
+    "robocasa_revision": "3443cdf3dd20f9ae8ed41adba442059b506891d0",
+    "robosuite": "1.5.2",
+    "robosuite_revision": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+    "mujoco": "3.3.1",
+    "numpy": "2.2.5",
+    "device": "CPU"
+  },
+  "protocol": {
+    "tasks": ["CloseDrawer", "OpenDrawer"],
+    "scene_pair": [1, 1],
+    "object_registries": ["objaverse"],
+    "generative_textures": null,
+    "controller": "native PandaOmron composite controller",
+    "action_dimension": 12,
+    "control_frequency_hz": 20,
+    "rendering": false,
+    "offscreen_rendering": false,
+    "camera_observations": false,
+    "native_hard_reset": true,
+    "observation_state_dimension": 88,
+    "reward_formula": "native_weight*native_reward + dense_reward_scale*sum_m weight[m]*(gamma*(terminated ? 0 : phi_after[m])-phi_before[m]) + phase_bonus",
+    "native_reward_source_length_chars": 387,
+    "handle_reach_target": "native drawer door_handle_reg_main geom center",
+    "handle_grasp_targets": [
+      "native handle component geoms with nonzero MuJoCo contact masks"
+    ],
+    "grasp_uses_native_check_grasp": true,
+    "handle_contact_geoms_in_scene_1_1": [
+      "stack_1_main_group_4_door_handle_g1",
+      "stack_1_main_group_4_door_handle_g2",
+      "stack_1_main_group_4_door_handle_g3"
+    ],
+    "native_success_predicate_queried_without_override": true
+  },
+  "seeds": {
+    "constructor_seed": 701,
+    "repeat_reset_seed": 870000001,
+    "changed_reset_seed": 870000002,
+    "numpy_random_action_generator_seed": 20261031
+  },
+  "full_smoke": {
+    "CloseDrawer": {
+      "native_horizon": 450,
+      "constructor_seconds": 5.512,
+      "first_explicit_reset_seconds": 2.741,
+      "same_seed_initial_state_exact_repeat": true,
+      "changed_seed_observation_finite": true,
+      "steps": 100,
+      "mean_step_milliseconds": 28.216,
+      "p95_step_milliseconds": 28.72,
+      "max_absolute_shaping_formula_error": 0.0,
+      "fixed_finite_observation_shape": [88]
+    },
+    "OpenDrawer": {
+      "native_horizon": 750,
+      "constructor_seconds": 2.127,
+      "first_explicit_reset_seconds": 2.282,
+      "same_seed_initial_state_exact_repeat": true,
+      "changed_seed_observation_finite": true,
+      "steps": 100,
+      "mean_step_milliseconds": 28.503,
+      "p95_step_milliseconds": 28.789,
+      "max_absolute_shaping_formula_error": 0.0,
+      "fixed_finite_observation_shape": [88]
+    }
+  },
+  "post_cache_smoke": {
+    "task": "CloseDrawer",
+    "constructor_seed": 701,
+    "reset_seed": 870000001,
+    "steps": 5,
+    "constructor_seconds": 5.282,
+    "first_explicit_reset_seconds": 2.66,
+    "second_explicit_reset_seconds": 2.124,
+    "mean_step_milliseconds": 26.428,
+    "state_shape": [88],
+    "all_observations_finite": true,
+    "handle_geometry_cache_reused_within_episode": true,
+    "handle_geometry_cache_rebuilt_after_native_hard_reset": true,
+    "environment_closed_in_finally": true
+  }
+}

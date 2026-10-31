@@ -1,0 +1,190 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "bread_mixed_r2",
+  "max_steps": 1800,
+  "phases": [
+    {
+      "name": "inspect_nearby_chest",
+      "kind": "inspect_chest",
+      "item": "bread",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 80
+    },
+    {
+      "name": "craft_bread_from_held_wheat",
+      "kind": "craft",
+      "item": "bread",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 220
+    },
+    {
+      "name": "convert_held_hay_to_wheat",
+      "kind": "craft",
+      "item": "wheat",
+      "count": 3,
+      "prompt": "",
+      "timeout_steps": 180
+    },
+    {
+      "name": "craft_bread_from_hay_wheat",
+      "kind": "craft",
+      "item": "bread",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 220
+    },
+    {
+      "name": "harvest_three_wheat",
+      "kind": "mine",
+      "item": "wheat",
+      "count": 3,
+      "prompt": "harvest wheat, break mature wheat crops, pick up wheat",
+      "timeout_steps": 300
+    },
+    {
+      "name": "craft_bread_from_harvest",
+      "kind": "craft",
+      "item": "bread",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 220
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "bread_acquisition_root",
+    "name": "Acquire one bread",
+    "description": "Cheaply inspect the nearby chest, then use the source identified from actual inventory state.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_chest_leaf",
+        "phase": "inspect_nearby_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "bread",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "held_wheat_branch",
+        "name": "Use held wheat when ready",
+        "description": "Craft immediately if three wheat are already held; otherwise select the hay or farm source.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "wheat"
+            ],
+            "count": 3
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "ready_bread_leaf",
+            "phase": "craft_bread_from_held_wheat",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "bread",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "xor",
+            "node_id": "held_hay_branch",
+            "name": "Select hay or farm source",
+            "description": "Convert an observed held hay block; otherwise harvest the nearby mature crop patch.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "hay_block"
+                ],
+                "count": 1
+              }
+            },
+            "children": [
+              {
+                "type": "seqand",
+                "node_id": "hay_route",
+                "name": "Hay conversion route",
+                "description": "Convert the held hay block and craft bread from its wheat.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "hay_to_wheat_leaf",
+                    "phase": "convert_held_hay_to_wheat",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "wheat",
+                        "count": 3
+                      }
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "hay_bread_leaf",
+                    "phase": "craft_bread_from_hay_wheat",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "bread",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "seqand",
+                "node_id": "farm_route",
+                "name": "Nearby crop route",
+                "description": "Collect an absolute total of three wheat from mature crops, then craft bread.",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "harvest_wheat_leaf",
+                    "phase": "harvest_three_wheat",
+                    "executor": {
+                      "type": "rl"
+                    }
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "farm_bread_leaf",
+                    "phase": "craft_bread_from_harvest",
+                    "executor": {
+                      "type": "script",
+                      "skill": "craft",
+                      "arguments": {
+                        "item": "bread",
+                        "count": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "change_reason": "Preserve the successful chest, held-wheat, hay, and farm routes and the working harvest prompt. All observed successful harvests reached at least three wheat within 30–148 mining steps after chest inspection, whereas the sole failed episode produced no wheat during two complete 600-step samples and then exhausted the horizon. Reducing the harvest attempt timeout from 600 to 300 retains substantial margin over every successful harvest while allowing more fresh STEVE samples and leaving enough episode budget for the GUI bread craft."
+}

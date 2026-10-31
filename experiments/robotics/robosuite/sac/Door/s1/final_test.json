@@ -1,0 +1,21 @@
+{
+  "episodes": 256,
+  "successes": 0,
+  "success_rate": 0.0,
+  "mean_episode_length": 300.0,
+  "phase_frames": [
+    76800,
+    0,
+    0
+  ],
+  "mean_metrics": {
+    "reach": 0.05108733564682595,
+    "grasp": 0.0,
+    "goal": 0.020651048146038343
+  },
+  "environment_steps": 76800,
+  "seed_start": 120010000,
+  "selected_frame": 32768,
+  "selected_development_success": 0.0,
+  "selection": "max raw development success; earliest on ties"
+}

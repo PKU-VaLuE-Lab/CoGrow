@@ -1,0 +1,223 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "red_wool_mixed_r2",
+  "max_steps": 1200,
+  "phases": [
+    {
+      "name": "craft_ready_red_wool",
+      "kind": "craft",
+      "item": "red_wool",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 200
+    },
+    {
+      "name": "inspect_nearby_chest_for_wool",
+      "kind": "inspect_chest",
+      "item": "white_wool",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 60
+    },
+    {
+      "name": "craft_chest_red_wool",
+      "kind": "craft",
+      "item": "red_wool",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 200
+    },
+    {
+      "name": "collect_visible_white_wool",
+      "kind": "mine",
+      "item": "white_wool",
+      "count": 1,
+      "prompt": "break white wool block, mine white wool, pick up wool",
+      "timeout_steps": 500
+    },
+    {
+      "name": "craft_block_red_wool",
+      "kind": "craft",
+      "item": "red_wool",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 200
+    },
+    {
+      "name": "collect_sheep_white_wool",
+      "kind": "mine",
+      "item": "white_wool",
+      "count": 1,
+      "prompt": "kill sheep, attack the nearby sheep",
+      "timeout_steps": 900
+    },
+    {
+      "name": "craft_sheep_red_wool",
+      "kind": "craft",
+      "item": "red_wool",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 200
+    }
+  ],
+  "tree": {
+    "type": "xor",
+    "node_id": "initial_wool_check",
+    "name": "Use held wool or inspect chest",
+    "description": "Craft immediately when white wool is already held; otherwise cheaply inspect the crosshair container before gathering.",
+    "selector": {
+      "type": "minestudio_condition",
+      "condition": {
+        "type": "inventory_count_at_least",
+        "items": [
+          "white_wool"
+        ],
+        "count": 1
+      }
+    },
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "craft_ready_leaf",
+        "phase": "craft_ready_red_wool",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "red_wool",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "seqand",
+        "node_id": "missing_wool_sequence",
+        "name": "Acquire missing white wool",
+        "description": "Inspect the nearby chest, then gather only if it did not provide wool.",
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "inspect_chest_leaf",
+            "phase": "inspect_nearby_chest_for_wool",
+            "executor": {
+              "type": "script",
+              "skill": "inspect_chest",
+              "arguments": {
+                "item": "white_wool",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "xor",
+            "node_id": "post_chest_wool_check",
+            "name": "Check chest result",
+            "description": "Craft after a successful transfer; otherwise select a physical wool source from observations.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "white_wool"
+                ],
+                "count": 1
+              }
+            },
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "craft_chest_leaf",
+                "phase": "craft_chest_red_wool",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "red_wool",
+                    "count": 1
+                  }
+                }
+              },
+              {
+                "type": "xor",
+                "node_id": "physical_wool_source",
+                "name": "Choose visible block or sheep",
+                "description": "Prefer the directly visible white-wool block; when absent, hunt the guaranteed nearby sheep.",
+                "selector": {
+                  "type": "minestudio_condition",
+                  "condition": {
+                    "type": "block_visible",
+                    "blocks": [
+                      "white_wool"
+                    ]
+                  }
+                },
+                "children": [
+                  {
+                    "type": "seqand",
+                    "node_id": "block_wool_route",
+                    "name": "Collect block wool and craft",
+                    "description": "Break the observed wool block, then craft the goal.",
+                    "children": [
+                      {
+                        "type": "phase",
+                        "node_id": "collect_block_wool_leaf",
+                        "phase": "collect_visible_white_wool",
+                        "executor": {
+                          "type": "rl"
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "craft_block_leaf",
+                        "phase": "craft_block_red_wool",
+                        "executor": {
+                          "type": "script",
+                          "skill": "craft",
+                          "arguments": {
+                            "item": "red_wool",
+                            "count": 1
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "seqand",
+                    "node_id": "sheep_wool_route",
+                    "name": "Collect sheep wool and craft",
+                    "description": "Attack the nearby sheep until its wool is collected, then craft the goal.",
+                    "children": [
+                      {
+                        "type": "phase",
+                        "node_id": "collect_sheep_wool_leaf",
+                        "phase": "collect_sheep_white_wool",
+                        "executor": {
+                          "type": "rl"
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "craft_sheep_leaf",
+                        "phase": "craft_sheep_red_wool",
+                        "executor": {
+                          "type": "script",
+                          "skill": "craft",
+                          "arguments": {
+                            "item": "red_wool",
+                            "count": 1
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "change_reason": "Keep the current tree unchanged. All 32 supplied episodes succeeded within the 1200-frame budget: ready starts took 104 steps, chest starts 160 steps, visible-block starts 158–167 steps, and sheep starts 134–339 steps. Chest inspection reliably separated successful transfers from no-container cases, both collection prompts met the verified white_wool target, and there is no observed failure or unmet precondition justifying structural, prompt, or timeout changes."
+}

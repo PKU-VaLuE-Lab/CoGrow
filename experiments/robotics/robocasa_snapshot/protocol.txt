@@ -1,0 +1,54 @@
+RoboCasa 1.0.1 lightweight state-based RL transfer
+
+Tasks: CloseDrawer and OpenDrawer, native PandaOmron / OSC_POSE with all 12
+action dimensions retained. One predeclared kitchen layout/style (1,1), native
+objaverse-only object registry (including task distractors), no generative
+textures, native hard resets and native success predicates; registry horizons (450 and
+750 control steps). No cameras, demonstrations, pretrained policies or scripted
+actions. The installed sources and runtime versions are recorded separately.
+This is a fixed-scene privileged-state task subset, not the official visual
+RoboCasa365 leaderboard or a multi-scene generalization result.
+
+All methods receive identical proprioception, drawer/handle/joint measurements
+and reach/grasp/goal features. The original task reward is sparse success.
+BEAT starts with one native_goal leaf: native weight 1, reach/goal potential
+weights 0.5 each, grasp and phase bonus zero, shaping scale 1. This common
+geometry prior is designed before training, not learned online. It specifies
+no ordered phase curriculum. Fixed PPO and SAC receive exactly this same fixed
+prior; sparse PPO receives only native task reward. All task success reports
+use the unmodified native predicate, never potential or phase completion.
+
+Methods: online BEAT, PPO + fixed prior, PPO native sparse, SAC + fixed prior.
+Seeds 0,1,2; 524288 training interactions each. Each trainer owns
+2 training simulators and one evaluation simulator; at most
+3 trainers / 9 simulators. CPU only,
+one BLAS/Torch thread per process. PPO arms share seed/initialization/128-wide
+three-head capacity, n_steps=256 per environment, batch=256, epochs=4,
+lr=2e-4, gamma=.99, GAE=.8, entropy=.01, clip=.2. SAC uses 128x128,
+lr=3e-4, gamma=.99, replay=100000, learning_starts=10000, batch=256,
+train_freq=1 and gradient_steps=-1 (one update per new transition).
+
+Online planner: Luna max, asynchronous, first review at budget/16, maximum
+12 calls, minimum interval 3.75% of budget measured from application, last call
+start at 87.5% of budget. It sees only current-run training/development and
+original task facts/source. It can revise bounded potential/phase rewards,
+split/merge at most three sequential heads, adjust declared learning controls
+and request fresh-reset training focus. No simulator-entry replay is enabled:
+full RoboCasa fixture/controller snapshot replay has not been validated.
+Focus graduates after >=8 training episodes with >=.3 completion or budget/8.
+This differs from Craftax's conditional-development graduation and replay.
+
+Final Craftax evaluation principles are retained: three independent seeds,
+fixed fresh-reset stochastic development cohorts, best raw development success
+with earliest tie selection, saved matching policy/curriculum/config, and fresh
+held-out final episodes without test feedback. Development: 32 episodes every
+32768 training interactions, seed base70000000+10000*training_seed. Final: 256
+episodes per seed, base120000000+10000*training_seed. Evaluation interactions
+are additional and recorded separately. No return-best or test-based selection.
+Training budget/network size/task interface are lightweight adaptations, not
+the full Craftax hyperparameters or discrete-action baseline implementations.
+
+Curves: matched measured frames across all three seeds, mean +/- sample SD.
+No interpolation or substitution of missing seeds. Final success tables require
+all three seeds. PNG/PDF and CSV/LaTeX reports regenerate as jobs finish.
+No SOTA or online-control advantage is assumed before seeing these comparisons.

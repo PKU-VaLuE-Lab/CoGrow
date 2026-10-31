@@ -1,0 +1,193 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "lead_combat8_mixed_r2",
+  "max_steps": 4200,
+  "phases": [
+    {
+      "name": "inspect_string_chest",
+      "kind": "inspect_chest",
+      "item": "string",
+      "count": 4,
+      "prompt": "inspect the nearby chest for string",
+      "timeout_steps": 200
+    },
+    {
+      "name": "cut_cobwebs_for_string",
+      "kind": "mine",
+      "item": "string",
+      "count": 4,
+      "prompt": "cut down cobwebs with the sword, break cobwebs, gather the dropped string",
+      "timeout_steps": 1600
+    },
+    {
+      "name": "kill_spiders_for_string",
+      "kind": "mine",
+      "item": "string",
+      "count": 4,
+      "prompt": "kill spiders, attack and fight spiders, collect their dropped string",
+      "timeout_steps": 2100
+    },
+    {
+      "name": "craft_lead_with_held_slime",
+      "kind": "craft",
+      "item": "lead",
+      "count": 1,
+      "prompt": "craft a lead",
+      "timeout_steps": 500
+    },
+    {
+      "name": "collect_slime_block",
+      "kind": "mine",
+      "item": "slime_block",
+      "count": 1,
+      "prompt": "break the green slime block, mine the slime block, pick up the slime block",
+      "timeout_steps": 1000
+    },
+    {
+      "name": "craft_slime_balls",
+      "kind": "craft",
+      "item": "slime_ball",
+      "count": 1,
+      "prompt": "craft slime balls from the slime block",
+      "timeout_steps": 400
+    },
+    {
+      "name": "craft_lead_with_physical_slime",
+      "kind": "craft",
+      "item": "lead",
+      "count": 1,
+      "prompt": "craft a lead",
+      "timeout_steps": 500
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "lead_acquisition_sequence",
+    "name": "Acquire lead materials and craft",
+    "description": "Check the nearby chest, collect any still-missing string from the observable route, then use held or physically collected slime to craft a lead.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_string_chest_leaf",
+        "phase": "inspect_string_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "string",
+            "count": 4
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "world_string_route",
+        "name": "Observable world string source",
+        "description": "If four string were held or obtained from the chest, the selected collection leaf is skipped by its inventory target; otherwise choose cobwebs when they are in range and spiders as the mutually exclusive fallback.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "block_in_range",
+            "blocks": [
+              "cobweb"
+            ],
+            "max_distance": 16
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "cut_cobwebs_leaf",
+            "phase": "cut_cobwebs_for_string",
+            "executor": {
+              "type": "rl"
+            }
+          },
+          {
+            "type": "phase",
+            "node_id": "kill_spiders_leaf",
+            "phase": "kill_spiders_for_string",
+            "executor": {
+              "type": "rl"
+            }
+          }
+        ]
+      },
+      {
+        "type": "xor",
+        "node_id": "slime_source_route",
+        "name": "Held or physical slime",
+        "description": "Use an already-held slime ball directly; otherwise collect the nearby physical slime block and convert it through the GUI.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "slime_ball"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "craft_lead_held_slime_leaf",
+            "phase": "craft_lead_with_held_slime",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "lead",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "seqand",
+            "node_id": "physical_slime_sequence",
+            "name": "Convert physical slime and craft",
+            "description": "Collect the physical slime block, craft slime balls, then craft the lead.",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "collect_slime_block_leaf",
+                "phase": "collect_slime_block",
+                "executor": {
+                  "type": "rl"
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "craft_slime_balls_leaf",
+                "phase": "craft_slime_balls",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "slime_ball",
+                    "count": 1
+                  }
+                }
+              },
+              {
+                "type": "phase",
+                "node_id": "craft_lead_physical_slime_leaf",
+                "phase": "craft_lead_with_physical_slime",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "lead",
+                    "count": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "change_reason": "Preserve the structure because the held-string and chest-string routes succeeded quickly in 306 and 363 steps, and the observable cobweb selector correctly distinguished the two world-string routes. Strengthen only the three failing RL conditions with multiple related descriptions of the same behavior. Both cobweb episodes collected no string and instead broke dirt, both spider episodes collected no string, and both reached the slime-block routes attacked squid rather than collecting the block. The revised prompts emphasize the intended target, action, and pickup outcome without adding unsupported navigation stages. Existing timeouts are retained because the hardest spider-plus-physical-slime path already consumes the full 4200-frame nominal budget including scripts."
+}

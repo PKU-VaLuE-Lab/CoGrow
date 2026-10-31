@@ -1,0 +1,321 @@
+{
+  "schema_version": 4,
+  "spec_mode": "tree",
+  "curriculum_id": "tripwire_hook_tree8_mixed_r2",
+  "max_steps": 3800,
+  "phases": [
+    {
+      "name": "inspect_nearby_chest",
+      "kind": "inspect_chest",
+      "item": "iron_ingot",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 120
+    },
+    {
+      "name": "confirm_held_ingot",
+      "kind": "craft",
+      "item": "iron_ingot",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 120
+    },
+    {
+      "name": "convert_held_iron_block",
+      "kind": "craft",
+      "item": "iron_ingot",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 240
+    },
+    {
+      "name": "smelt_held_iron_ore",
+      "kind": "smelt",
+      "item": "iron_ingot",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 500
+    },
+    {
+      "name": "equip_pickaxe_for_iron_block",
+      "kind": "equip",
+      "item": "iron_pickaxe",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 120
+    },
+    {
+      "name": "collect_exposed_iron_block",
+      "kind": "mine",
+      "item": "iron_block",
+      "count": 1,
+      "prompt": "break the iron block, mine the iron block, collect the iron block",
+      "timeout_steps": 1200
+    },
+    {
+      "name": "convert_collected_iron_block",
+      "kind": "craft",
+      "item": "iron_ingot",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 240
+    },
+    {
+      "name": "equip_axe_for_oak",
+      "kind": "equip",
+      "item": "iron_axe",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 120
+    },
+    {
+      "name": "collect_oak_log",
+      "kind": "mine",
+      "item": "oak_log",
+      "count": 1,
+      "prompt": "chop down the oak tree, break oak tree logs, gather oak wood, pick up oak logs",
+      "timeout_steps": 600
+    },
+    {
+      "name": "craft_oak_planks",
+      "kind": "craft",
+      "item": "oak_planks",
+      "count": 4,
+      "prompt": "",
+      "timeout_steps": 240
+    },
+    {
+      "name": "craft_sticks",
+      "kind": "craft",
+      "item": "stick",
+      "count": 4,
+      "prompt": "",
+      "timeout_steps": 240
+    },
+    {
+      "name": "craft_tripwire_hook",
+      "kind": "craft",
+      "item": "tripwire_hook",
+      "count": 1,
+      "prompt": "",
+      "timeout_steps": 300
+    }
+  ],
+  "tree": {
+    "type": "seqand",
+    "node_id": "tripwire_hook_sequence",
+    "name": "obtain_tripwire_hook",
+    "description": "Check the nearby chest, secure one iron ingot through the observed progress state, collect one oak log, and craft the hook.",
+    "children": [
+      {
+        "type": "phase",
+        "node_id": "inspect_chest_leaf",
+        "phase": "inspect_nearby_chest",
+        "executor": {
+          "type": "script",
+          "skill": "inspect_chest",
+          "arguments": {
+            "item": "iron_ingot",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "xor",
+        "node_id": "held_ingot_branch",
+        "name": "check_for_ingot",
+        "description": "Skip iron acquisition when the chest or starting inventory already supplied an ingot.",
+        "selector": {
+          "type": "minestudio_condition",
+          "condition": {
+            "type": "inventory_count_at_least",
+            "items": [
+              "iron_ingot"
+            ],
+            "count": 1
+          }
+        },
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "confirm_ingot_leaf",
+            "phase": "confirm_held_ingot",
+            "executor": {
+              "type": "script",
+              "skill": "craft",
+              "arguments": {
+                "item": "iron_ingot",
+                "count": 1
+              }
+            }
+          },
+          {
+            "type": "xor",
+            "node_id": "held_block_branch",
+            "name": "check_for_held_iron_block",
+            "description": "Convert an inventory iron block when present; otherwise inspect the remaining ore and exposed-block routes.",
+            "selector": {
+              "type": "minestudio_condition",
+              "condition": {
+                "type": "inventory_count_at_least",
+                "items": [
+                  "iron_block"
+                ],
+                "count": 1
+              }
+            },
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "convert_held_block_leaf",
+                "phase": "convert_held_iron_block",
+                "executor": {
+                  "type": "script",
+                  "skill": "craft",
+                  "arguments": {
+                    "item": "iron_ingot",
+                    "count": 1
+                  }
+                }
+              },
+              {
+                "type": "xor",
+                "node_id": "held_ore_branch",
+                "name": "check_for_held_iron_ore",
+                "description": "Smelt held ore with the supplied fuel, or mine the exposed iron block when no iron item is held.",
+                "selector": {
+                  "type": "minestudio_condition",
+                  "condition": {
+                    "type": "inventory_count_at_least",
+                    "items": [
+                      "iron_ore"
+                    ],
+                    "count": 1
+                  }
+                },
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "smelt_ore_leaf",
+                    "phase": "smelt_held_iron_ore",
+                    "executor": {
+                      "type": "script",
+                      "skill": "smelt",
+                      "arguments": {
+                        "item": "iron_ingot",
+                        "count": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "seqand",
+                    "node_id": "exposed_iron_sequence",
+                    "name": "mine_exposed_iron",
+                    "description": "Equip the persistent hotbar pickaxe, collect the exposed iron block, and convert it to ingots.",
+                    "children": [
+                      {
+                        "type": "phase",
+                        "node_id": "equip_pickaxe_leaf",
+                        "phase": "equip_pickaxe_for_iron_block",
+                        "executor": {
+                          "type": "script",
+                          "skill": "equip",
+                          "arguments": {
+                            "item": "iron_pickaxe",
+                            "count": 1
+                          }
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "mine_exposed_block_leaf",
+                        "phase": "collect_exposed_iron_block",
+                        "executor": {
+                          "type": "rl"
+                        }
+                      },
+                      {
+                        "type": "phase",
+                        "node_id": "convert_collected_block_leaf",
+                        "phase": "convert_collected_iron_block",
+                        "executor": {
+                          "type": "script",
+                          "skill": "craft",
+                          "arguments": {
+                            "item": "iron_ingot",
+                            "count": 1
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "phase",
+        "node_id": "equip_axe_leaf",
+        "phase": "equip_axe_for_oak",
+        "executor": {
+          "type": "script",
+          "skill": "equip",
+          "arguments": {
+            "item": "iron_axe",
+            "count": 1
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "collect_log_leaf",
+        "phase": "collect_oak_log",
+        "executor": {
+          "type": "rl"
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_planks_leaf",
+        "phase": "craft_oak_planks",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "oak_planks",
+            "count": 4
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_sticks_leaf",
+        "phase": "craft_sticks",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "stick",
+            "count": 4
+          }
+        }
+      },
+      {
+        "type": "phase",
+        "node_id": "craft_hook_leaf",
+        "phase": "craft_tripwire_hook",
+        "executor": {
+          "type": "script",
+          "skill": "craft",
+          "arguments": {
+            "item": "tripwire_hook",
+            "count": 1
+          }
+        }
+      }
+    ]
+  },
+  "change_reason": "Preserve the iron routing and all GUI leaves: ingot, held-block, ore-smelting, and exposed-block acquisition all completed correctly, and crafting four planks then four sticks consistently preserved enough planks for the hook. Revise only the failing oak leaf. All five failures exhausted the horizon there, and four collected spruce logs despite the prior block-oriented oak wording. Use a more natural MineCLIP description centered repeatedly on an oak tree and oak logs. Reduce its attempt timeout from 850 to 600 so the controller receives more fresh samples within 3800 frames; observed successful oak acquisitions took 449 frames initially or only 97 and 21 frames after retries, so this retains demonstrated successful durations while increasing recovery opportunities."
+}

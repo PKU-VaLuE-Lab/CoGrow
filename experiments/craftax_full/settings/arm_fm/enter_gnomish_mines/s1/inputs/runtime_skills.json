@@ -1,0 +1,131 @@
+{
+  "skills": [
+    {
+      "name": "prepare_stone_sword",
+      "reward": {
+        "achievements": [
+          "COLLECT_WOOD",
+          "MAKE_WOOD_PICKAXE",
+          "COLLECT_STONE",
+          "MAKE_STONE_SWORD"
+        ],
+        "dense_blocks": [
+          "TREE",
+          "CRAFTING_TABLE",
+          "STONE"
+        ],
+        "dense_items": [],
+        "progress": {
+          "field": "sword",
+          "target": 2,
+          "type": "tool"
+        }
+      },
+      "success_condition": {
+        "tier": 2,
+        "tool": "sword",
+        "type": "tool_tier_at_least"
+      }
+    },
+    {
+      "name": "enter_first_dungeon",
+      "reward": {
+        "achievements": [
+          "ENTER_DUNGEON"
+        ],
+        "dense_blocks": [],
+        "dense_items": [
+          "LADDER_DOWN"
+        ],
+        "progress": {
+          "target": 1,
+          "type": "player_level"
+        }
+      },
+      "success_condition": {
+        "level": 1,
+        "type": "player_level_equals"
+      }
+    },
+    {
+      "name": "clear_first_dungeon",
+      "reward": {
+        "achievements": [
+          "DEFEAT_ORC_SOLIDER",
+          "DEFEAT_ORC_MAGE"
+        ],
+        "dense_blocks": [],
+        "dense_items": [],
+        "progress": {
+          "target": 8,
+          "type": "current_level_kills"
+        }
+      },
+      "success_condition": {
+        "conditions": [
+          {
+            "level": 1,
+            "type": "player_level_equals"
+          },
+          {
+            "kills": 8,
+            "type": "current_level_kills_at_least"
+          }
+        ],
+        "type": "all"
+      }
+    },
+    {
+      "name": "reach_unlocked_mines_ladder",
+      "reward": {
+        "achievements": [],
+        "dense_blocks": [],
+        "dense_items": [
+          "LADDER_DOWN"
+        ],
+        "progress": {
+          "target": 2,
+          "type": "player_level"
+        }
+      },
+      "success_condition": {
+        "conditions": [
+          {
+            "level": 1,
+            "type": "player_level_equals"
+          },
+          {
+            "type": "down_ladder_unlocked"
+          },
+          {
+            "distance": 0,
+            "type": "down_ladder_within"
+          }
+        ],
+        "type": "all"
+      }
+    },
+    {
+      "name": "enter_gnomish_mines",
+      "reward": {
+        "achievements": [
+          "ENTER_GNOMISH_MINES"
+        ],
+        "dense_blocks": [],
+        "dense_items": [
+          "LADDER_DOWN"
+        ],
+        "progress": {
+          "target": 2,
+          "type": "player_level"
+        }
+      },
+      "success_condition": {
+        "level": 2,
+        "type": "player_level_at_least"
+      }
+    }
+  ],
+  "source": "ARM-FM fixed reward-machine state chain",
+  "task": "enter_gnomish_mines"
+}

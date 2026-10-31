@@ -1,0 +1,80 @@
+{"event": "training_progress", "frames": 8192, "seconds": 25.46, "phase_frames": [8192, 0, 0]}
+{"event": "training_progress", "frames": 16384, "seconds": 50.67, "phase_frames": [16384, 0, 0]}
+{"event": "training_progress", "frames": 24576, "seconds": 76.08, "phase_frames": [24576, 0, 0]}
+{"event": "training_progress", "frames": 32768, "seconds": 101.31, "phase_frames": [32768, 0, 0]}
+{"event": "development_evaluation", "frames": 32768, "seconds": 188.56, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.0020692281842072833, "grasp": 0.0, "goal": 0.0021747182095684923}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 40960, "seconds": 214.19, "phase_frames": [40960, 0, 0]}
+{"event": "training_progress", "frames": 49152, "seconds": 238.96, "phase_frames": [49152, 0, 0]}
+{"event": "training_progress", "frames": 57344, "seconds": 264.14, "phase_frames": [57344, 0, 0]}
+{"event": "training_progress", "frames": 65536, "seconds": 289.55, "phase_frames": [65536, 0, 0]}
+{"event": "development_evaluation", "frames": 65536, "seconds": 377.63, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.0022221594816701634, "grasp": 0.0, "goal": 0.0017246820162152429}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 73728, "seconds": 403.48, "phase_frames": [73728, 0, 0]}
+{"event": "training_progress", "frames": 81920, "seconds": 428.7, "phase_frames": [81920, 0, 0]}
+{"event": "training_progress", "frames": 90112, "seconds": 454.16, "phase_frames": [90112, 0, 0]}
+{"event": "training_progress", "frames": 98304, "seconds": 479.47, "phase_frames": [98304, 0, 0]}
+{"event": "development_evaluation", "frames": 98304, "seconds": 566.23, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.008476482823904124, "grasp": 0.0, "goal": 0.003663526274582187}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 106496, "seconds": 591.34, "phase_frames": [106496, 0, 0]}
+{"event": "training_progress", "frames": 114688, "seconds": 616.72, "phase_frames": [114688, 0, 0]}
+{"event": "training_progress", "frames": 122880, "seconds": 642.33, "phase_frames": [122880, 0, 0]}
+{"event": "training_progress", "frames": 131072, "seconds": 667.35, "phase_frames": [131072, 0, 0]}
+{"event": "development_evaluation", "frames": 131072, "seconds": 754.8, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.009660159593868135, "grasp": 0.0, "goal": 0.0018449706635913605}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 139264, "seconds": 780.45, "phase_frames": [139264, 0, 0]}
+{"event": "training_progress", "frames": 147456, "seconds": 806.34, "phase_frames": [147456, 0, 0]}
+{"event": "training_progress", "frames": 155648, "seconds": 831.41, "phase_frames": [155648, 0, 0]}
+{"event": "training_progress", "frames": 163840, "seconds": 856.6, "phase_frames": [163840, 0, 0]}
+{"event": "development_evaluation", "frames": 163840, "seconds": 943.6, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.009450286804601768, "grasp": 0.0, "goal": 0.0006393978293454986}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 172032, "seconds": 969.22, "phase_frames": [172032, 0, 0]}
+{"event": "training_progress", "frames": 180224, "seconds": 995.28, "phase_frames": [180224, 0, 0]}
+{"event": "training_progress", "frames": 188416, "seconds": 1020.35, "phase_frames": [188416, 0, 0]}
+{"event": "training_progress", "frames": 196608, "seconds": 1046.05, "phase_frames": [196608, 0, 0]}
+{"event": "development_evaluation", "frames": 196608, "seconds": 1133.91, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.013790923600825835, "grasp": 0.0, "goal": 0.0038092288375974745}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 204800, "seconds": 1159.84, "phase_frames": [204800, 0, 0]}
+{"event": "training_progress", "frames": 212992, "seconds": 1185.25, "phase_frames": [212992, 0, 0]}
+{"event": "training_progress", "frames": 221184, "seconds": 1211.01, "phase_frames": [221184, 0, 0]}
+{"event": "training_progress", "frames": 229376, "seconds": 1236.8, "phase_frames": [229376, 0, 0]}
+{"event": "development_evaluation", "frames": 229376, "seconds": 1324.44, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.028264839598224494, "grasp": 0.0, "goal": 0.004870627674205279}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 237568, "seconds": 1350.99, "phase_frames": [237568, 0, 0]}
+{"event": "training_progress", "frames": 245760, "seconds": 1375.94, "phase_frames": [245760, 0, 0]}
+{"event": "training_progress", "frames": 253952, "seconds": 1401.98, "phase_frames": [253952, 0, 0]}
+{"event": "training_progress", "frames": 262144, "seconds": 1427.13, "phase_frames": [262144, 0, 0]}
+{"event": "development_evaluation", "frames": 262144, "seconds": 1514.58, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.02147565260558118, "grasp": 0.0, "goal": 0.004491770538908032}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 270336, "seconds": 1539.96, "phase_frames": [270336, 0, 0]}
+{"event": "training_progress", "frames": 278528, "seconds": 1565.58, "phase_frames": [278528, 0, 0]}
+{"event": "training_progress", "frames": 286720, "seconds": 1591.15, "phase_frames": [286720, 0, 0]}
+{"event": "training_progress", "frames": 294912, "seconds": 1616.99, "phase_frames": [294912, 0, 0]}
+{"event": "development_evaluation", "frames": 294912, "seconds": 1704.36, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.010400822022913621, "grasp": 0.00010416666666666667, "goal": 0.0018377420616123641}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 303104, "seconds": 1730.24, "phase_frames": [303104, 0, 0]}
+{"event": "training_progress", "frames": 311296, "seconds": 1755.54, "phase_frames": [311296, 0, 0]}
+{"event": "training_progress", "frames": 319488, "seconds": 1782.0, "phase_frames": [319488, 0, 0]}
+{"event": "training_progress", "frames": 327680, "seconds": 1807.71, "phase_frames": [327680, 0, 0]}
+{"event": "development_evaluation", "frames": 327680, "seconds": 1894.7, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.008093304748066413, "grasp": 0.0, "goal": 0.0020757483050966373}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 335872, "seconds": 1920.01, "phase_frames": [335872, 0, 0]}
+{"event": "training_progress", "frames": 344064, "seconds": 1945.47, "phase_frames": [344064, 0, 0]}
+{"event": "training_progress", "frames": 352256, "seconds": 1970.2, "phase_frames": [352256, 0, 0]}
+{"event": "training_progress", "frames": 360448, "seconds": 1995.17, "phase_frames": [360448, 0, 0]}
+{"event": "development_evaluation", "frames": 360448, "seconds": 2082.46, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.003121844754046654, "grasp": 0.0, "goal": 0.002268819156438579}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 368640, "seconds": 2107.61, "phase_frames": [368640, 0, 0]}
+{"event": "training_progress", "frames": 376832, "seconds": 2132.37, "phase_frames": [376832, 0, 0]}
+{"event": "training_progress", "frames": 385024, "seconds": 2157.49, "phase_frames": [385024, 0, 0]}
+{"event": "training_progress", "frames": 393216, "seconds": 2182.46, "phase_frames": [393216, 0, 0]}
+{"event": "development_evaluation", "frames": 393216, "seconds": 2269.15, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.0023035320180061695, "grasp": 0.0, "goal": 1.4583882264273952e-06}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 401408, "seconds": 2294.8, "phase_frames": [401408, 0, 0]}
+{"event": "training_progress", "frames": 409600, "seconds": 2320.03, "phase_frames": [409600, 0, 0]}
+{"event": "training_progress", "frames": 417792, "seconds": 2345.28, "phase_frames": [417792, 0, 0]}
+{"event": "training_progress", "frames": 425984, "seconds": 2369.81, "phase_frames": [425984, 0, 0]}
+{"event": "development_evaluation", "frames": 425984, "seconds": 2454.59, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.002170961741991199, "grasp": 0.0, "goal": 0.002686433372291893}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 434176, "seconds": 2478.77, "phase_frames": [434176, 0, 0]}
+{"event": "training_progress", "frames": 442368, "seconds": 2503.15, "phase_frames": [442368, 0, 0]}
+{"event": "training_progress", "frames": 450560, "seconds": 2528.04, "phase_frames": [450560, 0, 0]}
+{"event": "training_progress", "frames": 458752, "seconds": 2553.25, "phase_frames": [458752, 0, 0]}
+{"event": "development_evaluation", "frames": 458752, "seconds": 2638.59, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.003233818570309523, "grasp": 0.0, "goal": 0.0014303322507121241}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 466944, "seconds": 2662.38, "phase_frames": [466944, 0, 0]}
+{"event": "training_progress", "frames": 475136, "seconds": 2686.5, "phase_frames": [475136, 0, 0]}
+{"event": "training_progress", "frames": 483328, "seconds": 2710.48, "phase_frames": [483328, 0, 0]}
+{"event": "training_progress", "frames": 491520, "seconds": 2734.34, "phase_frames": [491520, 0, 0]}
+{"event": "development_evaluation", "frames": 491520, "seconds": 2821.17, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.0038888481654941126, "grasp": 0.0, "goal": 0.0030016169805265162}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "training_progress", "frames": 499712, "seconds": 2845.06, "phase_frames": [499712, 0, 0]}
+{"event": "training_progress", "frames": 507904, "seconds": 2868.89, "phase_frames": [507904, 0, 0]}
+{"event": "training_progress", "frames": 516096, "seconds": 2892.68, "phase_frames": [516096, 0, 0]}
+{"event": "development_evaluation", "frames": 524288, "seconds": 3001.72, "episodes": 32, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [9600, 0, 0], "mean_metrics": {"reach": 0.0029641865242899137, "grasp": 0.0, "goal": 0.0014164916252231397}, "environment_steps": 9600, "seed_start": 70010000, "revision": 0}
+{"event": "final_test", "frames": 524288, "seconds": 3690.45, "episodes": 256, "successes": 0, "success_rate": 0.0, "mean_episode_length": 300.0, "phase_frames": [76800, 0, 0], "mean_metrics": {"reach": 0.002335868339689532, "grasp": 0.0, "goal": 0.00396958491819846}, "environment_steps": 76800, "seed_start": 120010000, "selected_frame": 32768, "selected_development_success": 0.0, "selection": "max raw development success; earliest on ties"}

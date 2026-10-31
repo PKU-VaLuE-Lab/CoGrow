@@ -1,0 +1,192 @@
+rl:
+  algorithm:
+    name: ppo
+    arguments:
+      --ppo-epochs: 1
+      --ppo-gradient-accumulation-steps: 16
+      --ppo-post-update-prefix-diagnostic: true
+      --ppo-post-update-prefix-roots: 32
+      --ppo-detach-value-backbone: true
+      --ppo-mini-batch-size: 5120
+      --ppo-micro-batch-size: 128
+      --ppo-target-chunk-size: 0
+      --ppo-clip-ratio: 0.2
+      --ppo-gamma: 0.999
+      --ppo-gae-lambda: 0.95
+      --value-loss-coef: 0.5
+      --value-clip-ratio: 0.2
+      --kl-coef: 0.0
+      --kl-coef-decay: 1.0
+      --pretrained-kl-coef: 0.2
+      --pretrained-kl-direction: reference_current
+      --pretrained-kl-coef-decay: 0.9995
+      --pretrained-kl-device: cuda:7
+      --entropy-coef: 0.0
+      --no-ppo-advantage-norm: true
+
+  trainer:
+    name: subprocess
+    module: self_evolution.components.rl.backends.minestudio.training.vpt_actor_rl
+    arguments:
+      --policy-train-scope: full_vpt
+      --checkpoint: ../../../assets/models/initial_zero_critic_quantity.pt
+      --task-head-count: 1
+      --task-head-rank: 16
+      --task-head-target-count-dim: 4
+      --independent-phase-heads: false
+      --fresh-stream-speed-mode: true
+      --multitask-manifest: self_evolution/components/rl/backends/minestudio/benchmarks/jarvis1/table2_public_reconstruction_191.json
+      --persistent-env-lanes: true
+      --fresh-speed-phase-timeout-cap: 3000
+      --rl-subgoal-retry-steps: 600
+      --retry-rl-phase-until-episode-end: true
+      --retry-script-phase-until-episode-end: true
+      --minimum-episodes-per-update: 256
+      --model-checkpoint-interval-updates: 1
+      --repo-root: .
+      --multitask-codex-enabled: false
+      --multitask-codex-max-calls: 2
+      --multitask-codex-model: gpt-5.6-sol
+      --multitask-codex-reasoning-effort: high
+      --multitask-codex-proxy: http://127.0.0.1:17891
+      --multitask-codex-timeout-seconds: 1800
+      --num-seeds: 32
+      --group-size: 1
+      --max-steps: 3000
+      --vpt-lr: 2.0e-6
+      --task-head-lr: 2.0e-6
+      --critic-lr: 2.0e-5
+      --vpt-weight-decay: 0.04
+      --override-optimizer-hparams: false
+      --tbptt-t: 128
+      --tbptt-b: 1
+      --tbptt-optimizer-b: 40
+      --tbptt-loss-normalization: context
+      --grad-clip: 5.0
+      --max-blocks-per-stage: 1
+      --start-state-pool-size: 0
+      --reserve-cuda-memory-gb-per-gpu: auto
+      --reserve-cuda-memory-worker-gb: 1.0
+      --reserve-cuda-memory-train-gb: 2.0
+      --reserve-cuda-memory-reference-gb: 2.0
+      --train-device: cuda:0
+      --local-cache-dir: ../../../runs/minecraft_october/cache/training
+      --mp-start-method: spawn
+
+  rollout_worker:
+    name: subprocess
+    evaluation_module: self_evolution.components.rl.backends.minestudio.evaluation.evaluate
+    worker_capacity: 32
+    training:
+      --num-workers: 32
+      --no-request-voxels: true
+      --demo-video-prob: 0.0
+      --demo-video-frame-interval: 1
+      --demo-video-fps: 10
+      --phase-signal-request-interval: 0
+      --deterministic-rollout: false
+      --demo-video-max-frames: 0
+      --rollout-device: auto
+      --rollout-vpt-actor-count: 6
+      --rollout-vpt-actor-devices: cuda:1,cuda:2,cuda:3,cuda:4,cuda:5,cuda:6
+      --rollout-vpt-actor-batch-size: 8
+      --rollout-vpt-actor-max-wait-seconds: 0.01
+      --rollout-vpt-actor-start-timeout-seconds: 240
+    evaluation:
+      --multitask-manifest: self_evolution/components/rl/backends/minestudio/benchmarks/jarvis1/table2_public_reconstruction_191.json
+      --persistent-env-lanes: true
+      --deterministic: false
+      --request-voxels: false
+      --phase-signal-request-interval: 0
+      --phase-switch-source: environment
+      --phase-value-threshold: 0.75
+      --phase-value-consecutive-steps: 3
+      --phase-value-min-steps: 3
+      --rl-subgoal-retry-steps: 600
+      --retry-rl-phase-until-episode-end: true
+      --retry-script-phase-until-episode-end: true
+      --no-save-episode-artifacts: true
+      --save-video: false
+      --video-frame-interval: 1
+      --video-fps: 10
+      --video-max-frames: 0
+      --rollout-device: cuda:1
+      --rollout-vpt-actor-count: 6
+      --rollout-vpt-actor-devices: cuda:1,cuda:2,cuda:3,cuda:4,cuda:5,cuda:6
+      --rollout-vpt-actor-batch-size: 8
+      --rollout-vpt-actor-max-wait-seconds: 0.01
+      --rollout-vpt-actor-start-timeout-seconds: 300
+      --local-cache-dir: ../../../runs/minecraft_october/cache/evaluation
+      --mp-start-method: spawn
+
+environment:
+  name: minestudio
+  profiles:
+    minestudio:
+      arguments:
+        --worker-start-stagger-seconds: 0.5
+        --voxel-range: [-7, 7, -7, 7, -7, 7]
+        --voxel-feature-interval: 1
+        --voxel-feature-cache-ttl: 30
+        --malmo-port-base: 28000
+        --malmo-port-pool-size: 2048
+        --simulator-jar: ../../../assets/minecraft_runtime/engine/build/libs/mcprec-6.13.jar
+        --torch-threads: 1
+      options: {}
+
+task:
+  name: dynamic_phase
+  root_evaluation:
+    unbenchmarked:
+      task_count: 0
+      min_task_success_rate: 0.0
+    benchmark_profiles:
+      jarvis1_table2_public_reconstruction_191:
+        task_count: 191
+        min_task_success_rate: 0.0
+
+spec_modes:
+  implementations:
+    chain: self_evolution.components.spec_modes.chain
+    tree: self_evolution.components.spec_modes.tree
+
+validation:
+  phase:
+    episodes_per_stratum: 1
+  diagnostic:
+    episodes: 0
+  repeat:
+    episodes: 0
+  root:
+    episodes: 32
+    resume_existing: true
+
+self_evolution:
+  max_rounds: 1
+  phase_switch_block_size: 5
+  plateau_patience: 30
+  training_environment_step_budget: 3840000
+  training_update_budget: 5
+
+policy:
+  backend: steve1
+  vpt_model_path: ""
+  vpt_weights_path: ""
+  steve1_model_path: ../../../assets/models/steve1
+
+codex:
+  model: null
+  reasoning_effort: high
+  foreign_proxy: "http://127.0.0.1:17891"
+  timeout_seconds: 1800
+  allow_continue_training: true
+  allow_spec_revision: false
+  soft_training_step_budget: 3840000
+
+tracking:
+  enabled: false
+  project: heuristic-agent-jarvis-table2-multitask
+  run_name: wood-dense-safe-release-accum16-batch256
+  run_id: ""
+  mode: online
+  api_key_env: SWANLAB_API_KEY
