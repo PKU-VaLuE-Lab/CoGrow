@@ -1,0 +1,328 @@
+{
+  "archive_type": "Legacy fixed-tree strong_prior reference inputs; not published scalar runtime.",
+  "source_learning_curves": {
+    "path": "runs/full_craftax_all_methods_2seed_20261016/learning_curves.csv",
+    "sha256": "1fed443e1bdcdd5d35467e0e2a94887bae2b499eefe7224225bdaba18ef76610",
+    "archive": "learning_curves.csv",
+    "archive_sha256": "d82befa4e0d1451d0f0adedcde01570f7765f1edfa78b2bc3ad90021703c7324",
+    "selected_filter": {
+      "method": "strong_prior",
+      "tasks": [
+        "collect_diamond",
+        "enter_dungeon",
+        "enter_gnomish_mines",
+        "unlock_gnomish_ladder"
+      ],
+      "seeds": [
+        0,
+        1
+      ]
+    },
+    "seed_semantics": "CSV seed index; exact scope is seeds 0 and 1 (no seed 2).",
+    "fields": [
+      "method",
+      "task",
+      "seed",
+      "frames",
+      "successes",
+      "episodes",
+      "success_percent",
+      "ewma_percent"
+    ],
+    "selected_row_count": 660,
+    "series": [
+      {
+        "task": "collect_diamond",
+        "seed": 0,
+        "csv_rows": 84,
+        "root_goal_history_rows": 84,
+        "matched_fields": [
+          "frames",
+          "successes",
+          "episodes",
+          "success_percent"
+        ],
+        "frames_first": 0,
+        "frames_last": 799997952,
+        "final_successes": 65,
+        "final_episodes": 256,
+        "test_episodes": 256,
+        "source_manifest_sha256": "93f1978b08231ea3881c1d3822f5abfbfda4a19bd3024e288d9fa11065fe071b"
+      },
+      {
+        "task": "collect_diamond",
+        "seed": 1,
+        "csv_rows": 84,
+        "root_goal_history_rows": 84,
+        "matched_fields": [
+          "frames",
+          "successes",
+          "episodes",
+          "success_percent"
+        ],
+        "frames_first": 0,
+        "frames_last": 799997952,
+        "final_successes": 67,
+        "final_episodes": 256,
+        "test_episodes": 256,
+        "source_manifest_sha256": "5ca83396f090d559ea3e85d48529bc702f8720c4f91be1e7788534c216722af9"
+      },
+      {
+        "task": "enter_dungeon",
+        "seed": 0,
+        "csv_rows": 82,
+        "root_goal_history_rows": 82,
+        "matched_fields": [
+          "frames",
+          "successes",
+          "episodes",
+          "success_percent"
+        ],
+        "frames_first": 0,
+        "frames_last": 799997952,
+        "final_successes": 196,
+        "final_episodes": 256,
+        "test_episodes": 256,
+        "source_manifest_sha256": "23bc4ba5102e8802d532778c05cc5b2ddbd2ff48773d22ae7709e9b516bc4391"
+      },
+      {
+        "task": "enter_dungeon",
+        "seed": 1,
+        "csv_rows": 82,
+        "root_goal_history_rows": 82,
+        "matched_fields": [
+          "frames",
+          "successes",
+          "episodes",
+          "success_percent"
+        ],
+        "frames_first": 0,
+        "frames_last": 799997952,
+        "final_successes": 188,
+        "final_episodes": 256,
+        "test_episodes": 256,
+        "source_manifest_sha256": "9dd3c78a3d01002473a966f48fc417835c6330bfb28649a386ab2ad8c155da59"
+      },
+      {
+        "task": "enter_gnomish_mines",
+        "seed": 0,
+        "csv_rows": 82,
+        "root_goal_history_rows": 82,
+        "matched_fields": [
+          "frames",
+          "successes",
+          "episodes",
+          "success_percent"
+        ],
+        "frames_first": 0,
+        "frames_last": 799997952,
+        "final_successes": 1,
+        "final_episodes": 256,
+        "test_episodes": 256,
+        "source_manifest_sha256": "f173647936c0f99fda604bc1cc52a6908f892e10157565c88499cea5d55fa8ba"
+      },
+      {
+        "task": "enter_gnomish_mines",
+        "seed": 1,
+        "csv_rows": 82,
+        "root_goal_history_rows": 82,
+        "matched_fields": [
+          "frames",
+          "successes",
+          "episodes",
+          "success_percent"
+        ],
+        "frames_first": 0,
+        "frames_last": 799997952,
+        "final_successes": 0,
+        "final_episodes": 256,
+        "test_episodes": 256,
+        "source_manifest_sha256": "020544f95dc772cc1655b192b00b5182192bfd95557f40e96ee55e49da960a59"
+      },
+      {
+        "task": "unlock_gnomish_ladder",
+        "seed": 0,
+        "csv_rows": 82,
+        "root_goal_history_rows": 82,
+        "matched_fields": [
+          "frames",
+          "successes",
+          "episodes",
+          "success_percent"
+        ],
+        "frames_first": 0,
+        "frames_last": 799997952,
+        "final_successes": 12,
+        "final_episodes": 256,
+        "test_episodes": 256,
+        "source_manifest_sha256": "3e8fa484b474757a79d227e0544a5d78fda4616ee0626604422fc2e775a3f049"
+      },
+      {
+        "task": "unlock_gnomish_ladder",
+        "seed": 1,
+        "csv_rows": 82,
+        "root_goal_history_rows": 82,
+        "matched_fields": [
+          "frames",
+          "successes",
+          "episodes",
+          "success_percent"
+        ],
+        "frames_first": 0,
+        "frames_last": 799997952,
+        "final_successes": 3,
+        "final_episodes": 256,
+        "test_episodes": 256,
+        "source_manifest_sha256": "fbd444b213da243d96716e2bd6640b7297d6050666265c4d778ae70aec6fb1ac"
+      }
+    ]
+  },
+  "copied_inputs": [
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/collect_diamond/s0/config.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/collect_diamond/s0/config.json",
+      "bytes": 1369,
+      "source_sha256": "cb6c17616be43bfd13f1c843fea7264436fc6f20a81dec7c8f0effb0baf23711",
+      "archive_sha256": "cb6c17616be43bfd13f1c843fea7264436fc6f20a81dec7c8f0effb0baf23711"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/collect_diamond/s0/test.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/collect_diamond/s0/test.json",
+      "bytes": 279,
+      "source_sha256": "0a505cbb88df4ae10730fe84e6bc56a0f4f596457241b12ea1a96e05875a8d62",
+      "archive_sha256": "0a505cbb88df4ae10730fe84e6bc56a0f4f596457241b12ea1a96e05875a8d62"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/collect_diamond/s1/config.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/collect_diamond/s1/config.json",
+      "bytes": 1369,
+      "source_sha256": "f03d0eb18b831548d632acb2424f5b450cf6357552147f1b247bd25ee2c731b8",
+      "archive_sha256": "f03d0eb18b831548d632acb2424f5b450cf6357552147f1b247bd25ee2c731b8"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/collect_diamond/s1/test.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/collect_diamond/s1/test.json",
+      "bytes": 280,
+      "source_sha256": "5c2e1c4640dd7b0c22719da3ab7d3def89998d9533d080aadb2d21967856c6ff",
+      "archive_sha256": "5c2e1c4640dd7b0c22719da3ab7d3def89998d9533d080aadb2d21967856c6ff"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_dungeon/s0/config.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_dungeon/s0/config.json",
+      "bytes": 1368,
+      "source_sha256": "204a5c45f3712f664f58ee668564d4c56c55e64b9ecc43076fe8a1febddb4715",
+      "archive_sha256": "204a5c45f3712f664f58ee668564d4c56c55e64b9ecc43076fe8a1febddb4715"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_dungeon/s0/test.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_dungeon/s0/test.json",
+      "bytes": 279,
+      "source_sha256": "8b973495536114542cf6a788ae833799ab36814304e2971a7856c32138bd5ac3",
+      "archive_sha256": "8b973495536114542cf6a788ae833799ab36814304e2971a7856c32138bd5ac3"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_dungeon/s1/config.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_dungeon/s1/config.json",
+      "bytes": 1368,
+      "source_sha256": "2ebc1071053e468cbe8163c4fce081bc9a423301cf706145addfdb923da5864e",
+      "archive_sha256": "2ebc1071053e468cbe8163c4fce081bc9a423301cf706145addfdb923da5864e"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_dungeon/s1/test.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_dungeon/s1/test.json",
+      "bytes": 280,
+      "source_sha256": "ed4111bc3856b37ec0845713011f6036db61129444d1029668b450e7e27e25af",
+      "archive_sha256": "ed4111bc3856b37ec0845713011f6036db61129444d1029668b450e7e27e25af"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_gnomish_mines/s0/config.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_gnomish_mines/s0/config.json",
+      "bytes": 1368,
+      "source_sha256": "204a5c45f3712f664f58ee668564d4c56c55e64b9ecc43076fe8a1febddb4715",
+      "archive_sha256": "204a5c45f3712f664f58ee668564d4c56c55e64b9ecc43076fe8a1febddb4715"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_gnomish_mines/s0/test.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_gnomish_mines/s0/test.json",
+      "bytes": 276,
+      "source_sha256": "88b113d37e90a2f6eb97faa526cf9cd3489c8a13e70edeedd510db3de4948017",
+      "archive_sha256": "88b113d37e90a2f6eb97faa526cf9cd3489c8a13e70edeedd510db3de4948017"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_gnomish_mines/s1/config.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_gnomish_mines/s1/config.json",
+      "bytes": 1368,
+      "source_sha256": "2ebc1071053e468cbe8163c4fce081bc9a423301cf706145addfdb923da5864e",
+      "archive_sha256": "2ebc1071053e468cbe8163c4fce081bc9a423301cf706145addfdb923da5864e"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_gnomish_mines/s1/test.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_gnomish_mines/s1/test.json",
+      "bytes": 283,
+      "source_sha256": "86f2f67dcd2b3ec16996ebea94af9b39797086b2c3c35e7e05f41b544ef4d581",
+      "archive_sha256": "86f2f67dcd2b3ec16996ebea94af9b39797086b2c3c35e7e05f41b544ef4d581"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/unlock_gnomish_ladder/s0/config.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/unlock_gnomish_ladder/s0/config.json",
+      "bytes": 1368,
+      "source_sha256": "204a5c45f3712f664f58ee668564d4c56c55e64b9ecc43076fe8a1febddb4715",
+      "archive_sha256": "204a5c45f3712f664f58ee668564d4c56c55e64b9ecc43076fe8a1febddb4715"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/unlock_gnomish_ladder/s0/test.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/unlock_gnomish_ladder/s0/test.json",
+      "bytes": 283,
+      "source_sha256": "84ccdd59129eba106ee1bfdcd388a1cd226139aefedf03dd6ee3c8d932e7ea01",
+      "archive_sha256": "84ccdd59129eba106ee1bfdcd388a1cd226139aefedf03dd6ee3c8d932e7ea01"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/unlock_gnomish_ladder/s1/config.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/unlock_gnomish_ladder/s1/config.json",
+      "bytes": 1368,
+      "source_sha256": "2ebc1071053e468cbe8163c4fce081bc9a423301cf706145addfdb923da5864e",
+      "archive_sha256": "2ebc1071053e468cbe8163c4fce081bc9a423301cf706145addfdb923da5864e"
+    },
+    {
+      "source": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/unlock_gnomish_ladder/s1/test.json",
+      "archive": "runs/full_craftax_all_methods_2seed_20261016/strong_prior/unlock_gnomish_ladder/s1/test.json",
+      "bytes": 285,
+      "source_sha256": "dab6bee40fb98cc93393d58cf0acf7fdb0fa9fd4b4393f79e1d6c5e4b2fd7845",
+      "archive_sha256": "dab6bee40fb98cc93393d58cf0acf7fdb0fa9fd4b4393f79e1d6c5e4b2fd7845"
+    },
+    {
+      "source": "assets/craftax/strong_prior/collect_diamond.json",
+      "archive": "assets/craftax/strong_prior/collect_diamond.json",
+      "bytes": 5310,
+      "source_sha256": "c02874f7e67e95b802bfb98cfb54c2ed2fa13271e61ed83c0aea2bb40771f361",
+      "archive_sha256": "c02874f7e67e95b802bfb98cfb54c2ed2fa13271e61ed83c0aea2bb40771f361"
+    },
+    {
+      "source": "assets/craftax/strong_prior/enter_dungeon.json",
+      "archive": "assets/craftax/strong_prior/enter_dungeon.json",
+      "bytes": 464,
+      "source_sha256": "1fbe226844cec2069eb6526533fca485ed715000a68c97aa5860779ef45bccc4",
+      "archive_sha256": "1fbe226844cec2069eb6526533fca485ed715000a68c97aa5860779ef45bccc4"
+    },
+    {
+      "source": "assets/craftax/strong_prior/enter_gnomish_mines.json",
+      "archive": "assets/craftax/strong_prior/enter_gnomish_mines.json",
+      "bytes": 1464,
+      "source_sha256": "3a0d435c34862e07110875f3979c7699686fd04974d8debaf949a0c1e7c5190b",
+      "archive_sha256": "3a0d435c34862e07110875f3979c7699686fd04974d8debaf949a0c1e7c5190b"
+    },
+    {
+      "source": "assets/craftax/strong_prior/unlock_gnomish_ladder.json",
+      "archive": "assets/craftax/strong_prior/unlock_gnomish_ladder.json",
+      "bytes": 1589,
+      "source_sha256": "ff414e7c34b5d579d56124512ac72c66b588bf58c46b1003a30d39f3d383be79",
+      "archive_sha256": "ff414e7c34b5d579d56124512ac72c66b588bf58c46b1003a30d39f3d383be79"
+    }
+  ],
+  "notes": [
+    "Eight source config.json and test.json files are archived byte-for-byte; none contains a worlds field.",
+    "Each original test episode count is preserved at 256. test.json checkpoint paths refer to the source run tree; model weights are not included.",
+    "Four tree inputs are copied from assets/craftax/strong_prior.",
+    "Source manifests were read only for root_goal_history verification, identified here by SHA-256, and are not copied."
+  ]
+}

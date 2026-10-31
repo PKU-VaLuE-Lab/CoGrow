@@ -1,0 +1,22 @@
+{
+  "source": "Codex initial generation for enter_dungeon; shared by fixed-prior PPO and BEAT",
+  "skills": [
+    {
+      "name": "enter_dungeon",
+      "success_condition": {
+        "type": "player_level_at_least",
+        "level": 1
+      },
+      "reward": {
+        "progress": {
+          "type": "player_level"
+        },
+        "dense_blocks": [],
+        "dense_items": [
+          "LADDER_DOWN"
+        ],
+        "achievements": []
+      }
+    }
+  ]
+}

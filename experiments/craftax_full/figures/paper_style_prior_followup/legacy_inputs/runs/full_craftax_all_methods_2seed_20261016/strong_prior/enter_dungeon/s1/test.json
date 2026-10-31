@@ -1,0 +1,8 @@
+{
+  "checkpoint": "/nfs-shared-2/hekaichen/workspace/BEAT/runs/full_craftax_all_methods_2seed_20261016/strong_prior/enter_dungeon/s1/checkpoints/best.msgpack",
+  "seed": 80010000,
+  "episodes": 256,
+  "successes": 195,
+  "success_rate": 0.76171875,
+  "mean_steps": 1149.7578125
+}

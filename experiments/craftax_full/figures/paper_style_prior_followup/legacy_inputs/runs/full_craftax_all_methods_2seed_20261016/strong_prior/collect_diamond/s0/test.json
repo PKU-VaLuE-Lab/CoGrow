@@ -1,0 +1,8 @@
+{
+  "checkpoint": "/nfs-shared-2/hekaichen/workspace/BEAT/runs/full_craftax_all_methods_2seed_20261016/strong_prior/collect_diamond/s0/checkpoints/best.msgpack",
+  "seed": 80000000,
+  "episodes": 256,
+  "successes": 76,
+  "success_rate": 0.296875,
+  "mean_steps": 454.05859375
+}
