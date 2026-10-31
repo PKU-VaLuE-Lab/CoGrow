@@ -1,6 +1,12 @@
 Requested baseline and prior figure pair
 ========================================
 
+PDF delivery copies, freshly regenerated and checked against the PNGs:
+  fig3_baselines_with_PPO_and_PPO_RNN.pdf
+  fig4_prior_final.pdf
+These contain the same measurements and layouts as the canonical PDFs below;
+the explicit filenames distinguish them from earlier downloaded versions.
+
 fig3_baselines.png / .pdf
   BEAT, ARM-FM, Voyager, PPO, PQN, PPO-RNN, scalar. All four tasks use three seeds,
   including the retained SCALAR EnterDungeon result.
