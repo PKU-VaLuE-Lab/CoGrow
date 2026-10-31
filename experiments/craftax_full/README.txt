@@ -7,6 +7,8 @@ retained_800M/, and its corrected presentation figure is dated 2026-10-26.
 The earlier 2026-10-25 figure predates the corrected SCALAR Diamond result.
 
 Start here
+  figures/paper_style_clean_pair/    Requested two-figure presentation without
+                                    PPO/PPO-RNN; prior Dungeon uses legacy 2 seeds
   figures/paper_style_3seed/          Fig. 3 baselines and Fig. 4 prior comparison
                                     (PNG/PDF, three seeds, paper-style layout)
   figures/paper_style_prior_followup/ Prior comparison with three-seed PPO-RNN;
