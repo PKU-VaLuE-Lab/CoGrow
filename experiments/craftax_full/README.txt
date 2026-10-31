@@ -11,6 +11,8 @@ Start here
                                     (PNG/PDF, three seeds, paper-style layout)
   figures/paper_style_prior_followup/ Prior comparison with three-seed PPO-RNN;
                                     separate dashed historical two-seed reference
+  figures/paper_style_prior_task_specific/ Shared strong-prior label; explicitly
+                                    uses legacy two-seed prior for EnterDungeon
   figures/craftax_800M_3seeds.png       All eight methods, four task panels
   results/table_craftax_800M.tex       Final table, exact-count mean/rank
   results/final_test_summary_800M.csv  Mean and sample SD across three seeds

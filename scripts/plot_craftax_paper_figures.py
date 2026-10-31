@@ -67,7 +67,10 @@ def legacy_statistics(path):
     return rows
 
 
-def export(study: Path, output: Path, legacy_curves: Path | None = None):
+def export(study: Path, output: Path, legacy_curves: Path | None = None,
+           task_specific_prior: bool = False):
+    if task_specific_prior and legacy_curves is None:
+        raise ValueError("task-specific prior requires the historical measured curves")
     source = study / "curve_seed_counts.csv"
     with source.open(newline="") as stream:
         rows = list(csv.DictReader(stream))
@@ -80,6 +83,8 @@ def export(study: Path, output: Path, legacy_curves: Path | None = None):
             "fig4_prior_legacy_reference": (*extra[:-1],
                 ("legacy_strong_prior", "strong-prior (legacy, 2 seeds)"), ("v2", "BEAT")),
         }
+        if task_specific_prior:
+            groups = {"fig4_prior_task_specific": extra}
     grouped = defaultdict(list)
     for row in rows:
         assert 0 <= int(row["frames"]) <= 800_000_000
@@ -105,8 +110,10 @@ def export(study: Path, output: Path, legacy_curves: Path | None = None):
         plotted, omitted = [], []
         for ax, task, title, maximum, ticks in zip(axes, TASKS, TITLES, YLIMITS, YTICKS):
             for method, label in methods:
-                points = grouped[method, task]
-                expected_seeds = 2 if method == "legacy_strong_prior" else 3
+                source_method = ("legacy_strong_prior" if task_specific_prior
+                                 and method == "scalar" and task == "enter_dungeon" else method)
+                points = grouped[source_method, task]
+                expected_seeds = 2 if source_method == "legacy_strong_prior" else 3
                 seed_ids = "0;1" if expected_seeds == 2 else "0;1;2"
                 indices = np.array([i for i, row in enumerate(points) if int(row["n_seeds"]) == expected_seeds])
                 assert len(indices) >= 2, (method, task)
@@ -141,6 +148,10 @@ def export(study: Path, output: Path, legacy_curves: Path | None = None):
         fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(.527, .035),
                    ncol=len(methods), frameon=False, fontsize=9.5, handlelength=1.8,
                    handletextpad=.4, columnspacing=1.2)
+        if task_specific_prior:
+            fig.text(.527, .008,
+                     "strong-prior: EnterDungeon uses legacy fixed-tree (2 seeds); other tasks use SCALAR (3 seeds).",
+                     ha="center", va="bottom", fontsize=7.2, color="#555555")
         for extension in ("png", "pdf"):
             fig.savefig(output / f"{stem}.{extension}", dpi=300)
         plt.close(fig)
@@ -153,6 +164,14 @@ def export(study: Path, output: Path, legacy_curves: Path | None = None):
                                               for m, _ in methods},
                              omitted_partial_seed_points=omitted,
                              png=f"{stem}.png", pdf=f"{stem}.pdf")
+        if task_specific_prior:
+            del exports[stem]["seeds_by_method"]
+            exports[stem]["series_by_task"] = {
+                task: {label: dict(
+                    source_method="legacy_strong_prior" if method == "scalar" and task == "enter_dungeon" else method,
+                    seeds=[0, 1] if method == "scalar" and task == "enter_dungeon" else [0, 1, 2],
+                    color=COLORS[method], linestyle="solid")
+                    for method, label in methods} for task in TASKS}
     metadata = dict(
         generated_at=datetime.now(timezone.utc).isoformat(),
         reference_paper="BEAT.pdf", reference_pages=[8, 9],
@@ -185,6 +204,15 @@ def export(study: Path, output: Path, legacy_curves: Path | None = None):
             aggregation="20M causal EWMA per seed, then linear alignment over their common range, mean +/- sample SD.")
         metadata["method_notes"]["ppo_rnn"] = "Additional three-seed recurrent PPO comparator; architecture control, not a new prior treatment."
         metadata["method_notes"]["scalar"] = "Retained published SCALAR fixed-module adaptation, unchanged and labelled strong-prior in both prior figures."
+    if task_specific_prior:
+        metadata["legacy_reference"].update(label="strong-prior", linestyle="solid", color=COLORS["scalar"],
+                                             tasks=["enter_dungeon"])
+        metadata["method_notes"]["scalar"] = (
+            "Shared strong-prior legend label: historical fixed-tree adapter (2 seeds) for EnterDungeon; "
+            "retained SCALAR fixed modules (3 seeds) for the other three tasks. Different implementations.")
+        metadata["presentation_scope"] = (
+            "User-requested task-specific historical comparison, selected after observing results. "
+            "Not a uniform implementation or an all-three-seed ablation; original comparisons and main table unchanged.")
     (output / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
     print(json.dumps({name: {k: value[k] for k in ("png", "pdf", "plotted_points")}
                       for name, value in exports.items()}, indent=2))
@@ -196,6 +224,11 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=ROOT / "experiments/craftax_full/figures/paper_style_3seed")
     parser.add_argument("--legacy-curves", type=Path,
                         help="Export prior follow-up variants with PPO-RNN and a separately labelled two-seed historical reference")
+    parser.add_argument("--task-specific-prior", action="store_true",
+                        help="Use the legacy prior only for EnterDungeon under a shared strong-prior label, with a visible provenance note")
     args = parser.parse_args()
+    if args.task_specific_prior and args.legacy_curves is None:
+        parser.error("--task-specific-prior requires --legacy-curves")
     export(args.study.resolve(), args.output.resolve(),
-           args.legacy_curves.resolve() if args.legacy_curves is not None else None)
+           args.legacy_curves.resolve() if args.legacy_curves is not None else None,
+           args.task_specific_prior)
