@@ -26,7 +26,8 @@ def main(a):
     loaded={task:PPO.load(row['checkpoint'],device='cpu') for task,row in models.items()}
     with torch.no_grad():
         for name,model in loaded.items():
-            scale=1. if name=='TurnOnMicrowaveAfterOff' and afteroff_training_noise else a.noise_scale
+            adapted=name in ('TurnOnMicrowaveAfterOff','TurnOffMicrowaveAfterOn')
+            scale=1. if adapted and afteroff_training_noise else a.noise_scale
             model.policy.log_std.add_(np.log(scale))
     settings={task:json.loads(Path(row['settings']).read_text()) for task,row in models.items()}
     for item in settings.values():
@@ -63,7 +64,8 @@ def main(a):
                 while elapsed<horizon:
                     deterministic=a.deterministic or (a.off_deterministic and stage%2==1)
                     skill='TurnOnMicrowaveAfterOff' if stage>=2 and stage%2==0 and 'TurnOnMicrowaveAfterOff' in loaded else task
-                    if skill=='TurnOnMicrowaveAfterOff' and afteroff_training_noise:deterministic=False
+                    if stage>=3 and stage%2==1 and 'TurnOffMicrowaveAfterOn' in loaded:skill='TurnOffMicrowaveAfterOn'
+                    if skill in ('TurnOnMicrowaveAfterOff','TurnOffMicrowaveAfterOn') and afteroff_training_noise:deterministic=False
                     action,_=loaded[skill].predict(obs,deterministic=deterministic)
                     obs,_,terminated,truncated,info=view.step(action)
                     elapsed+=1

@@ -1,0 +1,56 @@
+{
+  "kind": "custom_continuous_scene_skill_transfer",
+  "method": "strong_prior",
+  "deterministic": true,
+  "off_deterministic": false,
+  "noise_scale": 1.0,
+  "required_stages": 8,
+  "horizon": 3600,
+  "afteroff_training_noise": true,
+  "episodes_completed": 2,
+  "successes": 0,
+  "mean_completed_stages": 1.0,
+  "elapsed_seconds": 213.7812506830087,
+  "episodes": [
+    {
+      "seed": 98000004,
+      "completed": 1,
+      "success": false,
+      "steps": 3600,
+      "stages": [
+        {
+          "stage": 0,
+          "task": "TurnOnMicrowave",
+          "success": true,
+          "steps": 37
+        },
+        {
+          "stage": 1,
+          "task": "TurnOffMicrowave",
+          "success": false,
+          "steps": 3563
+        }
+      ]
+    },
+    {
+      "seed": 98000005,
+      "completed": 1,
+      "success": false,
+      "steps": 3600,
+      "stages": [
+        {
+          "stage": 0,
+          "task": "TurnOnMicrowave",
+          "success": true,
+          "steps": 52
+        },
+        {
+          "stage": 1,
+          "task": "TurnOffMicrowave",
+          "success": false,
+          "steps": 3548
+        }
+      ]
+    }
+  ]
+}

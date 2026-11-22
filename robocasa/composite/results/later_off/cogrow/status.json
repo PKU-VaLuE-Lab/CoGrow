@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "method": "cogrow",
+  "environment_steps": 35363,
+  "prerequisite_steps": 27171,
+  "learning_steps": 8192,
+  "successes": 38,
+  "completed_training_episodes": 47,
+  "discarded_failed_entries": 15,
+  "prefix": "original ON, original OFF, selected ON-after-OFF",
+  "preserves_first_two_controllers": true,
+  "invalid_entry_learning_transitions": 0
+}

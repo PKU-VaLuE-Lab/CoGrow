@@ -1,0 +1,138 @@
+{
+  "kind": "custom_continuous_scene_skill_transfer",
+  "method": "strong_prior",
+  "deterministic": true,
+  "off_deterministic": false,
+  "noise_scale": 1.0,
+  "required_stages": 8,
+  "horizon": 3600,
+  "afteroff_training_noise": true,
+  "episodes_completed": 4,
+  "successes": 0,
+  "mean_completed_stages": 2.75,
+  "elapsed_seconds": 423.15384353295667,
+  "episodes": [
+    {
+      "seed": 99000028,
+      "completed": 6,
+      "success": false,
+      "steps": 3600,
+      "stages": [
+        {
+          "stage": 0,
+          "task": "TurnOnMicrowave",
+          "success": true,
+          "steps": 25
+        },
+        {
+          "stage": 1,
+          "task": "TurnOffMicrowave",
+          "success": true,
+          "steps": 44
+        },
+        {
+          "stage": 2,
+          "task": "TurnOnMicrowave",
+          "success": true,
+          "steps": 74
+        },
+        {
+          "stage": 3,
+          "task": "TurnOffMicrowave",
+          "success": true,
+          "steps": 100
+        },
+        {
+          "stage": 4,
+          "task": "TurnOnMicrowave",
+          "success": true,
+          "steps": 92
+        },
+        {
+          "stage": 5,
+          "task": "TurnOffMicrowave",
+          "success": true,
+          "steps": 487
+        },
+        {
+          "stage": 6,
+          "task": "TurnOnMicrowave",
+          "success": false,
+          "steps": 2778
+        }
+      ]
+    },
+    {
+      "seed": 99000029,
+      "completed": 2,
+      "success": false,
+      "steps": 3600,
+      "stages": [
+        {
+          "stage": 0,
+          "task": "TurnOnMicrowave",
+          "success": true,
+          "steps": 32
+        },
+        {
+          "stage": 1,
+          "task": "TurnOffMicrowave",
+          "success": true,
+          "steps": 41
+        },
+        {
+          "stage": 2,
+          "task": "TurnOnMicrowave",
+          "success": false,
+          "steps": 3527
+        }
+      ]
+    },
+    {
+      "seed": 99000030,
+      "completed": 1,
+      "success": false,
+      "steps": 3600,
+      "stages": [
+        {
+          "stage": 0,
+          "task": "TurnOnMicrowave",
+          "success": true,
+          "steps": 119
+        },
+        {
+          "stage": 1,
+          "task": "TurnOffMicrowave",
+          "success": false,
+          "steps": 3481
+        }
+      ]
+    },
+    {
+      "seed": 99000031,
+      "completed": 2,
+      "success": false,
+      "steps": 3600,
+      "stages": [
+        {
+          "stage": 0,
+          "task": "TurnOnMicrowave",
+          "success": true,
+          "steps": 33
+        },
+        {
+          "stage": 1,
+          "task": "TurnOffMicrowave",
+          "success": true,
+          "steps": 38
+        },
+        {
+          "stage": 2,
+          "task": "TurnOnMicrowave",
+          "success": false,
+          "steps": 3529
+        }
+      ]
+    }
+  ]
+}

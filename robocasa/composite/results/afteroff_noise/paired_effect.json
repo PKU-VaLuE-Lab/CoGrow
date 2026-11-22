@@ -1,0 +1,14 @@
+{
+  "original": {
+    "paired_episodes": 32,
+    "improved_successes": 7,
+    "lost_successes": 0,
+    "unchanged_successes": 5
+  },
+  "original_full": {
+    "paired_episodes": 32,
+    "improved_successes": 6,
+    "lost_successes": 1,
+    "unchanged_successes": 6
+  }
+}

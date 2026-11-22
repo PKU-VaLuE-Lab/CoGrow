@@ -1,0 +1,30 @@
+{
+  "cogrow": {
+    "TurnOnMicrowave": {
+      "checkpoint": "../weights/15_TurnOnMicrowave_beat/196608_best.zip",
+      "settings": "../weights/15_TurnOnMicrowave_beat/settings.json"
+    },
+    "TurnOffMicrowave": {
+      "checkpoint": "../weights/05_TurnOffMicrowave_beat/131072_best.zip",
+      "settings": "../weights/05_TurnOffMicrowave_beat/settings.json"
+    },
+    "TurnOnMicrowaveAfterOff": {
+      "checkpoint": "results/afteroff_v2/cogrow/adapted.zip",
+      "settings": "../weights/15_TurnOnMicrowave_beat/settings.json"
+    },
+    "TurnOffMicrowaveAfterOn": {
+      "checkpoint": "results/later_off/cogrow/adapted.zip",
+      "settings": "../weights/05_TurnOffMicrowave_beat/settings.json"
+    }
+  },
+  "strong_prior": {
+    "TurnOnMicrowave": {
+      "checkpoint": "../weights/17_TurnOnMicrowave_fixed/163840_best.zip",
+      "settings": "../weights/17_TurnOnMicrowave_fixed/settings.json"
+    },
+    "TurnOffMicrowave": {
+      "checkpoint": "../weights/07_TurnOffMicrowave_fixed/196608_best.zip",
+      "settings": "../weights/07_TurnOffMicrowave_fixed/settings.json"
+    }
+  }
+}

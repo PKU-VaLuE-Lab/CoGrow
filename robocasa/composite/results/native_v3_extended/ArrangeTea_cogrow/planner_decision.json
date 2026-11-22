@@ -1,0 +1,47 @@
+{
+  "action": "revise",
+  "rationale": "Across both development measurements and recent episodes, reach1 and fine1 make progress, but contact1 is rare and grasp1, lift1, and done1 are essentially absent. The earliest bottleneck is grasping the kettle. Split acquisition from transport: first learn finger contact and a native grasp, then lift and place the kettle while retaining recovery signals for a lost grasp. The final phase handles the mug and, after both objects are placed, cabinet closure and release. Reuse incumbent head 0 for each leaf because the existing handoffs provide no evidence that heads 1 and 2 adapted.",
+  "leaves": [
+    {
+      "until": "grasped1",
+      "weights": {
+        "reach1": 0.08,
+        "fine1": 0.17,
+        "contact1": 0.32,
+        "grasp1": 0.43
+      }
+    },
+    {
+      "until": "done1",
+      "weights": {
+        "reach1": 0.05,
+        "fine1": 0.1,
+        "contact1": 0.1,
+        "grasp1": 0.2,
+        "lift1": 0.25,
+        "carry1": 0.18,
+        "place1": 0.12
+      }
+    },
+    {
+      "until": "success",
+      "weights": {
+        "reach2": 0.08,
+        "fine2": 0.12,
+        "contact2": 0.2,
+        "grasp2": 0.2,
+        "lift2": 0.1,
+        "carry2": 0.08,
+        "place2": 0.12,
+        "handle_reach": 0.02,
+        "door_close": 0.04,
+        "release": 0.04
+      }
+    }
+  ],
+  "head_sources": [
+    0,
+    0,
+    0
+  ]
+}

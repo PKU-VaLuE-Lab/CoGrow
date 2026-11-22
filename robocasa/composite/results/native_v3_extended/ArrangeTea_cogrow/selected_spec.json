@@ -1,0 +1,38 @@
+[
+  {
+    "until": "grasped1",
+    "weights": {
+      "reach1": 0.08,
+      "fine1": 0.17,
+      "contact1": 0.32,
+      "grasp1": 0.43
+    }
+  },
+  {
+    "until": "done1",
+    "weights": {
+      "reach1": 0.05,
+      "fine1": 0.1,
+      "contact1": 0.1,
+      "grasp1": 0.2,
+      "lift1": 0.25,
+      "carry1": 0.18,
+      "place1": 0.12
+    }
+  },
+  {
+    "until": "success",
+    "weights": {
+      "reach2": 0.08,
+      "fine2": 0.12,
+      "contact2": 0.2,
+      "grasp2": 0.2,
+      "lift2": 0.1,
+      "carry2": 0.08,
+      "place2": 0.12,
+      "handle_reach": 0.02,
+      "door_close": 0.04,
+      "release": 0.04
+    }
+  }
+]

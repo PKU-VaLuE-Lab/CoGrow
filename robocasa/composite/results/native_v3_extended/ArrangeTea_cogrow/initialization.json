@@ -1,0 +1,7 @@
+{
+  "restored_checkpoint": true,
+  "policy_timesteps": 49152,
+  "ppo_updates": 576,
+  "optimizer_state_entries": 17,
+  "prior_algorithm_training_cost": 65536
+}

@@ -156,13 +156,14 @@ def main(a):
             spec=json.loads((a.output/'selected_spec.json').read_text())
             final=evaluate(learner,env,spec,a.test_episodes,92000000+a.seed*10000,a.output/'test_parts',a.eval_workers)
             write(a.output/'test.json',final)
-            write(a.output/'status.json',dict(status='complete',training_steps_spent=config['steps'],
+            write(a.output/'status.json',dict(status='complete',training_steps_spent=config['steps']+config.get('previous_steps',0),
                 pilot=True,successes=final['successes'],test_episodes=final['episodes'],
                 planner_revision=(a.output/'paired_comparison.json').exists()))
         finally:env.close()
         return
     env_class,root,prior_spec=interface(a.variant)
     spec=prior_spec(a.task) if a.method=='strong_prior' else root()
+    if a.initial_spec_path is not None:spec=json.loads(a.initial_spec_path.read_text())
     write(a.output/('resume_config.json' if a.resume else 'config.json'),dict(**{k:str(v) if isinstance(v,Path) else v for k,v in vars(a).items()},
           initial_spec=spec,phase_capacity=3,width=128,
           training_budget_includes_both_candidate_branches=True,evaluation_budget_separate=True))
@@ -170,14 +171,23 @@ def main(a):
     evaluation=env_class(a.task,spec,a.seed+1000)
     try:
         prior=evaluation.prior();write(a.output/'native_task.json',prior)
-        learner=PPO(HeadActorCriticPolicy,env,n_steps=128,batch_size=256,n_epochs=6,
-            learning_rate=3e-4,gamma=.99,gae_lambda=.95,ent_coef=.001,vf_coef=.5,
-            clip_range=.2,max_grad_norm=1.,seed=a.seed,device='cpu',
-            policy_kwargs=dict(log_std_init=-1.5))
-        if a.base_std is not None:
-            start_index,end_index=evaluation.native.robots[0].composite_controller._action_split_indexes['base']
-            with torch.no_grad():learner.policy.log_std[:,start_index:end_index].fill_(np.log(a.base_std))
+        if a.initial_checkpoint is not None:
+            learner=PPO.load(a.initial_checkpoint,env=env,device='cpu')
+            learner.seed=a.seed;learner.set_random_seed(a.seed)
+        else:
+            learner=PPO(HeadActorCriticPolicy,env,n_steps=128,batch_size=256,n_epochs=6,
+                learning_rate=3e-4,gamma=.99,gae_lambda=.95,ent_coef=.001,vf_coef=.5,
+                clip_range=.2,max_grad_norm=1.,seed=a.seed,device='cpu',
+                policy_kwargs=dict(log_std_init=-1.5))
+            if a.base_std is not None:
+                start_index,end_index=evaluation.native.robots[0].composite_controller._action_split_indexes['base']
+                with torch.no_grad():learner.policy.log_std[:,start_index:end_index].fill_(np.log(a.base_std))
         learner.set_logger(configure(str(a.output/'training'),['csv']))
+        write(a.output/'initialization.json',dict(
+            restored_checkpoint=a.initial_checkpoint is not None,
+            policy_timesteps=int(learner.num_timesteps),ppo_updates=int(learner._n_updates),
+            optimizer_state_entries=len(learner.policy.optimizer.state),
+            prior_algorithm_training_cost=a.previous_steps))
         history=[]; spent=0
         block=a.steps//4
         for stage in range(2):
@@ -195,8 +205,8 @@ def main(a):
                 evaluate(learner,evaluation,spec,a.dev_episodes,80000000+a.seed*10000,
                          a.output/f'dev_{stage+1}_parts',a.eval_workers))
             write(a.output/f'development_{stage+1}.json',result)
-            history.append(dict(training_steps=spent,**summary(result)))
-            write(a.output/'status.json',dict(status='training',training_steps_spent=spent,development=history))
+            history.append(dict(training_steps=spent+a.previous_steps,**summary(result)))
+            write(a.output/'status.json',dict(status='training',training_steps_spent=spent+a.previous_steps,development=history))
             print(a.task,a.method,spent,history[-1],flush=True)
         proposal=None
         if a.method=='cogrow' and history[-1]['successes']<=history[-2]['successes']:
@@ -223,7 +233,9 @@ def main(a):
         learner.save(a.output/'selected.zip');write(a.output/'selected_spec.json',spec)
         final=evaluate(learner,evaluation,spec,a.test_episodes,92000000+a.seed*10000,a.output/'test_parts',a.eval_workers)
         write(a.output/'test.json',final)
-        write(a.output/'status.json',dict(status='complete',training_steps_spent=spent,
+        write(a.output/'status.json',dict(status='complete',training_steps_spent=spent+a.previous_steps,
+            additional_training_steps=spent,optimizer_and_counters_restored=a.initial_checkpoint is not None,
+            selected_policy_timesteps=int(learner.num_timesteps),ppo_updates=int(learner._n_updates),
             pilot=True,successes=final['successes'],test_episodes=final['episodes'],
             seconds=time.monotonic()-start,planner_revision=proposal is not None))
         print(a.task,a.method,'complete',summary(final),flush=True)
@@ -239,5 +251,7 @@ if __name__=='__main__':
     p.add_argument('--eval-workers',type=int,default=4);p.add_argument('--resume',action='store_true')
     p.add_argument('--variant',choices=['v1','v2','v3'],default='v1')
     p.add_argument('--base-std',type=float,default=None)
+    p.add_argument('--initial-checkpoint',type=Path);p.add_argument('--initial-spec',dest='initial_spec_path',type=Path)
+    p.add_argument('--previous-steps',type=int,default=0)
     p.add_argument('--evaluate-only',action='store_true')
     main(p.parse_args())

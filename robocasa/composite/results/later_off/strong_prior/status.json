@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "method": "strong_prior",
+  "environment_steps": 39221,
+  "prerequisite_steps": 36661,
+  "learning_steps": 2560,
+  "successes": 10,
+  "completed_training_episodes": 12,
+  "discarded_failed_entries": 30,
+  "prefix": "original ON, original OFF, selected ON-after-OFF",
+  "preserves_first_two_controllers": true,
+  "invalid_entry_learning_transitions": 0
+}

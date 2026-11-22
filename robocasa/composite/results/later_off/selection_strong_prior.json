@@ -1,0 +1,16 @@
+{
+  "method": "strong_prior",
+  "accepted": false,
+  "original_score": [
+    0,
+    2.375
+  ],
+  "adapted_score": [
+    0,
+    2.375
+  ],
+  "development_seed": 98000000,
+  "development_episodes": 8,
+  "rule": "Lexicographic complete eight-stage successes, then mean completed stages; original on exact ties.",
+  "training_budget_requested": 32768
+}

@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "training_steps_spent": 131072,
+  "additional_training_steps": 65536,
+  "optimizer_and_counters_restored": true,
+  "selected_policy_timesteps": 131072,
+  "ppo_updates": 1536,
+  "pilot": true,
+  "successes": 0,
+  "test_episodes": 32,
+  "seconds": 1599.5650654420024,
+  "planner_revision": false
+}
