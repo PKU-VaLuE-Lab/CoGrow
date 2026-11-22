@@ -4,6 +4,10 @@ The BEAT MIT license applies to original BEAT code. Upstream code retains its
 own license and copyright notices. Those notices identify upstream authors,
 not this submission's authors, and are intentionally preserved.
 
+Run `python scripts/fetch_dependencies.py DOMAIN` from the repository root.
+The shared fetcher writes checkouts and applies patches in `<domain>/third_party/`;
+`scalar` uses `craftax/third_party/`.
+
 - `craftax/third_party/craftax_baselines`: Full Craftax PPO infrastructure derived from
   [Craftax Baselines](https://github.com/MichaelTMatthews/Craftax_Baselines),
   together with the SAC/GRPO and logging adaptations used by the experiments.
@@ -46,7 +50,7 @@ shared frozen-controller interface.
   `e0d940fc2b193d1d884038b8139d77cffbc7b6e2` and
   [its Craftax fork](https://github.com/renos/Craftax) at
   `96cd5e1706d02b09500e28d7498e635e578e4815`.
-  `scripts/fetch_dependencies.py scalar` prepares the two source archives;
+  `python scripts/fetch_dependencies.py scalar` prepares the two source archives;
   `craftax/scripts/prepare_scalar_runtime.py` documents the compatibility and
   matched-game patches. These upstream sources retain their original terms;
   the BEAT MIT license does not relicense them. The small historical symbolic
@@ -59,9 +63,6 @@ shared frozen-controller interface.
   dependency-fetch domain. Simulator sources, their license files, downloaded
   textures/objects/fixtures, and Python environments remain in ignored local
   checkouts; the repository records their identities and required asset subset.
-- The earlier robosuite Lift/Door supplement uses robosuite 1.5.2 with the
-  versions recorded in `experiments/robotics/tested-versions-robosuite.txt`.
-  Its results must not be attributed to RoboCasa.
 - `minecraft/runtime` retains the project's October Minecraft
   drivers and necessary `self_evolution` modules as a separate runtime. Its
   recent baseline names denote the documented shared-controller adaptations,

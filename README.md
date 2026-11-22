@@ -9,7 +9,7 @@ Anonymous research release. The historical Python package name `beat` is retaine
 | Language Table (4 tasks, state observations) | `language_table/beat` | `language_table/results` |
 | RoboCasa (4 tasks × 5 methods) | `robocasa/beat`, `robocasa/weights` | `robocasa/results` |
 
-Use a separate Python environment for each domain; run commands from that domain's directory. Install its `requirements.txt` and the upstream simulator/assets. `python scripts/fetch_dependencies.py DOMAIN` fetches the recorded simulator revisions into that domain's `third_party/` (DOMAIN: `craftax`, `scalar`, `robocasa`, `minecraft`, `language_table`); install the fetched checkout with `pip install -e third_party/NAME`. CUDA, Java/Minecraft, and simulator assets are external. Online planning additionally uses the authenticated Codex CLI plus `codex-code-mode-host` and Linux `bwrap`; authentication stays outside this repository.
+Use a separate Python environment for each domain. From the repository root, run `python scripts/fetch_dependencies.py DOMAIN` (DOMAIN: `craftax`, `scalar`, `robocasa`, `minecraft`, `language_table`). The fetcher places recorded simulator revisions in `<domain>/third_party/`; `scalar` uses `craftax/third_party/`. Then enter the domain directory, install its `requirements.txt`, and install the fetched checkout with `pip install -e third_party/NAME`. Run the domain commands below from that domain's directory. CUDA, Java/Minecraft, and simulator assets are external. Online planning additionally uses the authenticated Codex CLI plus `codex-code-mode-host` and Linux `bwrap`; authentication stays outside this repository.
 
 **Craftax** (Python 3.11):
 

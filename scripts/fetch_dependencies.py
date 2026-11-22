@@ -1,4 +1,4 @@
-"""Fetch pinned simulator dependencies outside the BEAT source package."""
+"""Fetch pinned simulator dependencies into each domain's third_party directory."""
 import argparse
 from pathlib import Path
 import subprocess
@@ -33,23 +33,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('domain', choices=DEPENDENCIES)
     args = parser.parse_args()
+    domain_root = ROOT / ('craftax' if args.domain == 'scalar' else args.domain)
     for name, repo, commit in DEPENDENCIES[args.domain]:
-        destination = ROOT / 'third_party' / name
+        destination = domain_root / 'third_party' / name
         subprocess.run(['git', 'clone', '--filter=blob:none', '--no-checkout',
                         f'https://github.com/{repo}.git', str(destination)], check=True)
         subprocess.run(['git', '-C', str(destination), 'checkout', '--detach', commit], check=True)
         if name in PATCHES:
             subprocess.run(['git', '-C', str(destination), 'apply',
-                            str(ROOT / 'third_party' / PATCHES[name])], check=True)
+                            str(domain_root / 'third_party' / PATCHES[name])], check=True)
         if name == 'optimus1':
             graph = destination / 'src/optimus1/memories/graph.py'
             graph.write_text(graph.read_text().replace('recipes = os.listdir(self._recipe_dir)',
                                                        'recipes = sorted(os.listdir(self._recipe_dir))'))
     if args.domain == 'scalar':
-        archives = ROOT / 'third_party/scalar_upstream/source_archives'
+        archives = domain_root / 'third_party/scalar_upstream/source_archives'
         archives.mkdir(exist_ok=True)
         for source, filename in (('scalar_upstream', 'flow-rl'), ('scalar_craftax', 'craftax-flow')):
-            subprocess.run(['git', '-C', str(ROOT / 'third_party' / source),
+            subprocess.run(['git', '-C', str(domain_root / 'third_party' / source),
                             'archive', '--format=tar.gz', f'--prefix={filename}/',
                             f'--output={archives / (filename + ".tar.gz")}', 'HEAD'], check=True)
 
