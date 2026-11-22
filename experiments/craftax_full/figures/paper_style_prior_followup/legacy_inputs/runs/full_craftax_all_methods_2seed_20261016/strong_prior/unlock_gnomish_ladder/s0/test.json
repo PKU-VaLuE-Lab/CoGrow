@@ -1,8 +1,0 @@
-{
-  "checkpoint": "/nfs-shared-2/hekaichen/workspace/BEAT/runs/full_craftax_all_methods_2seed_20261016/strong_prior/unlock_gnomish_ladder/s0/checkpoints/best.msgpack",
-  "seed": 80000000,
-  "episodes": 256,
-  "successes": 8,
-  "success_rate": 0.03125,
-  "mean_steps": 649.08203125
-}

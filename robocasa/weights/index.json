@@ -1,0 +1,203 @@
+[
+  {
+    "run_id": "00_StartCoffeeMachine_beat",
+    "task": "StartCoffeeMachine",
+    "method": "CoGrow",
+    "method_code": "beat",
+    "training_steps": 163840,
+    "checkpoint": "weights/00_StartCoffeeMachine_beat/163840_best.zip",
+    "settings": "weights/00_StartCoffeeMachine_beat/settings.json",
+    "origin": "archival"
+  },
+  {
+    "run_id": "02_StartCoffeeMachine_fixed",
+    "task": "StartCoffeeMachine",
+    "method": "PPO+prior",
+    "method_code": "fixed",
+    "training_steps": 163840,
+    "checkpoint": "weights/02_StartCoffeeMachine_fixed/163840_best.zip",
+    "settings": "weights/02_StartCoffeeMachine_fixed/settings.json",
+    "origin": "archival"
+  },
+  {
+    "run_id": "04_StartCoffeeMachine_pqn",
+    "task": "StartCoffeeMachine",
+    "method": "PQN-AC",
+    "method_code": "pqn",
+    "training_steps": 32768,
+    "checkpoint": "weights/04_StartCoffeeMachine_pqn/32768_best.pt",
+    "settings": "weights/04_StartCoffeeMachine_pqn/settings.json",
+    "origin": "archival"
+  },
+  {
+    "run_id": "05_TurnOffMicrowave_beat",
+    "task": "TurnOffMicrowave",
+    "method": "CoGrow",
+    "method_code": "beat",
+    "training_steps": 131072,
+    "checkpoint": "weights/05_TurnOffMicrowave_beat/131072_best.zip",
+    "settings": "weights/05_TurnOffMicrowave_beat/settings.json",
+    "origin": "archival"
+  },
+  {
+    "run_id": "06_TurnOffMicrowave_ppo",
+    "task": "TurnOffMicrowave",
+    "method": "PPO native",
+    "method_code": "ppo",
+    "training_steps": 32768,
+    "checkpoint": "weights/06_TurnOffMicrowave_ppo/32768_best.zip",
+    "settings": "weights/06_TurnOffMicrowave_ppo/settings.json",
+    "origin": "archival"
+  },
+  {
+    "run_id": "07_TurnOffMicrowave_fixed",
+    "task": "TurnOffMicrowave",
+    "method": "PPO+prior",
+    "method_code": "fixed",
+    "training_steps": 196608,
+    "checkpoint": "weights/07_TurnOffMicrowave_fixed/196608_best.zip",
+    "settings": "weights/07_TurnOffMicrowave_fixed/settings.json",
+    "origin": "archival"
+  },
+  {
+    "run_id": "10_CloseDrawer_beat",
+    "task": "CloseDrawer",
+    "method": "CoGrow",
+    "method_code": "beat",
+    "training_steps": 110592,
+    "checkpoint": "weights/10_CloseDrawer_beat/110592_revision_1.zip",
+    "settings": "weights/10_CloseDrawer_beat/settings.json",
+    "origin": "archival",
+    "note": "Archived 575/1024 checkpoint; the later paper 962/1024 author retest does not have a recovered matching checkpoint."
+  },
+  {
+    "run_id": "14_CloseDrawer_pqn",
+    "task": "CloseDrawer",
+    "method": "PQN-AC",
+    "method_code": "pqn",
+    "training_steps": 163840,
+    "checkpoint": "weights/14_CloseDrawer_pqn/163840_best.pt",
+    "settings": "weights/14_CloseDrawer_pqn/settings.json",
+    "origin": "archival"
+  },
+  {
+    "run_id": "15_TurnOnMicrowave_beat",
+    "task": "TurnOnMicrowave",
+    "method": "CoGrow",
+    "method_code": "beat",
+    "training_steps": 196608,
+    "checkpoint": "weights/15_TurnOnMicrowave_beat/196608_best.zip",
+    "settings": "weights/15_TurnOnMicrowave_beat/settings.json",
+    "origin": "archival"
+  },
+  {
+    "run_id": "16_TurnOnMicrowave_ppo",
+    "task": "TurnOnMicrowave",
+    "method": "PPO native",
+    "method_code": "ppo",
+    "training_steps": 32768,
+    "checkpoint": "weights/16_TurnOnMicrowave_ppo/32768_best.zip",
+    "settings": "weights/16_TurnOnMicrowave_ppo/settings.json",
+    "origin": "archival"
+  },
+  {
+    "run_id": "17_TurnOnMicrowave_fixed",
+    "task": "TurnOnMicrowave",
+    "method": "PPO+prior",
+    "method_code": "fixed",
+    "training_steps": 163840,
+    "checkpoint": "weights/17_TurnOnMicrowave_fixed/163840_best.zip",
+    "settings": "weights/17_TurnOnMicrowave_fixed/settings.json",
+    "origin": "archival"
+  },
+  {
+    "run_id": "01_StartCoffeeMachine_ppo",
+    "task": "StartCoffeeMachine",
+    "method": "PPO native",
+    "method_code": "ppo",
+    "training_steps": 32768,
+    "checkpoint": "weights/01_StartCoffeeMachine_ppo/032768.zip",
+    "settings": "weights/01_StartCoffeeMachine_ppo/settings.json",
+    "origin": "replacement_seed0_run"
+  },
+  {
+    "run_id": "03_StartCoffeeMachine_sac",
+    "task": "StartCoffeeMachine",
+    "method": "SAC",
+    "method_code": "sac",
+    "training_steps": 163840,
+    "checkpoint": "weights/03_StartCoffeeMachine_sac/163840.zip",
+    "settings": "weights/03_StartCoffeeMachine_sac/settings.json",
+    "origin": "replacement_seed0_run"
+  },
+  {
+    "run_id": "08_TurnOffMicrowave_sac",
+    "task": "TurnOffMicrowave",
+    "method": "SAC",
+    "method_code": "sac",
+    "training_steps": 196608,
+    "checkpoint": "weights/08_TurnOffMicrowave_sac/196608.zip",
+    "settings": "weights/08_TurnOffMicrowave_sac/settings.json",
+    "origin": "replacement_seed0_run"
+  },
+  {
+    "run_id": "09_TurnOffMicrowave_pqn",
+    "task": "TurnOffMicrowave",
+    "method": "PQN-AC",
+    "method_code": "pqn",
+    "training_steps": 163840,
+    "checkpoint": "weights/09_TurnOffMicrowave_pqn/163840.pt",
+    "settings": "weights/09_TurnOffMicrowave_pqn/settings.json",
+    "origin": "replacement_seed0_run"
+  },
+  {
+    "run_id": "11_CloseDrawer_ppo",
+    "task": "CloseDrawer",
+    "method": "PPO native",
+    "method_code": "ppo",
+    "training_steps": 32768,
+    "checkpoint": "weights/11_CloseDrawer_ppo/032768.zip",
+    "settings": "weights/11_CloseDrawer_ppo/settings.json",
+    "origin": "replacement_seed0_run"
+  },
+  {
+    "run_id": "12_CloseDrawer_fixed",
+    "task": "CloseDrawer",
+    "method": "PPO+prior",
+    "method_code": "fixed",
+    "training_steps": 163840,
+    "checkpoint": "weights/12_CloseDrawer_fixed/163840.zip",
+    "settings": "weights/12_CloseDrawer_fixed/settings.json",
+    "origin": "replacement_seed0_run"
+  },
+  {
+    "run_id": "13_CloseDrawer_sac",
+    "task": "CloseDrawer",
+    "method": "SAC",
+    "method_code": "sac",
+    "training_steps": 163840,
+    "checkpoint": "weights/13_CloseDrawer_sac/163840.zip",
+    "settings": "weights/13_CloseDrawer_sac/settings.json",
+    "origin": "replacement_seed0_run"
+  },
+  {
+    "run_id": "18_TurnOnMicrowave_sac",
+    "task": "TurnOnMicrowave",
+    "method": "SAC",
+    "method_code": "sac",
+    "training_steps": 163840,
+    "checkpoint": "weights/18_TurnOnMicrowave_sac/163840.zip",
+    "settings": "weights/18_TurnOnMicrowave_sac/settings.json",
+    "origin": "replacement_seed0_run"
+  },
+  {
+    "run_id": "19_TurnOnMicrowave_pqn",
+    "task": "TurnOnMicrowave",
+    "method": "PQN-AC",
+    "method_code": "pqn",
+    "training_steps": 98304,
+    "checkpoint": "weights/19_TurnOnMicrowave_pqn/098304.pt",
+    "settings": "weights/19_TurnOnMicrowave_pqn/settings.json",
+    "origin": "replacement_seed0_run"
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "config": {
+    "task": "block_to_absolute",
+    "method": "adaptive",
+    "output_dir": "${PROJECT_ROOT}/important_experiments/language_table_state_scaled_s2_v1/block_to_absolute/adaptive",
+    "spec": null,
+    "resume_from": "${PROJECT_ROOT}/important_experiments/language_table_state_pilot_s2_v1/block_to_absolute/adaptive",
+    "seed": 2,
+    "device": "cuda",
+    "torch_num_threads": 1,
+    "total_steps": 42008576,
+    "num_envs": 32,
+    "eval_num_envs": 8,
+    "batch_size": 4096,
+    "n_steps": 256,
+    "n_epochs": 10,
+    "eval_interval": 262144,
+    "codex_interval": 131072,
+    "eval_episodes": 64,
+    "final_episodes": 256,
+    "observation_protocol": "privileged geometric state, no pixels/language encoder",
+    "native_reward_scale": 0.01,
+    "distance_scale_m": 0.5,
+    "training_episode_cap": 200,
+    "initial_curriculum": {
+      "task": "block_to_absolute",
+      "revision": 2,
+      "leaves": [
+        {
+          "name": "acquire_absolute_source",
+          "success_condition": {
+            "type": "distance_below",
+            "metric": "effector_source_distance",
+            "threshold": 0.05
+          },
+          "reward": {
+            "goal_distance": 0.0,
+            "effector_source_distance": 1.0,
+            "effector_push_distance": 0.0
+          }
+        },
+        {
+          "name": "reposition_at_absolute_push_waypoint",
+          "success_condition": {
+            "type": "distance_below",
+            "metric": "effector_push_distance",
+            "threshold": 0.05
+          },
+          "reward": {
+            "goal_distance": 0.0,
+            "effector_source_distance": 0.2,
+            "effector_push_distance": 0.8
+          }
+        },
+        {
+          "name": "complete_absolute_push_after_approach",
+          "success_condition": {
+            "type": "native_success"
+          },
+          "reward": {
+            "goal_distance": 0.8,
+            "effector_source_distance": 0.1,
+            "effector_push_distance": 0.1
+          }
+        }
+      ]
+    },
+    "resume": {
+      "mode": "warm_resume",
+      "source_run": "${PROJECT_ROOT}/important_experiments/language_table_state_pilot_s2_v1/block_to_absolute/adaptive",
+      "checkpoint": "${PROJECT_ROOT}/important_experiments/language_table_state_pilot_s2_v1/block_to_absolute/adaptive/final.zip",
+      "source_frames": 1048576,
+      "source_ppo_epochs": 5120,
+      "ppo_minibatch_updates": 40960,
+      "policy_and_optimizer_restored": true,
+      "simulator_and_rng_restored": false,
+      "restart_seed": 2,
+      "episodes_and_rolling_statistics_reset": true
+    },
+    "sb3_version": "2.3.2",
+    "torch_version": "2.4.1+cu121"
+  }
+}

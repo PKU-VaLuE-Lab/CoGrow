@@ -1,0 +1,43 @@
+{
+  "curriculum": {
+    "task": "TurnOffMicrowave",
+    "revision": 0,
+    "focus_names": [
+      "root"
+    ],
+    "leaves": [
+      {
+        "name": "native_goal",
+        "success_condition": {
+          "type": "native_success"
+        },
+        "reward": {
+          "native": 1.0,
+          "reach": 0.0,
+          "grasp": 0.0,
+          "goal": 0.6,
+          "phase_bonus": 0.0,
+          "reach_long": 0.4,
+          "front": 0.0,
+          "align": 0.0,
+          "contact": 0.0,
+          "retreat": 0.0,
+          "task_progress": 0.0
+        }
+      }
+    ]
+  },
+  "config": {
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "entropy_coef": 0.001,
+    "dense_reward_scale": 2.0,
+    "frontier_reset_probability": 0.0,
+    "frontier_replay_supported": false,
+    "distance_scale": 0.3,
+    "front_offset": 0.1,
+    "dense_metric_weight": 0.005,
+    "shaping_rule": "progress"
+  }
+}

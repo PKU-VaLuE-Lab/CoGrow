@@ -4,12 +4,12 @@ The BEAT MIT license applies to original BEAT code. Upstream code retains its
 own license and copyright notices. Those notices identify upstream authors,
 not this submission's authors, and are intentionally preserved.
 
-- `third_party/craftax_baselines`: Full Craftax PPO infrastructure derived from
+- `craftax/third_party/craftax_baselines`: Full Craftax PPO infrastructure derived from
   [Craftax Baselines](https://github.com/MichaelTMatthews/Craftax_Baselines),
   together with the SAC/GRPO and logging adaptations used by the experiments.
   Unused ICM/E3B/RND branches and logging utilities are removed; PPO retains
   native rewards and the weak-prior reward adapter. The upstream MIT notice
-  is in `third_party/craftax_baselines/LICENSE`.
+  is in `craftax/third_party/craftax_baselines/LICENSE`.
 - `pqn.py`, `pqn_wrappers.py`, `batch_renorm.py` in that directory derive from
   [PureJaxQL](https://github.com/mttga/purejaxql), revision
   `47af6d7b35c89ddfe633aaf7341bdb8964cb7cce`, under Apache 2.0
@@ -47,10 +47,10 @@ shared frozen-controller interface.
   [its Craftax fork](https://github.com/renos/Craftax) at
   `96cd5e1706d02b09500e28d7498e635e578e4815`.
   `scripts/fetch_dependencies.py scalar` prepares the two source archives;
-  `scripts/prepare_scalar_runtime.py` documents the compatibility and
+  `craftax/scripts/prepare_scalar_runtime.py` documents the compatibility and
   matched-game patches. These upstream sources retain their original terms;
   the BEAT MIT license does not relicense them. The small historical symbolic
-  source snapshots in `experiments/craftax_full/source_snapshots` identify the
+  source snapshots in `craftax` identify the
   exact runtime used for the retained results.
 - [RoboCasa](https://github.com/robocasa/robocasa) is pinned to
   `3443cdf3dd20f9ae8ed41adba442059b506891d0`, and its
@@ -62,7 +62,7 @@ shared frozen-controller interface.
 - The earlier robosuite Lift/Door supplement uses robosuite 1.5.2 with the
   versions recorded in `experiments/robotics/tested-versions-robosuite.txt`.
   Its results must not be attributed to RoboCasa.
-- `experiments/minecraft/runtime` retains the project's October Minecraft
+- `minecraft/runtime` retains the project's October Minecraft
   drivers and necessary `self_evolution` modules as a separate runtime. Its
   recent baseline names denote the documented shared-controller adaptations,
   not full replications of the original agents. Their reference list and

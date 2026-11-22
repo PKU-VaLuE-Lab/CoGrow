@@ -1,0 +1,57 @@
+{
+  "original_settings_sha256": "c5ca41e599b8f82e7ff09e07aed0cc0e65c246d5ff0a04c263cd903d88eb9bc5",
+  "original_run_id": "historical/CloseDrawer/sac",
+  "origin": "new_seed0_repeat_due_to_missing_archival_weights",
+  "training_stop": 196608,
+  "retained_schedule_total_steps": 524288,
+  "training_seed": 0,
+  "device": "cuda",
+  "original_device": null,
+  "torch_version": "2.7.1+cu126",
+  "policy_updates_only": true,
+  "planner_calls": 0,
+  "validation_smoke": false,
+  "settings": {
+    "curriculum": {
+      "task": "CloseDrawer",
+      "revision": 0,
+      "focus_names": [
+        "root"
+      ],
+      "leaves": [
+        {
+          "name": "native_goal",
+          "success_condition": {
+            "type": "native_success"
+          },
+          "reward": {
+            "native": 1.0,
+            "reach": 0.5,
+            "grasp": 0.0,
+            "goal": 0.5,
+            "phase_bonus": 0.0,
+            "reach_long": 0.0,
+            "front": 0.0,
+            "align": 0.0,
+            "contact": 0.0,
+            "retreat": 0.0,
+            "task_progress": 0.0
+          }
+        }
+      ]
+    },
+    "config": {
+      "learning_rate": 0.0002,
+      "gamma": 0.99,
+      "gae_lambda": 0.8,
+      "entropy_coef": 0.01,
+      "dense_reward_scale": 1.0,
+      "frontier_reset_probability": 0.0,
+      "frontier_replay_supported": false,
+      "distance_scale": 0.5,
+      "front_offset": 0.12,
+      "dense_metric_weight": 0.0
+    }
+  },
+  "started_at": "2026-11-13T19:24:36.064297+08:00"
+}

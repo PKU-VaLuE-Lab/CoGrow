@@ -1,0 +1,37 @@
+{
+  "status": "frozen_before_independent_test",
+  "batch": "replacement_09_TurnOffMicrowave_pqn",
+  "frozen_at": "2026-11-13T20:36:06.669585+08:00",
+  "protocol_sha256": "54720f5922cdcd535edf8a3047a0406aa17c42ca7802e8e12e9d0ad8dbe6324a",
+  "runs": [
+    {
+      "run_id": "09_TurnOffMicrowave_pqn",
+      "candidate_id": "09_TurnOffMicrowave_pqn_repeat_163840",
+      "candidate": {
+        "id": "09_TurnOffMicrowave_pqn_repeat_163840",
+        "run_id": "09_TurnOffMicrowave_pqn",
+        "task": "TurnOffMicrowave",
+        "method": "PQN-AC",
+        "method_code": "pqn",
+        "training_seed": 0,
+        "training_steps": 163840,
+        "checkpoint": "replacement_training/09_TurnOffMicrowave_pqn/checkpoints/163840.pt",
+        "settings": "replacement_training/09_TurnOffMicrowave_pqn/checkpoints/163840_settings.json",
+        "checkpoint_sha256": "66b7b9912fe6398a426767870bbcd796e910bb2367407f1fd7991ac989e5532c",
+        "settings_sha256": "42947e39f6bec5e730a85994efac7b2a126d0debd31a0f5bad0bf32ba8c75105",
+        "origin": "replacement_seed0_run",
+        "original_run_id": "historical/TurnOffMicrowave/pqn",
+        "original_settings": "archive/09_TurnOffMicrowave_pqn/original_settings.json",
+        "device": "cuda"
+      },
+      "checkpoint_sha256": "66b7b9912fe6398a426767870bbcd796e910bb2367407f1fd7991ac989e5532c",
+      "settings_sha256": "42947e39f6bec5e730a85994efac7b2a126d0debd31a0f5bad0bf32ba8c75105",
+      "selected_frame": 163840,
+      "development_successes": 1,
+      "development_episodes": 256,
+      "candidate_count": 6,
+      "development_result_sha256": "2e7decf86000782b47e6477f8a78e5bfdfd49606bab5ca9f0c3d64825d3f6a6c",
+      "test_host": 1
+    }
+  ]
+}

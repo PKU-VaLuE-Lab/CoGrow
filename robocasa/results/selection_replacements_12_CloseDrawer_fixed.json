@@ -1,0 +1,37 @@
+{
+  "status": "frozen_before_independent_test",
+  "batch": "replacement_12_CloseDrawer_fixed",
+  "frozen_at": "2026-11-13T20:03:01.550482+08:00",
+  "protocol_sha256": "54720f5922cdcd535edf8a3047a0406aa17c42ca7802e8e12e9d0ad8dbe6324a",
+  "runs": [
+    {
+      "run_id": "12_CloseDrawer_fixed",
+      "candidate_id": "12_CloseDrawer_fixed_repeat_163840",
+      "candidate": {
+        "id": "12_CloseDrawer_fixed_repeat_163840",
+        "run_id": "12_CloseDrawer_fixed",
+        "task": "CloseDrawer",
+        "method": "PPO+prior",
+        "method_code": "fixed",
+        "training_seed": 0,
+        "training_steps": 163840,
+        "checkpoint": "replacement_training/12_CloseDrawer_fixed/checkpoints/163840.zip",
+        "settings": "replacement_training/12_CloseDrawer_fixed/checkpoints/163840_settings.json",
+        "checkpoint_sha256": "12abcb5a78a9cdd18cb4705b3f52b50043d71250b212e2986e63540b99260a56",
+        "settings_sha256": "0aad3d64453471ce8d554192556397277f304e52a2a9e11dca9c905e88972e1d",
+        "origin": "replacement_seed0_run",
+        "original_run_id": "original/CloseDrawer/generic_fixed",
+        "original_settings": "archive/12_CloseDrawer_fixed/original_settings.json",
+        "device": "cpu"
+      },
+      "checkpoint_sha256": "12abcb5a78a9cdd18cb4705b3f52b50043d71250b212e2986e63540b99260a56",
+      "settings_sha256": "0aad3d64453471ce8d554192556397277f304e52a2a9e11dca9c905e88972e1d",
+      "selected_frame": 163840,
+      "development_successes": 217,
+      "development_episodes": 256,
+      "candidate_count": 6,
+      "development_result_sha256": "b70560fa8c2180c0ebf88a8591dda2d99aca3f3de9f7109640b91d7475bd1019",
+      "test_host": 2
+    }
+  ]
+}

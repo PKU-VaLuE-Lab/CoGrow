@@ -1,0 +1,40 @@
+{
+  "curriculum": {
+    "task": "StartCoffeeMachine",
+    "revision": 0,
+    "focus_names": [
+      "root"
+    ],
+    "leaves": [
+      {
+        "name": "native_goal",
+        "success_condition": {
+          "type": "native_success"
+        },
+        "reward": {
+          "native": 1.0,
+          "reach": 0.5,
+          "grasp": 0.0,
+          "goal": 0.5,
+          "phase_bonus": 0.0,
+          "reach_long": 0.0,
+          "front": 0.0,
+          "align": 0.0,
+          "contact": 0.0
+        }
+      }
+    ]
+  },
+  "config": {
+    "learning_rate": 0.0002,
+    "gamma": 0.99,
+    "gae_lambda": 0.8,
+    "entropy_coef": 0.01,
+    "dense_reward_scale": 1.0,
+    "frontier_reset_probability": 0.0,
+    "frontier_replay_supported": false,
+    "distance_scale": 0.5,
+    "front_offset": 0.12,
+    "dense_metric_weight": 0.0
+  }
+}

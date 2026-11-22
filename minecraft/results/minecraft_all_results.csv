@@ -1,0 +1,361 @@
+﻿task_id,tier,task,task_label,method,method_label,successes,episodes,success_rate_percent,source_host,source_directory
+S01,Simple,crafting_table,Crafting Table,gpt56_goal_only_frozen,GPT-5.6,21,32,65.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/crafting_table
+S01,Simple,crafting_table,Crafting Table,reflexion_frozen,Reflexion,17,32,53.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/crafting_table
+S01,Simple,crafting_table,Crafting Table,plan4mc_frozen,Plan4MC,24,32,75.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/crafting_table
+S01,Simple,crafting_table,Crafting Table,deps_frozen,DEPS,24,32,75.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/crafting_table
+S01,Simple,crafting_table,Crafting Table,optimus1_frozen,Optimus-1,20,32,62.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/crafting_table
+S01,Simple,crafting_table,Crafting Table,jarvis1_frozen,JARVIS,26,32,81.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/crafting_table
+S01,Simple,crafting_table,Crafting Table,xenon_star_frozen,XENON,28,32,87.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/crafting_table
+S01,Simple,crafting_table,Crafting Table,bar_static_frozen,BAR-static (2025),21,32,65.625,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/crafting_table/evaluation
+S01,Simple,crafting_table,Crafting Table,psn_frozen,PSN (2026),21,32,65.625,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/crafting_table/evaluation
+S01,Simple,crafting_table,Crafting Table,mineevolve_frozen,MineEvolve (2026),26,32,81.25,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/crafting_table/evaluation
+S01,Simple,crafting_table,Crafting Table,cogrow_without_rl,CoGrow w/o RL,30,32,93.75,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/crafting_table/eval_u000
+S01,Simple,crafting_table,Crafting Table,cogrow_with_rl,CoGrow w/ RL,31,32,96.875,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/crafting_table/eval_u005
+S02,Simple,red_wool,Red Wool,gpt56_goal_only_frozen,GPT-5.6,2,32,6.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/red_wool
+S02,Simple,red_wool,Red Wool,reflexion_frozen,Reflexion,29,32,90.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/red_wool
+S02,Simple,red_wool,Red Wool,plan4mc_frozen,Plan4MC,25,32,78.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/red_wool
+S02,Simple,red_wool,Red Wool,deps_frozen,DEPS,31,32,96.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/red_wool
+S02,Simple,red_wool,Red Wool,optimus1_frozen,Optimus-1,25,32,78.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/red_wool
+S02,Simple,red_wool,Red Wool,jarvis1_frozen,JARVIS,27,32,84.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/red_wool
+S02,Simple,red_wool,Red Wool,xenon_star_frozen,XENON,29,32,90.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/red_wool
+S02,Simple,red_wool,Red Wool,bar_static_frozen,BAR-static (2025),20,32,62.5,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/red_wool/evaluation
+S02,Simple,red_wool,Red Wool,psn_frozen,PSN (2026),23,32,71.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/red_wool/evaluation
+S02,Simple,red_wool,Red Wool,mineevolve_frozen,MineEvolve (2026),29,32,90.625,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/red_wool/evaluation
+S02,Simple,red_wool,Red Wool,cogrow_without_rl,CoGrow w/o RL,31,32,96.875,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/red_wool/eval_u000
+S02,Simple,red_wool,Red Wool,cogrow_with_rl,CoGrow w/ RL,32,32,100.0,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/red_wool/eval_u005
+S03,Simple,torch,Torch,gpt56_goal_only_frozen,GPT-5.6,4,32,12.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/torch
+S03,Simple,torch,Torch,reflexion_frozen,Reflexion,32,32,100.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/torch
+S03,Simple,torch,Torch,plan4mc_frozen,Plan4MC,31,32,96.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/torch
+S03,Simple,torch,Torch,deps_frozen,DEPS,31,32,96.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/torch
+S03,Simple,torch,Torch,optimus1_frozen,Optimus-1,31,32,96.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/torch
+S03,Simple,torch,Torch,jarvis1_frozen,JARVIS,32,32,100.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/torch
+S03,Simple,torch,Torch,xenon_star_frozen,XENON,31,32,96.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/torch
+S03,Simple,torch,Torch,bar_static_frozen,BAR-static (2025),32,32,100.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/torch/evaluation
+S03,Simple,torch,Torch,psn_frozen,PSN (2026),31,32,96.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/torch/evaluation
+S03,Simple,torch,Torch,mineevolve_frozen,MineEvolve (2026),31,32,96.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/torch/evaluation
+S03,Simple,torch,Torch,cogrow_without_rl,CoGrow w/o RL,32,32,100.0,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/torch/eval_u000
+S03,Simple,torch,Torch,cogrow_with_rl,CoGrow w/ RL,31,32,96.875,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/torch/eval_u005
+S04,Simple,lever,Lever,gpt56_goal_only_frozen,GPT-5.6,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/lever
+S04,Simple,lever,Lever,reflexion_frozen,Reflexion,31,32,96.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/lever
+S04,Simple,lever,Lever,plan4mc_frozen,Plan4MC,31,32,96.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/lever
+S04,Simple,lever,Lever,deps_frozen,DEPS,32,32,100.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/lever
+S04,Simple,lever,Lever,optimus1_frozen,Optimus-1,31,32,96.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/lever
+S04,Simple,lever,Lever,jarvis1_frozen,JARVIS,32,32,100.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/lever
+S04,Simple,lever,Lever,xenon_star_frozen,XENON,31,32,96.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/lever
+S04,Simple,lever,Lever,bar_static_frozen,BAR-static (2025),24,32,75.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/lever/evaluation
+S04,Simple,lever,Lever,psn_frozen,PSN (2026),32,32,100.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/lever/evaluation
+S04,Simple,lever,Lever,mineevolve_frozen,MineEvolve (2026),31,32,96.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/lever/evaluation
+S04,Simple,lever,Lever,cogrow_without_rl,CoGrow w/o RL,31,32,96.875,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/lever/eval_u000
+S04,Simple,lever,Lever,cogrow_with_rl,CoGrow w/ RL,32,32,100.0,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/lever/eval_u005
+S05,Simple,pumpkin_pie,Pumpkin Pie,gpt56_goal_only_frozen,GPT-5.6,8,32,25.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/pumpkin_pie
+S05,Simple,pumpkin_pie,Pumpkin Pie,reflexion_frozen,Reflexion,29,32,90.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/pumpkin_pie
+S05,Simple,pumpkin_pie,Pumpkin Pie,plan4mc_frozen,Plan4MC,30,32,93.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/pumpkin_pie
+S05,Simple,pumpkin_pie,Pumpkin Pie,deps_frozen,DEPS,31,32,96.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/pumpkin_pie
+S05,Simple,pumpkin_pie,Pumpkin Pie,optimus1_frozen,Optimus-1,30,32,93.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/pumpkin_pie
+S05,Simple,pumpkin_pie,Pumpkin Pie,jarvis1_frozen,JARVIS,32,32,100.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/pumpkin_pie
+S05,Simple,pumpkin_pie,Pumpkin Pie,xenon_star_frozen,XENON,30,32,93.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/pumpkin_pie
+S05,Simple,pumpkin_pie,Pumpkin Pie,bar_static_frozen,BAR-static (2025),15,32,46.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/pumpkin_pie/evaluation
+S05,Simple,pumpkin_pie,Pumpkin Pie,psn_frozen,PSN (2026),28,32,87.5,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/pumpkin_pie/evaluation
+S05,Simple,pumpkin_pie,Pumpkin Pie,mineevolve_frozen,MineEvolve (2026),29,32,90.625,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/pumpkin_pie/evaluation
+S05,Simple,pumpkin_pie,Pumpkin Pie,cogrow_without_rl,CoGrow w/o RL,31,32,96.875,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/pumpkin_pie/eval_u000
+S05,Simple,pumpkin_pie,Pumpkin Pie,cogrow_with_rl,CoGrow w/ RL,31,32,96.875,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/pumpkin_pie/eval_u005
+S06,Simple,painting,Painting,gpt56_goal_only_frozen,GPT-5.6,8,32,25.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/painting
+S06,Simple,painting,Painting,reflexion_frozen,Reflexion,28,32,87.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/painting
+S06,Simple,painting,Painting,plan4mc_frozen,Plan4MC,24,32,75.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/painting
+S06,Simple,painting,Painting,deps_frozen,DEPS,26,32,81.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/painting
+S06,Simple,painting,Painting,optimus1_frozen,Optimus-1,30,32,93.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/painting
+S06,Simple,painting,Painting,jarvis1_frozen,JARVIS,32,32,100.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/painting
+S06,Simple,painting,Painting,xenon_star_frozen,XENON,32,32,100.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/painting
+S06,Simple,painting,Painting,bar_static_frozen,BAR-static (2025),29,32,90.625,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/painting/evaluation
+S06,Simple,painting,Painting,psn_frozen,PSN (2026),24,32,75.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/painting/evaluation
+S06,Simple,painting,Painting,mineevolve_frozen,MineEvolve (2026),28,32,87.5,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/painting/evaluation
+S06,Simple,painting,Painting,cogrow_without_rl,CoGrow w/o RL,30,32,93.75,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/painting/eval_u000
+S06,Simple,painting,Painting,cogrow_with_rl,CoGrow w/ RL,30,32,93.75,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/painting/eval_u005
+S07,Simple,bread,Bread,gpt56_goal_only_frozen,GPT-5.6,11,32,34.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/bread
+S07,Simple,bread,Bread,reflexion_frozen,Reflexion,27,32,84.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/bread
+S07,Simple,bread,Bread,plan4mc_frozen,Plan4MC,29,32,90.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/bread
+S07,Simple,bread,Bread,deps_frozen,DEPS,24,32,75.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/bread
+S07,Simple,bread,Bread,optimus1_frozen,Optimus-1,24,32,75.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/bread
+S07,Simple,bread,Bread,jarvis1_frozen,JARVIS,24,32,75.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/bread
+S07,Simple,bread,Bread,xenon_star_frozen,XENON,30,32,93.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/bread
+S07,Simple,bread,Bread,bar_static_frozen,BAR-static (2025),25,32,78.125,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/bread/evaluation
+S07,Simple,bread,Bread,psn_frozen,PSN (2026),26,32,81.25,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/bread/evaluation
+S07,Simple,bread,Bread,mineevolve_frozen,MineEvolve (2026),27,32,84.375,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/bread/evaluation
+S07,Simple,bread,Bread,cogrow_without_rl,CoGrow w/o RL,31,32,96.875,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bread/eval_u000
+S07,Simple,bread,Bread,cogrow_with_rl,CoGrow w/ RL,29,32,90.625,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/bread/eval_u005
+S08,Simple,bucket,Bucket,gpt56_goal_only_frozen,GPT-5.6,2,32,6.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/bucket
+S08,Simple,bucket,Bucket,reflexion_frozen,Reflexion,27,32,84.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/bucket
+S08,Simple,bucket,Bucket,plan4mc_frozen,Plan4MC,27,32,84.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/bucket
+S08,Simple,bucket,Bucket,deps_frozen,DEPS,27,32,84.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/bucket
+S08,Simple,bucket,Bucket,optimus1_frozen,Optimus-1,16,32,50.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/bucket
+S08,Simple,bucket,Bucket,jarvis1_frozen,JARVIS,26,32,81.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/bucket
+S08,Simple,bucket,Bucket,xenon_star_frozen,XENON,27,32,84.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/bucket
+S08,Simple,bucket,Bucket,bar_static_frozen,BAR-static (2025),27,32,84.375,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/bucket/evaluation
+S08,Simple,bucket,Bucket,psn_frozen,PSN (2026),25,32,78.125,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/bucket/evaluation
+S08,Simple,bucket,Bucket,mineevolve_frozen,MineEvolve (2026),24,32,75.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/bucket/evaluation
+S08,Simple,bucket,Bucket,cogrow_without_rl,CoGrow w/o RL,27,32,84.375,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bucket/eval_u000
+S08,Simple,bucket,Bucket,cogrow_with_rl,CoGrow w/ RL,27,32,84.375,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/bucket/eval_u005
+S09,Simple,iron_nugget,Iron Nugget,gpt56_goal_only_frozen,GPT-5.6,1,32,3.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/iron_nugget
+S09,Simple,iron_nugget,Iron Nugget,reflexion_frozen,Reflexion,9,32,28.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/iron_nugget
+S09,Simple,iron_nugget,Iron Nugget,plan4mc_frozen,Plan4MC,29,32,90.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/iron_nugget
+S09,Simple,iron_nugget,Iron Nugget,deps_frozen,DEPS,22,32,68.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/iron_nugget
+S09,Simple,iron_nugget,Iron Nugget,optimus1_frozen,Optimus-1,15,32,46.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/iron_nugget
+S09,Simple,iron_nugget,Iron Nugget,jarvis1_frozen,JARVIS,21,32,65.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/iron_nugget
+S09,Simple,iron_nugget,Iron Nugget,xenon_star_frozen,XENON,22,32,68.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/iron_nugget
+S09,Simple,iron_nugget,Iron Nugget,bar_static_frozen,BAR-static (2025),23,32,71.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/iron_nugget/evaluation
+S09,Simple,iron_nugget,Iron Nugget,psn_frozen,PSN (2026),26,32,81.25,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/iron_nugget/evaluation
+S09,Simple,iron_nugget,Iron Nugget,mineevolve_frozen,MineEvolve (2026),27,32,84.375,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/iron_nugget/evaluation
+S09,Simple,iron_nugget,Iron Nugget,cogrow_without_rl,CoGrow w/o RL,29,32,90.625,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/iron_nugget/eval_u000
+S09,Simple,iron_nugget,Iron Nugget,cogrow_with_rl,CoGrow w/ RL,31,32,96.875,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/iron_nugget/eval_u005
+S10,Simple,red_carpet,Red Carpet,gpt56_goal_only_frozen,GPT-5.6,6,32,18.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/red_carpet
+S10,Simple,red_carpet,Red Carpet,reflexion_frozen,Reflexion,29,32,90.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/red_carpet
+S10,Simple,red_carpet,Red Carpet,plan4mc_frozen,Plan4MC,21,32,65.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/red_carpet
+S10,Simple,red_carpet,Red Carpet,deps_frozen,DEPS,22,32,68.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/red_carpet
+S10,Simple,red_carpet,Red Carpet,optimus1_frozen,Optimus-1,26,32,81.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/red_carpet
+S10,Simple,red_carpet,Red Carpet,jarvis1_frozen,JARVIS,22,32,68.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/red_carpet
+S10,Simple,red_carpet,Red Carpet,xenon_star_frozen,XENON,23,32,71.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/red_carpet
+S10,Simple,red_carpet,Red Carpet,bar_static_frozen,BAR-static (2025),28,32,87.5,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/red_carpet/evaluation
+S10,Simple,red_carpet,Red Carpet,psn_frozen,PSN (2026),18,32,56.25,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/red_carpet/evaluation
+S10,Simple,red_carpet,Red Carpet,mineevolve_frozen,MineEvolve (2026),29,32,90.625,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/red_carpet/evaluation
+S10,Simple,red_carpet,Red Carpet,cogrow_without_rl,CoGrow w/o RL,29,32,90.625,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/red_carpet/eval_u000
+S10,Simple,red_carpet,Red Carpet,cogrow_with_rl,CoGrow w/ RL,29,32,90.625,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/red_carpet/eval_u005
+M01,Medium,white_bed,White Bed,gpt56_goal_only_frozen,GPT-5.6,5,32,15.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/white_bed
+M01,Medium,white_bed,White Bed,reflexion_frozen,Reflexion,17,32,53.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/white_bed
+M01,Medium,white_bed,White Bed,plan4mc_frozen,Plan4MC,16,32,50.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/white_bed
+M01,Medium,white_bed,White Bed,deps_frozen,DEPS,19,32,59.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/white_bed
+M01,Medium,white_bed,White Bed,optimus1_frozen,Optimus-1,20,32,62.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/white_bed
+M01,Medium,white_bed,White Bed,jarvis1_frozen,JARVIS,18,32,56.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/white_bed
+M01,Medium,white_bed,White Bed,xenon_star_frozen,XENON,16,32,50.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/white_bed
+M01,Medium,white_bed,White Bed,bar_static_frozen,BAR-static (2025),16,32,50.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/white_bed/evaluation
+M01,Medium,white_bed,White Bed,psn_frozen,PSN (2026),18,32,56.25,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/white_bed/evaluation
+M01,Medium,white_bed,White Bed,mineevolve_frozen,MineEvolve (2026),17,32,53.125,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/white_bed/evaluation
+M01,Medium,white_bed,White Bed,cogrow_without_rl,CoGrow w/o RL,19,32,59.375,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/white_bed/eval_u000
+M01,Medium,white_bed,White Bed,cogrow_with_rl,CoGrow w/ RL,19,32,59.375,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/white_bed/eval_u005
+M02,Medium,redstone_torch,Redstone Torch,gpt56_goal_only_frozen,GPT-5.6,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/redstone_torch
+M02,Medium,redstone_torch,Redstone Torch,reflexion_frozen,Reflexion,16,32,50.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/redstone_torch
+M02,Medium,redstone_torch,Redstone Torch,plan4mc_frozen,Plan4MC,20,32,62.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/redstone_torch
+M02,Medium,redstone_torch,Redstone Torch,deps_frozen,DEPS,17,32,53.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/redstone_torch
+M02,Medium,redstone_torch,Redstone Torch,optimus1_frozen,Optimus-1,19,32,59.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/redstone_torch
+M02,Medium,redstone_torch,Redstone Torch,jarvis1_frozen,JARVIS,20,32,62.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/redstone_torch
+M02,Medium,redstone_torch,Redstone Torch,xenon_star_frozen,XENON,20,32,62.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/redstone_torch
+M02,Medium,redstone_torch,Redstone Torch,bar_static_frozen,BAR-static (2025),17,32,53.125,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/redstone_torch/evaluation
+M02,Medium,redstone_torch,Redstone Torch,psn_frozen,PSN (2026),16,32,50.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/redstone_torch/evaluation
+M02,Medium,redstone_torch,Redstone Torch,mineevolve_frozen,MineEvolve (2026),16,32,50.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/redstone_torch/evaluation
+M02,Medium,redstone_torch,Redstone Torch,cogrow_without_rl,CoGrow w/o RL,22,32,68.75,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/redstone_torch/eval_u000
+M02,Medium,redstone_torch,Redstone Torch,cogrow_with_rl,CoGrow w/ RL,24,32,75.0,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/redstone_torch/eval_u005
+M03,Medium,item_frame_combat12,Item Frame,gpt56_goal_only_frozen,GPT-5.6,7,32,21.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/item_frame_combat12
+M03,Medium,item_frame_combat12,Item Frame,reflexion_frozen,Reflexion,26,32,81.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/item_frame_combat12
+M03,Medium,item_frame_combat12,Item Frame,plan4mc_frozen,Plan4MC,25,32,78.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/item_frame_combat12
+M03,Medium,item_frame_combat12,Item Frame,deps_frozen,DEPS,24,32,75.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/item_frame_combat12
+M03,Medium,item_frame_combat12,Item Frame,optimus1_frozen,Optimus-1,11,32,34.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/item_frame_combat12
+M03,Medium,item_frame_combat12,Item Frame,jarvis1_frozen,JARVIS,18,32,56.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/item_frame_combat12
+M03,Medium,item_frame_combat12,Item Frame,xenon_star_frozen,XENON,29,32,90.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/item_frame_combat12
+M03,Medium,item_frame_combat12,Item Frame,bar_static_frozen,BAR-static (2025),24,32,75.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/item_frame_combat12/evaluation
+M03,Medium,item_frame_combat12,Item Frame,psn_frozen,PSN (2026),18,32,56.25,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/item_frame_combat12/evaluation
+M03,Medium,item_frame_combat12,Item Frame,mineevolve_frozen,MineEvolve (2026),22,32,68.75,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/item_frame_combat12/evaluation
+M03,Medium,item_frame_combat12,Item Frame,cogrow_without_rl,CoGrow w/o RL,25,32,78.125,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/item_frame_combat12/eval_u000
+M03,Medium,item_frame_combat12,Item Frame,cogrow_with_rl,CoGrow w/ RL,32,32,100.0,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/item_frame_combat12/eval_u005
+M04,Medium,book_field_routes8,Book,gpt56_goal_only_frozen,GPT-5.6,1,32,3.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/book_field_routes8
+M04,Medium,book_field_routes8,Book,reflexion_frozen,Reflexion,5,32,15.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/book_field_routes8
+M04,Medium,book_field_routes8,Book,plan4mc_frozen,Plan4MC,10,32,31.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/book_field_routes8
+M04,Medium,book_field_routes8,Book,deps_frozen,DEPS,12,32,37.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/book_field_routes8
+M04,Medium,book_field_routes8,Book,optimus1_frozen,Optimus-1,3,32,9.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/book_field_routes8
+M04,Medium,book_field_routes8,Book,jarvis1_frozen,JARVIS,9,32,28.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/book_field_routes8
+M04,Medium,book_field_routes8,Book,xenon_star_frozen,XENON,7,32,21.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/book_field_routes8
+M04,Medium,book_field_routes8,Book,bar_static_frozen,BAR-static (2025),1,32,3.125,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/book_field_routes8/evaluation
+M04,Medium,book_field_routes8,Book,psn_frozen,PSN (2026),7,32,21.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/book_field_routes8/evaluation
+M04,Medium,book_field_routes8,Book,mineevolve_frozen,MineEvolve (2026),7,32,21.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/book_field_routes8/evaluation
+M04,Medium,book_field_routes8,Book,cogrow_without_rl,CoGrow w/o RL,7,32,21.875,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/book_field_routes8/eval_u000
+M04,Medium,book_field_routes8,Book,cogrow_with_rl,CoGrow w/ RL,4,32,12.5,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/book_field_routes8/eval_u005
+M05,Medium,shield_tree_routes8,Shield,gpt56_goal_only_frozen,GPT-5.6,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/shield_tree_routes8
+M05,Medium,shield_tree_routes8,Shield,reflexion_frozen,Reflexion,9,32,28.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/shield_tree_routes8
+M05,Medium,shield_tree_routes8,Shield,plan4mc_frozen,Plan4MC,9,32,28.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/shield_tree_routes8
+M05,Medium,shield_tree_routes8,Shield,deps_frozen,DEPS,9,32,28.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/shield_tree_routes8
+M05,Medium,shield_tree_routes8,Shield,optimus1_frozen,Optimus-1,7,32,21.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/shield_tree_routes8
+M05,Medium,shield_tree_routes8,Shield,jarvis1_frozen,JARVIS,9,32,28.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/shield_tree_routes8
+M05,Medium,shield_tree_routes8,Shield,xenon_star_frozen,XENON,10,32,31.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/shield_tree_routes8
+M05,Medium,shield_tree_routes8,Shield,bar_static_frozen,BAR-static (2025),15,32,46.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/shield_tree_routes8/evaluation
+M05,Medium,shield_tree_routes8,Shield,psn_frozen,PSN (2026),11,32,34.375,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/shield_tree_routes8/evaluation
+M05,Medium,shield_tree_routes8,Shield,mineevolve_frozen,MineEvolve (2026),14,32,43.75,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/shield_tree_routes8/evaluation
+M05,Medium,shield_tree_routes8,Shield,cogrow_without_rl,CoGrow w/o RL,11,32,34.375,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/shield_tree_routes8/eval_u000
+M05,Medium,shield_tree_routes8,Shield,cogrow_with_rl,CoGrow w/ RL,20,32,62.5,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/shield_tree_routes8/eval_u005
+M06,Medium,white_bed_combat8,White Bed (Wool + Wood),gpt56_goal_only_frozen,GPT-5.6,5,32,15.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/white_bed_combat8
+M06,Medium,white_bed_combat8,White Bed (Wool + Wood),reflexion_frozen,Reflexion,8,32,25.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/white_bed_combat8
+M06,Medium,white_bed_combat8,White Bed (Wool + Wood),plan4mc_frozen,Plan4MC,6,32,18.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/white_bed_combat8
+M06,Medium,white_bed_combat8,White Bed (Wool + Wood),deps_frozen,DEPS,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/white_bed_combat8
+M06,Medium,white_bed_combat8,White Bed (Wool + Wood),optimus1_frozen,Optimus-1,7,32,21.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/white_bed_combat8
+M06,Medium,white_bed_combat8,White Bed (Wool + Wood),jarvis1_frozen,JARVIS,11,32,34.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/white_bed_combat8
+M06,Medium,white_bed_combat8,White Bed (Wool + Wood),xenon_star_frozen,XENON,10,32,31.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/white_bed_combat8
+M06,Medium,white_bed_combat8,White Bed (Wool + Wood),bar_static_frozen,BAR-static (2025),6,32,18.75,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/white_bed_combat8/evaluation
+M06,Medium,white_bed_combat8,White Bed (Wool + Wood),psn_frozen,PSN (2026),3,32,9.375,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/white_bed_combat8/evaluation
+M06,Medium,white_bed_combat8,White Bed (Wool + Wood),mineevolve_frozen,MineEvolve (2026),4,32,12.5,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/white_bed_combat8/evaluation
+M06,Medium,white_bed_combat8,White Bed (Wool + Wood),cogrow_without_rl,CoGrow w/o RL,5,32,15.625,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/white_bed_combat8/eval_u000
+M06,Medium,white_bed_combat8,White Bed (Wool + Wood),cogrow_with_rl,CoGrow w/ RL,7,32,21.875,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/white_bed_combat8/eval_u005
+M07,Medium,cartography_table_field8,Cartography Table,gpt56_goal_only_frozen,GPT-5.6,3,32,9.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/cartography_table_field8
+M07,Medium,cartography_table_field8,Cartography Table,reflexion_frozen,Reflexion,12,32,37.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/cartography_table_field8
+M07,Medium,cartography_table_field8,Cartography Table,plan4mc_frozen,Plan4MC,10,32,31.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/cartography_table_field8
+M07,Medium,cartography_table_field8,Cartography Table,deps_frozen,DEPS,14,32,43.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/cartography_table_field8
+M07,Medium,cartography_table_field8,Cartography Table,optimus1_frozen,Optimus-1,12,32,37.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/cartography_table_field8
+M07,Medium,cartography_table_field8,Cartography Table,jarvis1_frozen,JARVIS,13,32,40.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/cartography_table_field8
+M07,Medium,cartography_table_field8,Cartography Table,xenon_star_frozen,XENON,17,32,53.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/cartography_table_field8
+M07,Medium,cartography_table_field8,Cartography Table,bar_static_frozen,BAR-static (2025),4,32,12.5,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/cartography_table_field8/evaluation
+M07,Medium,cartography_table_field8,Cartography Table,psn_frozen,PSN (2026),13,32,40.625,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/cartography_table_field8/evaluation
+M07,Medium,cartography_table_field8,Cartography Table,mineevolve_frozen,MineEvolve (2026),12,32,37.5,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/cartography_table_field8/evaluation
+M07,Medium,cartography_table_field8,Cartography Table,cogrow_without_rl,CoGrow w/o RL,9,32,28.125,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/cartography_table_field8/eval_u000
+M07,Medium,cartography_table_field8,Cartography Table,cogrow_with_rl,CoGrow w/ RL,19,32,59.375,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/cartography_table_field8/eval_u005
+M08,Medium,tripwire_hook_tree8,Tripwire Hook,gpt56_goal_only_frozen,GPT-5.6,5,32,15.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/tripwire_hook_tree8
+M08,Medium,tripwire_hook_tree8,Tripwire Hook,reflexion_frozen,Reflexion,12,32,37.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/tripwire_hook_tree8
+M08,Medium,tripwire_hook_tree8,Tripwire Hook,plan4mc_frozen,Plan4MC,12,32,37.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/tripwire_hook_tree8
+M08,Medium,tripwire_hook_tree8,Tripwire Hook,deps_frozen,DEPS,17,32,53.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/tripwire_hook_tree8
+M08,Medium,tripwire_hook_tree8,Tripwire Hook,optimus1_frozen,Optimus-1,16,32,50.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/tripwire_hook_tree8
+M08,Medium,tripwire_hook_tree8,Tripwire Hook,jarvis1_frozen,JARVIS,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/tripwire_hook_tree8
+M08,Medium,tripwire_hook_tree8,Tripwire Hook,xenon_star_frozen,XENON,14,32,43.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/tripwire_hook_tree8
+M08,Medium,tripwire_hook_tree8,Tripwire Hook,bar_static_frozen,BAR-static (2025),10,32,31.25,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/tripwire_hook_tree8/evaluation
+M08,Medium,tripwire_hook_tree8,Tripwire Hook,psn_frozen,PSN (2026),15,32,46.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/tripwire_hook_tree8/evaluation
+M08,Medium,tripwire_hook_tree8,Tripwire Hook,mineevolve_frozen,MineEvolve (2026),20,32,62.5,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/tripwire_hook_tree8/evaluation
+M08,Medium,tripwire_hook_tree8,Tripwire Hook,cogrow_without_rl,CoGrow w/o RL,22,32,68.75,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/tripwire_hook_tree8/eval_u000
+M08,Medium,tripwire_hook_tree8,Tripwire Hook,cogrow_with_rl,CoGrow w/ RL,24,32,75.0,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/tripwire_hook_tree8/eval_u005
+M09,Medium,loom_combat8,Loom,gpt56_goal_only_frozen,GPT-5.6,5,32,15.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/loom_combat8
+M09,Medium,loom_combat8,Loom,reflexion_frozen,Reflexion,15,32,46.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/loom_combat8
+M09,Medium,loom_combat8,Loom,plan4mc_frozen,Plan4MC,5,32,15.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/loom_combat8
+M09,Medium,loom_combat8,Loom,deps_frozen,DEPS,11,32,34.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/loom_combat8
+M09,Medium,loom_combat8,Loom,optimus1_frozen,Optimus-1,9,32,28.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/loom_combat8
+M09,Medium,loom_combat8,Loom,jarvis1_frozen,JARVIS,9,32,28.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/loom_combat8
+M09,Medium,loom_combat8,Loom,xenon_star_frozen,XENON,11,32,34.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/loom_combat8
+M09,Medium,loom_combat8,Loom,bar_static_frozen,BAR-static (2025),10,32,31.25,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/loom_combat8/evaluation
+M09,Medium,loom_combat8,Loom,psn_frozen,PSN (2026),12,32,37.5,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/loom_combat8/evaluation
+M09,Medium,loom_combat8,Loom,mineevolve_frozen,MineEvolve (2026),15,32,46.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/loom_combat8/evaluation
+M09,Medium,loom_combat8,Loom,cogrow_without_rl,CoGrow w/o RL,6,32,18.75,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/loom_combat8/eval_u000
+M09,Medium,loom_combat8,Loom,cogrow_with_rl,CoGrow w/ RL,14,32,43.75,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/loom_combat8/eval_u005
+M10,Medium,white_banner_combat8,White Banner,gpt56_goal_only_frozen,GPT-5.6,3,32,9.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/white_banner_combat8
+M10,Medium,white_banner_combat8,White Banner,reflexion_frozen,Reflexion,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/white_banner_combat8
+M10,Medium,white_banner_combat8,White Banner,plan4mc_frozen,Plan4MC,5,32,15.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/white_banner_combat8
+M10,Medium,white_banner_combat8,White Banner,deps_frozen,DEPS,6,32,18.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/white_banner_combat8
+M10,Medium,white_banner_combat8,White Banner,optimus1_frozen,Optimus-1,10,32,31.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/white_banner_combat8
+M10,Medium,white_banner_combat8,White Banner,jarvis1_frozen,JARVIS,8,32,25.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/white_banner_combat8
+M10,Medium,white_banner_combat8,White Banner,xenon_star_frozen,XENON,6,32,18.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/white_banner_combat8
+M10,Medium,white_banner_combat8,White Banner,bar_static_frozen,BAR-static (2025),6,32,18.75,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/white_banner_combat8/evaluation
+M10,Medium,white_banner_combat8,White Banner,psn_frozen,PSN (2026),0,32,0.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/white_banner_combat8/evaluation
+M10,Medium,white_banner_combat8,White Banner,mineevolve_frozen,MineEvolve (2026),5,32,15.625,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/white_banner_combat8/evaluation
+M10,Medium,white_banner_combat8,White Banner,cogrow_without_rl,CoGrow w/o RL,7,32,21.875,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/white_banner_combat8/eval_u000
+M10,Medium,white_banner_combat8,White Banner,cogrow_with_rl,CoGrow w/ RL,7,32,21.875,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/white_banner_combat8/eval_u005
+H01,Hard,lantern,Lantern,gpt56_goal_only_frozen,GPT-5.6,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/lantern
+H01,Hard,lantern,Lantern,reflexion_frozen,Reflexion,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/lantern
+H01,Hard,lantern,Lantern,plan4mc_frozen,Plan4MC,10,32,31.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/lantern
+H01,Hard,lantern,Lantern,deps_frozen,DEPS,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/lantern
+H01,Hard,lantern,Lantern,optimus1_frozen,Optimus-1,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/lantern
+H01,Hard,lantern,Lantern,jarvis1_frozen,JARVIS,1,32,3.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/lantern
+H01,Hard,lantern,Lantern,xenon_star_frozen,XENON,4,32,12.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/lantern
+H01,Hard,lantern,Lantern,bar_static_frozen,BAR-static (2025),3,32,9.375,compute-node,runs/minecraft_october/bar_missing_completion_20261101/bar_static_v2_frozen/lantern/evaluation
+H01,Hard,lantern,Lantern,psn_frozen,PSN (2026),23,32,71.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/lantern/evaluation
+H01,Hard,lantern,Lantern,mineevolve_frozen,MineEvolve (2026),19,32,59.375,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/lantern/evaluation
+H01,Hard,lantern,Lantern,cogrow_without_rl,CoGrow w/o RL,11,32,34.375,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/lantern/eval_u000
+H01,Hard,lantern,Lantern,cogrow_with_rl,CoGrow w/ RL,20,32,62.5,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/lantern/eval_u005
+H02,Hard,bookshelf_combat12,Bookshelf,gpt56_goal_only_frozen,GPT-5.6,3,32,9.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/bookshelf_combat12
+H02,Hard,bookshelf_combat12,Bookshelf,reflexion_frozen,Reflexion,15,32,46.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/bookshelf_combat12
+H02,Hard,bookshelf_combat12,Bookshelf,plan4mc_frozen,Plan4MC,15,32,46.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/bookshelf_combat12
+H02,Hard,bookshelf_combat12,Bookshelf,deps_frozen,DEPS,14,32,43.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/bookshelf_combat12
+H02,Hard,bookshelf_combat12,Bookshelf,optimus1_frozen,Optimus-1,15,32,46.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/bookshelf_combat12
+H02,Hard,bookshelf_combat12,Bookshelf,jarvis1_frozen,JARVIS,6,32,18.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/bookshelf_combat12
+H02,Hard,bookshelf_combat12,Bookshelf,xenon_star_frozen,XENON,19,32,59.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/bookshelf_combat12
+H02,Hard,bookshelf_combat12,Bookshelf,bar_static_frozen,BAR-static (2025),5,32,15.625,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/bookshelf_combat12/evaluation
+H02,Hard,bookshelf_combat12,Bookshelf,psn_frozen,PSN (2026),9,32,28.125,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/bookshelf_combat12/evaluation
+H02,Hard,bookshelf_combat12,Bookshelf,mineevolve_frozen,MineEvolve (2026),15,32,46.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/bookshelf_combat12/evaluation
+H02,Hard,bookshelf_combat12,Bookshelf,cogrow_without_rl,CoGrow w/o RL,12,32,37.5,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bookshelf_combat12/eval_u000
+H02,Hard,bookshelf_combat12,Bookshelf,cogrow_with_rl,CoGrow w/ RL,12,32,37.5,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/bookshelf_combat12/eval_u005
+H03,Hard,piston_routing,Piston,gpt56_goal_only_frozen,GPT-5.6,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/piston_routing
+H03,Hard,piston_routing,Piston,reflexion_frozen,Reflexion,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/piston_routing
+H03,Hard,piston_routing,Piston,plan4mc_frozen,Plan4MC,6,32,18.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/piston_routing
+H03,Hard,piston_routing,Piston,deps_frozen,DEPS,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/piston_routing
+H03,Hard,piston_routing,Piston,optimus1_frozen,Optimus-1,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/piston_routing
+H03,Hard,piston_routing,Piston,jarvis1_frozen,JARVIS,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/piston_routing
+H03,Hard,piston_routing,Piston,xenon_star_frozen,XENON,4,32,12.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/piston_routing
+H03,Hard,piston_routing,Piston,bar_static_frozen,BAR-static (2025),4,32,12.5,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/piston_routing/evaluation
+H03,Hard,piston_routing,Piston,psn_frozen,PSN (2026),3,32,9.375,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/piston_routing/evaluation
+H03,Hard,piston_routing,Piston,mineevolve_frozen,MineEvolve (2026),9,32,28.125,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/piston_routing/evaluation
+H03,Hard,piston_routing,Piston,cogrow_without_rl,CoGrow w/o RL,0,32,0.0,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/piston_routing/eval_u000
+H03,Hard,piston_routing,Piston,cogrow_with_rl,CoGrow w/ RL,2,32,6.25,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/piston_routing/eval_u005
+H04,Hard,lead_combat8,Lead,gpt56_goal_only_frozen,GPT-5.6,1,32,3.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/lead_combat8
+H04,Hard,lead_combat8,Lead,reflexion_frozen,Reflexion,10,32,31.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/lead_combat8
+H04,Hard,lead_combat8,Lead,plan4mc_frozen,Plan4MC,8,32,25.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/lead_combat8
+H04,Hard,lead_combat8,Lead,deps_frozen,DEPS,10,32,31.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/lead_combat8
+H04,Hard,lead_combat8,Lead,optimus1_frozen,Optimus-1,10,32,31.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/lead_combat8
+H04,Hard,lead_combat8,Lead,jarvis1_frozen,JARVIS,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/lead_combat8
+H04,Hard,lead_combat8,Lead,xenon_star_frozen,XENON,8,32,25.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/lead_combat8
+H04,Hard,lead_combat8,Lead,bar_static_frozen,BAR-static (2025),9,32,28.125,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/lead_combat8/evaluation
+H04,Hard,lead_combat8,Lead,psn_frozen,PSN (2026),8,32,25.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/lead_combat8/evaluation
+H04,Hard,lead_combat8,Lead,mineevolve_frozen,MineEvolve (2026),8,32,25.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/lead_combat8/evaluation
+H04,Hard,lead_combat8,Lead,cogrow_without_rl,CoGrow w/o RL,10,32,31.25,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/lead_combat8/eval_u000
+H04,Hard,lead_combat8,Lead,cogrow_with_rl,CoGrow w/ RL,8,32,25.0,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/lead_combat8/eval_u005
+H05,Hard,powered_rail_routing,Powered Rail,gpt56_goal_only_frozen,GPT-5.6,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/powered_rail_routing
+H05,Hard,powered_rail_routing,Powered Rail,reflexion_frozen,Reflexion,1,32,3.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/powered_rail_routing
+H05,Hard,powered_rail_routing,Powered Rail,plan4mc_frozen,Plan4MC,3,32,9.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/powered_rail_routing
+H05,Hard,powered_rail_routing,Powered Rail,deps_frozen,DEPS,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/powered_rail_routing
+H05,Hard,powered_rail_routing,Powered Rail,optimus1_frozen,Optimus-1,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/powered_rail_routing
+H05,Hard,powered_rail_routing,Powered Rail,jarvis1_frozen,JARVIS,1,32,3.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/powered_rail_routing
+H05,Hard,powered_rail_routing,Powered Rail,xenon_star_frozen,XENON,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/powered_rail_routing
+H05,Hard,powered_rail_routing,Powered Rail,bar_static_frozen,BAR-static (2025),6,32,18.75,compute-node,runs/minecraft_october/bar_missing_completion_20261101/bar_static_v2_frozen/powered_rail_routing/evaluation
+H05,Hard,powered_rail_routing,Powered Rail,psn_frozen,PSN (2026),2,32,6.25,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/powered_rail_routing/evaluation
+H05,Hard,powered_rail_routing,Powered Rail,mineevolve_frozen,MineEvolve (2026),2,32,6.25,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/powered_rail_routing/evaluation
+H05,Hard,powered_rail_routing,Powered Rail,cogrow_without_rl,CoGrow w/o RL,5,32,15.625,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/powered_rail_routing/eval_u000
+H05,Hard,powered_rail_routing,Powered Rail,cogrow_with_rl,CoGrow w/ RL,4,32,12.5,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/powered_rail_routing/eval_u005
+H06,Hard,bow_tree_combat8,Bow,gpt56_goal_only_frozen,GPT-5.6,2,32,6.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/bow_tree_combat8
+H06,Hard,bow_tree_combat8,Bow,reflexion_frozen,Reflexion,4,32,12.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/bow_tree_combat8
+H06,Hard,bow_tree_combat8,Bow,plan4mc_frozen,Plan4MC,5,32,15.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/bow_tree_combat8
+H06,Hard,bow_tree_combat8,Bow,deps_frozen,DEPS,5,32,15.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/bow_tree_combat8
+H06,Hard,bow_tree_combat8,Bow,optimus1_frozen,Optimus-1,7,32,21.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/bow_tree_combat8
+H06,Hard,bow_tree_combat8,Bow,jarvis1_frozen,JARVIS,8,32,25.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/bow_tree_combat8
+H06,Hard,bow_tree_combat8,Bow,xenon_star_frozen,XENON,12,32,37.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/bow_tree_combat8
+H06,Hard,bow_tree_combat8,Bow,bar_static_frozen,BAR-static (2025),4,32,12.5,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/bow_tree_combat8/evaluation
+H06,Hard,bow_tree_combat8,Bow,psn_frozen,PSN (2026),6,32,18.75,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/bow_tree_combat8/evaluation
+H06,Hard,bow_tree_combat8,Bow,mineevolve_frozen,MineEvolve (2026),8,32,25.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/bow_tree_combat8/evaluation
+H06,Hard,bow_tree_combat8,Bow,cogrow_without_rl,CoGrow w/o RL,5,32,15.625,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bow_tree_combat8/eval_u000
+H06,Hard,bow_tree_combat8,Bow,cogrow_with_rl,CoGrow w/ RL,6,32,18.75,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/bow_tree_combat8/eval_u005
+H07,Hard,fishing_rod_tree_combat8,Fishing Rod,gpt56_goal_only_frozen,GPT-5.6,4,32,12.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/fishing_rod_tree_combat8
+H07,Hard,fishing_rod_tree_combat8,Fishing Rod,reflexion_frozen,Reflexion,10,32,31.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/fishing_rod_tree_combat8
+H07,Hard,fishing_rod_tree_combat8,Fishing Rod,plan4mc_frozen,Plan4MC,3,32,9.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/fishing_rod_tree_combat8
+H07,Hard,fishing_rod_tree_combat8,Fishing Rod,deps_frozen,DEPS,11,32,34.375,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/fishing_rod_tree_combat8
+H07,Hard,fishing_rod_tree_combat8,Fishing Rod,optimus1_frozen,Optimus-1,14,32,43.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/fishing_rod_tree_combat8
+H07,Hard,fishing_rod_tree_combat8,Fishing Rod,jarvis1_frozen,JARVIS,7,32,21.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/fishing_rod_tree_combat8
+H07,Hard,fishing_rod_tree_combat8,Fishing Rod,xenon_star_frozen,XENON,8,32,25.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/fishing_rod_tree_combat8
+H07,Hard,fishing_rod_tree_combat8,Fishing Rod,bar_static_frozen,BAR-static (2025),8,32,25.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/fishing_rod_tree_combat8/evaluation
+H07,Hard,fishing_rod_tree_combat8,Fishing Rod,psn_frozen,PSN (2026),6,32,18.75,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/fishing_rod_tree_combat8/evaluation
+H07,Hard,fishing_rod_tree_combat8,Fishing Rod,mineevolve_frozen,MineEvolve (2026),9,32,28.125,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/fishing_rod_tree_combat8/evaluation
+H07,Hard,fishing_rod_tree_combat8,Fishing Rod,cogrow_without_rl,CoGrow w/o RL,1,32,3.125,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/fishing_rod_tree_combat8/eval_u000
+H07,Hard,fishing_rod_tree_combat8,Fishing Rod,cogrow_with_rl,CoGrow w/ RL,2,32,6.25,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/fishing_rod_tree_combat8/eval_u005
+H08,Hard,jukebox_tree_routes8,Jukebox,gpt56_goal_only_frozen,GPT-5.6,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/jukebox_tree_routes8
+H08,Hard,jukebox_tree_routes8,Jukebox,reflexion_frozen,Reflexion,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/jukebox_tree_routes8
+H08,Hard,jukebox_tree_routes8,Jukebox,plan4mc_frozen,Plan4MC,10,32,31.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/jukebox_tree_routes8
+H08,Hard,jukebox_tree_routes8,Jukebox,deps_frozen,DEPS,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/jukebox_tree_routes8
+H08,Hard,jukebox_tree_routes8,Jukebox,optimus1_frozen,Optimus-1,5,32,15.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/jukebox_tree_routes8
+H08,Hard,jukebox_tree_routes8,Jukebox,jarvis1_frozen,JARVIS,7,32,21.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/jukebox_tree_routes8
+H08,Hard,jukebox_tree_routes8,Jukebox,xenon_star_frozen,XENON,12,32,37.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/jukebox_tree_routes8
+H08,Hard,jukebox_tree_routes8,Jukebox,bar_static_frozen,BAR-static (2025),0,32,0.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/jukebox_tree_routes8/evaluation
+H08,Hard,jukebox_tree_routes8,Jukebox,psn_frozen,PSN (2026),8,32,25.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/jukebox_tree_routes8/evaluation
+H08,Hard,jukebox_tree_routes8,Jukebox,mineevolve_frozen,MineEvolve (2026),11,32,34.375,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/jukebox_tree_routes8/evaluation
+H08,Hard,jukebox_tree_routes8,Jukebox,cogrow_without_rl,CoGrow w/o RL,14,32,43.75,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/jukebox_tree_routes8/eval_u000
+H08,Hard,jukebox_tree_routes8,Jukebox,cogrow_with_rl,CoGrow w/ RL,21,32,65.625,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/jukebox_tree_routes8/eval_u005
+H09,Hard,dispenser_combat16,Dispenser,gpt56_goal_only_frozen,GPT-5.6,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/dispenser_combat16
+H09,Hard,dispenser_combat16,Dispenser,reflexion_frozen,Reflexion,4,32,12.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/dispenser_combat16
+H09,Hard,dispenser_combat16,Dispenser,plan4mc_frozen,Plan4MC,7,32,21.875,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/dispenser_combat16
+H09,Hard,dispenser_combat16,Dispenser,deps_frozen,DEPS,4,32,12.5,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/dispenser_combat16
+H09,Hard,dispenser_combat16,Dispenser,optimus1_frozen,Optimus-1,9,32,28.125,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/dispenser_combat16
+H09,Hard,dispenser_combat16,Dispenser,jarvis1_frozen,JARVIS,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/dispenser_combat16
+H09,Hard,dispenser_combat16,Dispenser,xenon_star_frozen,XENON,5,32,15.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/dispenser_combat16
+H09,Hard,dispenser_combat16,Dispenser,bar_static_frozen,BAR-static (2025),6,32,18.75,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/dispenser_combat16/evaluation
+H09,Hard,dispenser_combat16,Dispenser,psn_frozen,PSN (2026),2,32,6.25,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/dispenser_combat16/evaluation
+H09,Hard,dispenser_combat16,Dispenser,mineevolve_frozen,MineEvolve (2026),7,32,21.875,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/dispenser_combat16/evaluation
+H09,Hard,dispenser_combat16,Dispenser,cogrow_without_rl,CoGrow w/o RL,9,32,28.125,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/dispenser_combat16/eval_u000
+H09,Hard,dispenser_combat16,Dispenser,cogrow_with_rl,CoGrow w/ RL,8,32,25.0,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/dispenser_combat16/eval_u005
+H10,Hard,crossbow_combat16,Crossbow,gpt56_goal_only_frozen,GPT-5.6,0,32,0.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/gpt56_goal_only_frozen/crossbow_combat16
+H10,Hard,crossbow_combat16,Crossbow,reflexion_frozen,Reflexion,8,32,25.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/reflexion_frozen/crossbow_combat16
+H10,Hard,crossbow_combat16,Crossbow,plan4mc_frozen,Plan4MC,5,32,15.625,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/plan4mc_frozen/crossbow_combat16
+H10,Hard,crossbow_combat16,Crossbow,deps_frozen,DEPS,8,32,25.0,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/deps_frozen/crossbow_combat16
+H10,Hard,crossbow_combat16,Crossbow,optimus1_frozen,Optimus-1,10,32,31.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/optimus1_frozen/crossbow_combat16
+H10,Hard,crossbow_combat16,Crossbow,jarvis1_frozen,JARVIS,10,32,31.25,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/jarvis1_frozen/crossbow_combat16
+H10,Hard,crossbow_combat16,Crossbow,xenon_star_frozen,XENON,14,32,43.75,compute-node,external/tmpdir/minecraft_baselines_rl_seeds_20261019/xenon_star_frozen/crossbow_combat16
+H10,Hard,crossbow_combat16,Crossbow,bar_static_frozen,BAR-static (2025),8,32,25.0,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/bar_static_frozen/crossbow_combat16/evaluation
+H10,Hard,crossbow_combat16,Crossbow,psn_frozen,PSN (2026),6,32,18.75,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/recent_baselines_20261029/psn_frozen/crossbow_combat16/evaluation
+H10,Hard,crossbow_combat16,Crossbow,mineevolve_frozen,MineEvolve (2026),14,32,43.75,compute-node,external/HeuristicAgent_diamond/Minecraft/outputs/mineevolve_20261030/mineevolve_frozen/crossbow_combat16/evaluation
+H10,Hard,crossbow_combat16,Crossbow,cogrow_without_rl,CoGrow w/o RL,6,32,18.75,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/crossbow_combat16/eval_u000
+H10,Hard,crossbow_combat16,Crossbow,cogrow_with_rl,CoGrow w/ RL,7,32,21.875,compute-node,external/tmpdir/minecraft_tree_bottleneck_fullbptt_20261001/bottleneck_rounds/round_002/crossbow_combat16/eval_u005

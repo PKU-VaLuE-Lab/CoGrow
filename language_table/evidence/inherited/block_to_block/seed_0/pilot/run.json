@@ -1,0 +1,39 @@
+{
+  "config": {
+    "task": "block_to_block",
+    "method": "adaptive",
+    "output_dir": "${PROJECT_ROOT}/important_experiments/language_table_state_pilot_s0_v1/block_to_block/adaptive",
+    "spec": null,
+    "seed": 0,
+    "device": "cpu",
+    "total_steps": 1048576,
+    "num_envs": 8,
+    "eval_interval": 65536,
+    "codex_interval": 131072,
+    "eval_episodes": 64,
+    "final_episodes": 256,
+    "observation_protocol": "privileged geometric state, no pixels/language encoder",
+    "native_reward_scale": 0.01,
+    "distance_scale_m": 0.5,
+    "training_episode_cap": 200,
+    "initial_curriculum": {
+      "task": "block_to_block",
+      "revision": 0,
+      "leaves": [
+        {
+          "name": "complete_block_to_block",
+          "success_condition": {
+            "type": "native_success"
+          },
+          "reward": {
+            "goal_distance": 0.65,
+            "effector_source_distance": 0.15,
+            "effector_push_distance": 0.1
+          }
+        }
+      ]
+    },
+    "sb3_version": "2.3.2",
+    "torch_version": "2.4.1+cu121"
+  }
+}

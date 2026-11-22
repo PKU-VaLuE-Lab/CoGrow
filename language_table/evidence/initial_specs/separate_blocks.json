@@ -1,0 +1,17 @@
+{
+  "task": "separate_blocks",
+  "revision": 0,
+  "leaves": [
+    {
+      "name": "separate_blocks_complete",
+      "success_condition": {
+        "type": "native_success"
+      },
+      "reward": {
+        "goal_distance": 0.7,
+        "effector_source_distance": 0.1,
+        "effector_push_distance": 0.2
+      }
+    }
+  ]
+}

@@ -1,7 +1,0 @@
-{
-  "status": "passed",
-  "smoke_execution_frames": 8,
-  "smoke_original_schedule_frames": 16,
-  "checkpoint_count": 2,
-  "interface_validation": "runs/selected_craftax_3seed_20261020/scalar_diamond_corrected_20261026/interface_validation.json"
-}

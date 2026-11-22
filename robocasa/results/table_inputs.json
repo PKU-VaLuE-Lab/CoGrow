@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "run_id": "00_StartCoffeeMachine_beat",
+      "task": "StartCoffeeMachine",
+      "method": "CoGrow",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/00_StartCoffeeMachine_beat_163840.json",
+      "source_sha256": "3d36f1ec8c474da3f00e02b99b9b98e5da3c8dea5de332d5d4568d1ddfa7db87"
+    },
+    {
+      "run_id": "01_StartCoffeeMachine_ppo",
+      "task": "StartCoffeeMachine",
+      "method": "PPO native",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/01_StartCoffeeMachine_ppo_repeat_32768.json",
+      "source_sha256": "18878e8c4a0141854fe2236ad621517b8dbc9ac3fe415e4fc0223313667bb84b"
+    },
+    {
+      "run_id": "02_StartCoffeeMachine_fixed",
+      "task": "StartCoffeeMachine",
+      "method": "PPO+prior",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/02_StartCoffeeMachine_fixed_163840.json",
+      "source_sha256": "811dbffe08bdd067c5af18dc4d8124c582c89e5dff9841cb747f65af56aec96d"
+    },
+    {
+      "run_id": "03_StartCoffeeMachine_sac",
+      "task": "StartCoffeeMachine",
+      "method": "SAC",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/03_StartCoffeeMachine_sac_repeat_163840.json",
+      "source_sha256": "4f2fe2ea9c3a1e1354ab66580bdc56f8830d1d2926f408f7c022f9523734c8a5"
+    },
+    {
+      "run_id": "04_StartCoffeeMachine_pqn",
+      "task": "StartCoffeeMachine",
+      "method": "PQN-AC",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/04_StartCoffeeMachine_pqn_32768.json",
+      "source_sha256": "71469fe131be974bb068e7edb36eae90d8ad135e9f6c7bfefdbcbab6383fdbc5"
+    },
+    {
+      "run_id": "05_TurnOffMicrowave_beat",
+      "task": "TurnOffMicrowave",
+      "method": "CoGrow",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/05_TurnOffMicrowave_beat_131072.json",
+      "source_sha256": "c7da2ab26171e2994a2e6d6a5f2ba6c0b1f2f8f02381f3eaae654b117665ae3d"
+    },
+    {
+      "run_id": "06_TurnOffMicrowave_ppo",
+      "task": "TurnOffMicrowave",
+      "method": "PPO native",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/06_TurnOffMicrowave_ppo_32768.json",
+      "source_sha256": "945de28b2a67834108e0fd58301d17fe8ad26eeccdcf7831628ce191e1dd887a"
+    },
+    {
+      "run_id": "07_TurnOffMicrowave_fixed",
+      "task": "TurnOffMicrowave",
+      "method": "PPO+prior",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/07_TurnOffMicrowave_fixed_196608.json",
+      "source_sha256": "f8b9ebbfac5c75cb04bbcf99a100f54cbedac146ffaaa13fd8a2310a8d613355"
+    },
+    {
+      "run_id": "08_TurnOffMicrowave_sac",
+      "task": "TurnOffMicrowave",
+      "method": "SAC",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/08_TurnOffMicrowave_sac_repeat_196608.json",
+      "source_sha256": "0b81f959dd2c8c2293875da19b34c7529ae8576a07ddf6e70289a5202a6e65fb"
+    },
+    {
+      "run_id": "09_TurnOffMicrowave_pqn",
+      "task": "TurnOffMicrowave",
+      "method": "PQN-AC",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/09_TurnOffMicrowave_pqn_repeat_163840.json",
+      "source_sha256": "7bbc924d3dad0d624ffa67d9449d4a57e47d3495a8eb863c57b2f5b1783eb450"
+    },
+    {
+      "run_id": "10_CloseDrawer_beat",
+      "task": "CloseDrawer",
+      "method": "CoGrow",
+      "evidence_type": "author_reported_aggregate_retest",
+      "source": "author_updates/CloseDrawer_CoGrow_20261114.json",
+      "source_sha256": "dba00762f07c7ccf3e1f9137ab4f69d954ddc9d8211ffa1b87846236e2d98b4e"
+    },
+    {
+      "run_id": "11_CloseDrawer_ppo",
+      "task": "CloseDrawer",
+      "method": "PPO native",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/11_CloseDrawer_ppo_repeat_32768.json",
+      "source_sha256": "b6e94641e5a49ebb45c76b51cb9229cc4d7441b38f16655d28d796a1180fcff2"
+    },
+    {
+      "run_id": "12_CloseDrawer_fixed",
+      "task": "CloseDrawer",
+      "method": "PPO+prior",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/12_CloseDrawer_fixed_repeat_163840.json",
+      "source_sha256": "62f5a457b4480a2448bfdae9d5ab8f81565142198fcbed50d7c90a3bb1da7558"
+    },
+    {
+      "run_id": "13_CloseDrawer_sac",
+      "task": "CloseDrawer",
+      "method": "SAC",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/13_CloseDrawer_sac_repeat_163840.json",
+      "source_sha256": "bbb9d8dc9ecf594465a9948f303840d29e3dd0a8c7fdf110e602286239c91f62"
+    },
+    {
+      "run_id": "14_CloseDrawer_pqn",
+      "task": "CloseDrawer",
+      "method": "PQN-AC",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/14_CloseDrawer_pqn_163840.json",
+      "source_sha256": "398b0caeba41c839ed08665d4ec84c9821dc80a8afd4fe6216d6222a6cb53eab"
+    },
+    {
+      "run_id": "15_TurnOnMicrowave_beat",
+      "task": "TurnOnMicrowave",
+      "method": "CoGrow",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/15_TurnOnMicrowave_beat_196608.json",
+      "source_sha256": "051f5078646abc764f815e5af5933a834b28bbcd89750647ad0becc4a4f8b418"
+    },
+    {
+      "run_id": "16_TurnOnMicrowave_ppo",
+      "task": "TurnOnMicrowave",
+      "method": "PPO native",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/16_TurnOnMicrowave_ppo_32768.json",
+      "source_sha256": "0ff3b73ac141f970863ab5ecd281f70aed960ccde8960819c541a7ff2192e6a9"
+    },
+    {
+      "run_id": "17_TurnOnMicrowave_fixed",
+      "task": "TurnOnMicrowave",
+      "method": "PPO+prior",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/17_TurnOnMicrowave_fixed_163840.json",
+      "source_sha256": "b3f4ea3fdaeef12bf7209232cfb64084c302eca868d38bc865733f8a9db9b56c"
+    },
+    {
+      "run_id": "18_TurnOnMicrowave_sac",
+      "task": "TurnOnMicrowave",
+      "method": "SAC",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/18_TurnOnMicrowave_sac_repeat_163840.json",
+      "source_sha256": "5ab98e1603c75738f2dabe312ed71fd99e2f94c30bac4cc6dfbb33149ee32bad"
+    },
+    {
+      "run_id": "19_TurnOnMicrowave_pqn",
+      "task": "TurnOnMicrowave",
+      "method": "PQN-AC",
+      "evidence_type": "archived_episode_records",
+      "source": "independent_test/19_TurnOnMicrowave_pqn_repeat_98304.json",
+      "source_sha256": "3834a70b8ff29df75e7cd98935e0b693e67a3473fed3ba9657380b88ba9e39f8"
+    }
+  ]
+}

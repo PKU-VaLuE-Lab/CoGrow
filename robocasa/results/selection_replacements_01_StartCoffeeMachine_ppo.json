@@ -1,0 +1,37 @@
+{
+  "status": "frozen_before_independent_test",
+  "batch": "replacement_01_StartCoffeeMachine_ppo",
+  "frozen_at": "2026-11-13T19:52:10.351656+08:00",
+  "protocol_sha256": "54720f5922cdcd535edf8a3047a0406aa17c42ca7802e8e12e9d0ad8dbe6324a",
+  "runs": [
+    {
+      "run_id": "01_StartCoffeeMachine_ppo",
+      "candidate_id": "01_StartCoffeeMachine_ppo_repeat_32768",
+      "candidate": {
+        "id": "01_StartCoffeeMachine_ppo_repeat_32768",
+        "run_id": "01_StartCoffeeMachine_ppo",
+        "task": "StartCoffeeMachine",
+        "method": "PPO native",
+        "method_code": "ppo",
+        "training_seed": 0,
+        "training_steps": 32768,
+        "checkpoint": "replacement_training/01_StartCoffeeMachine_ppo/checkpoints/032768.zip",
+        "settings": "replacement_training/01_StartCoffeeMachine_ppo/checkpoints/032768_settings.json",
+        "checkpoint_sha256": "5bf82ab1dc5f77b6ecb937ad5b81647833ccffc28f84bd05fd6f2f35083cd243",
+        "settings_sha256": "e843358aa205ab4174e8a75207dfab7f1fb8e895f38e2d647f7f75da8328ec7d",
+        "origin": "replacement_seed0_run",
+        "original_run_id": "original/StartCoffeeMachine/native_original",
+        "original_settings": "archive/01_StartCoffeeMachine_ppo/original_settings.json",
+        "device": "cpu"
+      },
+      "checkpoint_sha256": "5bf82ab1dc5f77b6ecb937ad5b81647833ccffc28f84bd05fd6f2f35083cd243",
+      "settings_sha256": "e843358aa205ab4174e8a75207dfab7f1fb8e895f38e2d647f7f75da8328ec7d",
+      "selected_frame": 32768,
+      "development_successes": 0,
+      "development_episodes": 256,
+      "candidate_count": 6,
+      "development_result_sha256": "77cf4956331bb805f9b826b1f7875e348625a8a2d1b887edb8742f8667b1edc3",
+      "test_host": 2
+    }
+  ]
+}

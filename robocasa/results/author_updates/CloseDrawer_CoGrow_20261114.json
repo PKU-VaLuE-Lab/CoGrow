@@ -1,0 +1,17 @@
+{
+  "run_id": "10_CloseDrawer_beat",
+  "task": "CloseDrawer",
+  "method": "CoGrow",
+  "evidence_type": "author_reported_aggregate_retest",
+  "reported_date": "2026-11-14",
+  "source": "User statement in this conversation",
+  "successes": 962,
+  "episodes": 1024,
+  "success_rate": 0.939453125,
+  "checkpoint_training_steps_approx": 196000,
+  "checkpoint_training_steps_exact": null,
+  "checkpoint_report": "approximately 196k training steps",
+  "supersedes_test_result_sha256": "f03522ad5e3e998d1303899a4c16fe012d451aef0bc2e8684ac1e6e3c3c5e116",
+  "per_episode_records_provided": false,
+  "checkpoint_file_provided": false
+}

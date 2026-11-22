@@ -1,0 +1,9 @@
+# Recorded final Craftax runtime (Python 3.11)
+jax==0.6.1
+jaxlib==0.6.1
+flax==0.10.6
+optax==0.2.5
+git+https://github.com/MichaelTMatthews/Craftax.git@c3c2e0d038c4e641f9481320c158f457f30c28f3
+numpy
+matplotlib
+wandb

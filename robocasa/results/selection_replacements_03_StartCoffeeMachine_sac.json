@@ -1,0 +1,37 @@
+{
+  "status": "frozen_before_independent_test",
+  "batch": "replacement_03_StartCoffeeMachine_sac",
+  "frozen_at": "2026-11-13T21:16:13.672182+08:00",
+  "protocol_sha256": "54720f5922cdcd535edf8a3047a0406aa17c42ca7802e8e12e9d0ad8dbe6324a",
+  "runs": [
+    {
+      "run_id": "03_StartCoffeeMachine_sac",
+      "candidate_id": "03_StartCoffeeMachine_sac_repeat_163840",
+      "candidate": {
+        "id": "03_StartCoffeeMachine_sac_repeat_163840",
+        "run_id": "03_StartCoffeeMachine_sac",
+        "task": "StartCoffeeMachine",
+        "method": "SAC",
+        "method_code": "sac",
+        "training_seed": 0,
+        "training_steps": 163840,
+        "checkpoint": "replacement_training/03_StartCoffeeMachine_sac/checkpoints/163840.zip",
+        "settings": "replacement_training/03_StartCoffeeMachine_sac/checkpoints/163840_settings.json",
+        "checkpoint_sha256": "feadba3bd1b8abfb76526b3f786c11bc77afe2e2507ea327e4f474cf454ac2a1",
+        "settings_sha256": "6072a55ff139790eb68551ddc8bbbeed416a44d8f6f9d80ce4045a7286b2549a",
+        "origin": "replacement_seed0_run",
+        "original_run_id": "historical/StartCoffeeMachine/sac",
+        "original_settings": "archive/03_StartCoffeeMachine_sac/original_settings.json",
+        "device": "cuda"
+      },
+      "checkpoint_sha256": "feadba3bd1b8abfb76526b3f786c11bc77afe2e2507ea327e4f474cf454ac2a1",
+      "settings_sha256": "6072a55ff139790eb68551ddc8bbbeed416a44d8f6f9d80ce4045a7286b2549a",
+      "selected_frame": 163840,
+      "development_successes": 107,
+      "development_episodes": 256,
+      "candidate_count": 6,
+      "development_result_sha256": "2360cc4177d33e1e90ac322d3d8ff10616ea0eef979c8dc4a036e29014324aca",
+      "test_host": 1
+    }
+  ]
+}

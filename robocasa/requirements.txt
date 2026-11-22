@@ -1,0 +1,8 @@
+# Versions in the recovered experiment runtime.
+numpy==2.2.5
+torch==2.7.1
+stable-baselines3==2.7.1
+gymnasium==0.29.1
+mujoco==3.3.1
+robosuite==1.5.2
+# RoboCasa 1.0.1: install the official source checkout and its simulator assets.
