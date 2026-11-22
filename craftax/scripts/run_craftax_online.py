@@ -1,7 +1,6 @@
 """Run the weak-start online BEAT and its matched frozen-controller control."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -43,8 +42,7 @@ def main():
     parser.add_argument("--minimum-post-review", type=int, default=100_000_000)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--allow-policy-resume", action="store_true")
-    parser.add_argument("--python", type=Path,
-        default=Path("external/anaconda3/envs/heuristic-agent-diamond/bin/python"))
+    parser.add_argument("--python", type=Path, default=Path(sys.executable))
     args = parser.parse_args()
     jobs = Queue()
     failures = []
@@ -76,7 +74,7 @@ def main():
             config_path = directory / "config.json"
             if not existing:
                 config_path.write_text(json.dumps(config, indent=2)+"\n")
-            command = ["taskset", "-c", f"{gpu*16}-{gpu*16+15}", str(args.python), "-u", "-m", "beat.craftax.online",
+            command = [str(args.python), "-u", "-m", "beat.craftax.online",
                 "--config", str(config_path),
                 "--skills", str(ROOT / "assets/craftax/initial" / f"{task}.json"),
                 "--prior", str(ROOT / "assets/craftax/priors" / f"{task}.md"),
@@ -101,15 +99,9 @@ def main():
                 XLA_PYTHON_CLIENT_PREALLOCATE="false", OPENBLAS_NUM_THREADS="1",
                 OMP_NUM_THREADS="1", PYTHONUNBUFFERED="1")
             if not (directory / "provenance.json").exists():
-                sources = [*sorted((ROOT / "beat/craftax").glob("*.py")), ROOT / "beat/planner.py",
-                           ROOT / "assets/craftax/online_interface.txt",
-                           ROOT / "assets/craftax/observation_contract.txt",
-                           ROOT / "assets/craftax/initial" / f"{task}.json",
-                           ROOT / "assets/craftax/priors" / f"{task}.md"]
                 provenance = dict(command=command, model=args.model if arm == "online" else None,
                                   reasoning_effort=args.reasoning_effort if arm == "online" else None,
-                                  sha256={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-                                          for p in sources})
+                                  gpu=gpu, task=task, seed=seed, arm=arm)
                 (directory / "provenance.json").write_text(json.dumps(provenance, indent=2)+"\n")
             print(json.dumps(dict(event="launch", gpu=gpu, task=task, seed=seed, arm=arm)), flush=True)
             with (directory / "train.log").open("a" if existing else "w") as log:

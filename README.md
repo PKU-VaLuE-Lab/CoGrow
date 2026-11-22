@@ -16,13 +16,13 @@ Use a separate Python environment for each domain. From the repository root, run
 ```bash
 cd craftax
 pip install -r requirements.txt
-python scripts/run_craftax_online.py --python "$(command -v python)" --output runs/new \
+python scripts/run_craftax_online.py --output runs/new \
   --arms online --seeds 0 1 2 --gpus 0 1 2 3 --review-policy adaptive \
   --max-calls 12 --review-interval 50000000 --minimum-post-review 100000000 \
   --allow-architecture-change
 ```
 
-This launches all four tasks at 800M transitions. Initial tasks and priors are under `assets/craftax`; one complete 12-call trace is in `prompts/diamond_seed2`. Native learner entry: `python -m beat.craftax.native_experiment --help`; frozen checkpoint evaluation: `python scripts/evaluate_craftax_frozen.py --help`.
+This uses the current Python interpreter and launches all four tasks at 800M transitions; set `--gpus` to your available GPU IDs. Initial tasks and priors are under `assets/craftax`; one complete 12-call trace is in `prompts/diamond_seed2`. Native learner entry: `python -m beat.craftax.native_experiment --help`; frozen checkpoint evaluation: `python scripts/evaluate_craftax_frozen.py --help`.
 
 **RoboCasa** (Python 3.11):
 
