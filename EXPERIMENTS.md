@@ -17,7 +17,7 @@ The source is grouped by simulator to keep different historical runtimes separat
 ## Artifact status
 
 - RoboCasa selected models are included. The archived CloseDrawer CoGrow checkpoint corresponds to **575/1024** successes. The paper's later **962/1024** author-reported retest is preserved separately in `results/author_updates`; its matching checkpoint/episode record has not yet been recovered.
-- Craftax and Minecraft selected policy weights remain on the unavailable shared volume; the included results and prompt trace are real archived artifacts. The Minecraft table also contains historical summary-only baseline rows.
+- Nine selected Craftax SCALAR checkpoints are distributed separately in `cogrow-craftax-scalar-weights.tgz`; the three non-Diamond seed-0 checkpoints are not recovered. CoGrow/other Craftax and Minecraft selected weights remain unavailable. The included results and prompt trace are archived artifacts. The Minecraft table also contains historical summary-only baseline rows.
 - Language Table's paper values occur in the fixed-seed development histories. The recovered later checkpoints are not substituted for the paper's 9,961,472-step policies.
 
 Initial priors, observation features, training/reset schemes, and baseline adaptations follow the retained experiment configurations. The historical code is preserved; the packaging does not add a new candidate-acceptance procedure or rewrite old measurements.

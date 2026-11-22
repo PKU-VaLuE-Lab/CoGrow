@@ -38,6 +38,6 @@ Install official RoboCasa assets (the recovered installation reports RoboCasa 1.
 
 **Language Table**: install its upstream simulator, then run `python -m beat.language_table.train --task block_to_absolute --method beat --seed 0 --output-dir runs/new --spec assets/language_table/block_to_absolute.json`. Other tasks: `block_to_block`, `block_to_reloc`, `separate_blocks`; methods: `beat`, `ppo`, `sac`.
 
-The code uses the existing MIT license; bundled upstream code retains its own notices. The 20 RoboCasa weights are distributed with this package, separately from Git.
+The code uses the existing MIT license; bundled upstream code retains its own notices. The 20 RoboCasa weights are distributed with this package, separately from Git. The separate `cogrow-craftax-scalar-weights.tgz` contains nine selected SCALAR checkpoints; extract it under `craftax/weights/` (selection index: `craftax/weights/scalar_index.json`).
 
 See `EXPERIMENTS.md` for the experiment-to-file map and the few remaining artifacts needed to complete the historical release. No experiments were rerun for packaging.

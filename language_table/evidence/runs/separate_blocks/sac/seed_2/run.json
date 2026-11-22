@@ -1,0 +1,1135 @@
+{
+  "config": {
+    "task": "separate_blocks",
+    "method": "sac",
+    "output_dir": "${PROJECT_ROOT}/important_experiments/language_table_state_sac_high_throughput_s2_v1/separate_blocks/sac",
+    "spec": "${PROJECT_ROOT}/important_experiments/language_table_state_pilot/specs/separate_blocks.json",
+    "resume_from": null,
+    "resume_checkpoint": "final",
+    "seed": 2,
+    "device": "cuda",
+    "torch_num_threads": 1,
+    "total_steps": 20000000,
+    "num_envs": 32,
+    "eval_num_envs": 8,
+    "batch_size": 1024,
+    "sac_train_freq": 1,
+    "sac_gradient_steps": 1,
+    "n_steps": 256,
+    "n_epochs": 10,
+    "eval_interval": 262144,
+    "codex_interval": 131072,
+    "eval_episodes": 64,
+    "final_episodes": 256,
+    "observation_protocol": "privileged geometric state, no pixels/language encoder",
+    "native_reward_scale": 0.01,
+    "distance_scale_m": 0.5,
+    "training_episode_cap": 200,
+    "initial_curriculum": {
+      "task": "separate_blocks",
+      "revision": 0,
+      "leaves": [
+        {
+          "name": "separate_blocks_complete",
+          "success_condition": {
+            "type": "native_success"
+          },
+          "reward": {
+            "goal_distance": 0.7,
+            "effector_source_distance": 0.1,
+            "effector_push_distance": 0.2
+          }
+        }
+      ]
+    },
+    "resume": null,
+    "sb3_version": "2.3.2",
+    "torch_version": "2.4.1+cu121"
+  },
+  "evaluation_9961472": {
+    "episodes": 64,
+    "successes": 19,
+    "success_rate": 0.296875,
+    "mean_episode_length": 141.375,
+    "mean_final_goal_distance": 0.057158061368681956,
+    "phase_frames": [
+      9048,
+      0,
+      0
+    ],
+    "phase_completions": [
+      19,
+      0,
+      0
+    ],
+    "phase_attempts": [
+      64,
+      0,
+      0
+    ],
+    "evaluation_environment_steps": 12800,
+    "reset_seed_start": 70000000,
+    "total_frames": 9961472,
+    "revision": 0
+  },
+  "initial_curriculum": {
+    "task": "separate_blocks",
+    "revision": 0,
+    "leaves": [
+      {
+        "name": "separate_blocks_complete",
+        "success_condition": {
+          "type": "native_success"
+        },
+        "reward": {
+          "goal_distance": 0.7,
+          "effector_source_distance": 0.1,
+          "effector_push_distance": 0.2
+        }
+      }
+    ]
+  },
+  "root_goal_history": [
+    {
+      "episodes": 64,
+      "successes": 10,
+      "success_rate": 0.15625,
+      "mean_episode_length": 172.65625,
+      "mean_final_goal_distance": 0.044371916010277346,
+      "phase_frames": [
+        11050,
+        0,
+        0
+      ],
+      "phase_completions": [
+        10,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 0,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 6,
+      "success_rate": 0.09375,
+      "mean_episode_length": 181.34375,
+      "mean_final_goal_distance": 0.04810111862025224,
+      "phase_frames": [
+        11606,
+        0,
+        0
+      ],
+      "phase_completions": [
+        6,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 262144,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 6,
+      "success_rate": 0.09375,
+      "mean_episode_length": 181.34375,
+      "mean_final_goal_distance": 0.04619066391023807,
+      "phase_frames": [
+        11606,
+        0,
+        0
+      ],
+      "phase_completions": [
+        6,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 524288,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 6,
+      "success_rate": 0.09375,
+      "mean_episode_length": 181.34375,
+      "mean_final_goal_distance": 0.04618536721682176,
+      "phase_frames": [
+        11606,
+        0,
+        0
+      ],
+      "phase_completions": [
+        6,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 786432,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 6,
+      "success_rate": 0.09375,
+      "mean_episode_length": 181.34375,
+      "mean_final_goal_distance": 0.051538995263399556,
+      "phase_frames": [
+        11606,
+        0,
+        0
+      ],
+      "phase_completions": [
+        6,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 1048576,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 8,
+      "success_rate": 0.125,
+      "mean_episode_length": 175.234375,
+      "mean_final_goal_distance": 0.05369798587344121,
+      "phase_frames": [
+        11215,
+        0,
+        0
+      ],
+      "phase_completions": [
+        8,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 1310720,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 6,
+      "success_rate": 0.09375,
+      "mean_episode_length": 181.34375,
+      "mean_final_goal_distance": 0.04825030005304143,
+      "phase_frames": [
+        11606,
+        0,
+        0
+      ],
+      "phase_completions": [
+        6,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 1572864,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 7,
+      "success_rate": 0.109375,
+      "mean_episode_length": 178.28125,
+      "mean_final_goal_distance": 0.05900864483555779,
+      "phase_frames": [
+        11410,
+        0,
+        0
+      ],
+      "phase_completions": [
+        7,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 1835008,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 11,
+      "success_rate": 0.171875,
+      "mean_episode_length": 165.96875,
+      "mean_final_goal_distance": 0.06797083445280805,
+      "phase_frames": [
+        10622,
+        0,
+        0
+      ],
+      "phase_completions": [
+        11,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 2097152,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 17,
+      "success_rate": 0.265625,
+      "mean_episode_length": 147.5,
+      "mean_final_goal_distance": 0.0521820499570822,
+      "phase_frames": [
+        9440,
+        0,
+        0
+      ],
+      "phase_completions": [
+        17,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 2359296,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 30,
+      "success_rate": 0.46875,
+      "mean_episode_length": 107.71875,
+      "mean_final_goal_distance": 0.054109843620608444,
+      "phase_frames": [
+        6894,
+        0,
+        0
+      ],
+      "phase_completions": [
+        30,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 2621440,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 25,
+      "success_rate": 0.390625,
+      "mean_episode_length": 122.90625,
+      "mean_final_goal_distance": 0.05648685700271017,
+      "phase_frames": [
+        7866,
+        0,
+        0
+      ],
+      "phase_completions": [
+        25,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 2883584,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 31,
+      "success_rate": 0.484375,
+      "mean_episode_length": 104.359375,
+      "mean_final_goal_distance": 0.0582409478097361,
+      "phase_frames": [
+        6679,
+        0,
+        0
+      ],
+      "phase_completions": [
+        31,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 3145728,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 23,
+      "success_rate": 0.359375,
+      "mean_episode_length": 128.984375,
+      "mean_final_goal_distance": 0.05699639117665356,
+      "phase_frames": [
+        8255,
+        0,
+        0
+      ],
+      "phase_completions": [
+        23,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 3407872,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 23,
+      "success_rate": 0.359375,
+      "mean_episode_length": 128.90625,
+      "mean_final_goal_distance": 0.06398866175550211,
+      "phase_frames": [
+        8250,
+        0,
+        0
+      ],
+      "phase_completions": [
+        23,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 3670016,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 26,
+      "success_rate": 0.40625,
+      "mean_episode_length": 120.328125,
+      "mean_final_goal_distance": 0.0722187348837906,
+      "phase_frames": [
+        7701,
+        0,
+        0
+      ],
+      "phase_completions": [
+        26,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 3932160,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 28,
+      "success_rate": 0.4375,
+      "mean_episode_length": 113.71875,
+      "mean_final_goal_distance": 0.05819449107912078,
+      "phase_frames": [
+        7278,
+        0,
+        0
+      ],
+      "phase_completions": [
+        28,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 4194304,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 29,
+      "success_rate": 0.453125,
+      "mean_episode_length": 110.53125,
+      "mean_final_goal_distance": 0.04605733399876044,
+      "phase_frames": [
+        7074,
+        0,
+        0
+      ],
+      "phase_completions": [
+        29,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 4456448,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 25,
+      "success_rate": 0.390625,
+      "mean_episode_length": 122.984375,
+      "mean_final_goal_distance": 0.07825722378765931,
+      "phase_frames": [
+        7871,
+        0,
+        0
+      ],
+      "phase_completions": [
+        25,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 4718592,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 23,
+      "success_rate": 0.359375,
+      "mean_episode_length": 129.140625,
+      "mean_final_goal_distance": 0.07484875309455674,
+      "phase_frames": [
+        8265,
+        0,
+        0
+      ],
+      "phase_completions": [
+        23,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 4980736,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 22,
+      "success_rate": 0.34375,
+      "mean_episode_length": 132.359375,
+      "mean_final_goal_distance": 0.056829571390835554,
+      "phase_frames": [
+        8471,
+        0,
+        0
+      ],
+      "phase_completions": [
+        22,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 5242880,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 21,
+      "success_rate": 0.328125,
+      "mean_episode_length": 135.25,
+      "mean_final_goal_distance": 0.08912033848423562,
+      "phase_frames": [
+        8656,
+        0,
+        0
+      ],
+      "phase_completions": [
+        21,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 5505024,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 17,
+      "success_rate": 0.265625,
+      "mean_episode_length": 147.359375,
+      "mean_final_goal_distance": 0.08274531085771741,
+      "phase_frames": [
+        9431,
+        0,
+        0
+      ],
+      "phase_completions": [
+        17,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 5767168,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 14,
+      "success_rate": 0.21875,
+      "mean_episode_length": 156.796875,
+      "mean_final_goal_distance": 0.07793295161536662,
+      "phase_frames": [
+        10035,
+        0,
+        0
+      ],
+      "phase_completions": [
+        14,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 6029312,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 17,
+      "success_rate": 0.265625,
+      "mean_episode_length": 147.5625,
+      "mean_final_goal_distance": 0.06312800586420053,
+      "phase_frames": [
+        9444,
+        0,
+        0
+      ],
+      "phase_completions": [
+        17,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 6291456,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 20,
+      "success_rate": 0.3125,
+      "mean_episode_length": 138.390625,
+      "mean_final_goal_distance": 0.07478903900118894,
+      "phase_frames": [
+        8857,
+        0,
+        0
+      ],
+      "phase_completions": [
+        20,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 6553600,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 20,
+      "success_rate": 0.3125,
+      "mean_episode_length": 138.359375,
+      "mean_final_goal_distance": 0.060348800919200585,
+      "phase_frames": [
+        8855,
+        0,
+        0
+      ],
+      "phase_completions": [
+        20,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 6815744,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 20,
+      "success_rate": 0.3125,
+      "mean_episode_length": 138.671875,
+      "mean_final_goal_distance": 0.10083036468313367,
+      "phase_frames": [
+        8875,
+        0,
+        0
+      ],
+      "phase_completions": [
+        20,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 7077888,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 25,
+      "success_rate": 0.390625,
+      "mean_episode_length": 123.0,
+      "mean_final_goal_distance": 0.05350523906599847,
+      "phase_frames": [
+        7872,
+        0,
+        0
+      ],
+      "phase_completions": [
+        25,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 7340032,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 14,
+      "success_rate": 0.21875,
+      "mean_episode_length": 156.71875,
+      "mean_final_goal_distance": 0.09112449992699112,
+      "phase_frames": [
+        10030,
+        0,
+        0
+      ],
+      "phase_completions": [
+        14,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 7602176,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 24,
+      "success_rate": 0.375,
+      "mean_episode_length": 125.984375,
+      "mean_final_goal_distance": 0.07383088017559203,
+      "phase_frames": [
+        8063,
+        0,
+        0
+      ],
+      "phase_completions": [
+        24,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 7864320,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 25,
+      "success_rate": 0.390625,
+      "mean_episode_length": 122.875,
+      "mean_final_goal_distance": 0.05005721286261178,
+      "phase_frames": [
+        7864,
+        0,
+        0
+      ],
+      "phase_completions": [
+        25,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 8126464,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 18,
+      "success_rate": 0.28125,
+      "mean_episode_length": 144.453125,
+      "mean_final_goal_distance": 0.05833991875988431,
+      "phase_frames": [
+        9245,
+        0,
+        0
+      ],
+      "phase_completions": [
+        18,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 8388608,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 16,
+      "success_rate": 0.25,
+      "mean_episode_length": 150.59375,
+      "mean_final_goal_distance": 0.0633054201334744,
+      "phase_frames": [
+        9638,
+        0,
+        0
+      ],
+      "phase_completions": [
+        16,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 8650752,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 21,
+      "success_rate": 0.328125,
+      "mean_episode_length": 135.140625,
+      "mean_final_goal_distance": 0.06762687545051449,
+      "phase_frames": [
+        8649,
+        0,
+        0
+      ],
+      "phase_completions": [
+        21,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 8912896,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 20,
+      "success_rate": 0.3125,
+      "mean_episode_length": 138.375,
+      "mean_final_goal_distance": 0.06417549897696517,
+      "phase_frames": [
+        8856,
+        0,
+        0
+      ],
+      "phase_completions": [
+        20,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 9175040,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 13,
+      "success_rate": 0.203125,
+      "mean_episode_length": 159.734375,
+      "mean_final_goal_distance": 0.05364795601417427,
+      "phase_frames": [
+        10223,
+        0,
+        0
+      ],
+      "phase_completions": [
+        13,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 9437184,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 18,
+      "success_rate": 0.28125,
+      "mean_episode_length": 144.546875,
+      "mean_final_goal_distance": 0.0773265025964065,
+      "phase_frames": [
+        9251,
+        0,
+        0
+      ],
+      "phase_completions": [
+        18,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 9699328,
+      "revision": 0
+    },
+    {
+      "episodes": 64,
+      "successes": 19,
+      "success_rate": 0.296875,
+      "mean_episode_length": 141.375,
+      "mean_final_goal_distance": 0.057158061368681956,
+      "phase_frames": [
+        9048,
+        0,
+        0
+      ],
+      "phase_completions": [
+        19,
+        0,
+        0
+      ],
+      "phase_attempts": [
+        64,
+        0,
+        0
+      ],
+      "evaluation_environment_steps": 12800,
+      "reset_seed_start": 70000000,
+      "total_frames": 9961472,
+      "revision": 0
+    }
+  ],
+  "run_summary": {
+    "task": "separate_blocks",
+    "method": "sac",
+    "seed": 2,
+    "source_family": "sac_high_throughput",
+    "available_latest_frames": 15859712,
+    "paper_frames": 9961472,
+    "paper_checkpoint_available": false,
+    "resume": null,
+    "initial_curriculum": {
+      "task": "separate_blocks",
+      "revision": 0,
+      "leaves": [
+        {
+          "name": "separate_blocks_complete",
+          "success_condition": {
+            "type": "native_success"
+          },
+          "reward": {
+            "goal_distance": 0.7,
+            "effector_source_distance": 0.1,
+            "effector_push_distance": 0.2
+          }
+        }
+      ]
+    }
+  }
+}

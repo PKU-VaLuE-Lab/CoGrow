@@ -1,7 +1,10 @@
 __pycache__/
 *.pyc
 .venv*/
-**/runs/
+/craftax/runs/
+/robocasa/runs/
+/minecraft/runs/
+/language_table/runs/
 **/third_party/MineStudio/
 **/third_party/craftax/
 **/third_party/robocasa/
@@ -13,5 +16,5 @@ __pycache__/
 **/weights/**/*.pt
 **/weights/**/*.pth
 **/weights/**/*.msgpack
-**/models/
+/minecraft/assets/models/
 .env

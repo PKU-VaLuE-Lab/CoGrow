@@ -1,0 +1,134 @@
+[
+  {
+    "method": "scalar",
+    "task": "collect_diamond",
+    "seed": 0,
+    "frames": 697303040,
+    "development_successes": 35,
+    "development_episodes": 256,
+    "status": "included",
+    "checkpoint": "scalar/collect_diamond/s0/000697303040.msgpack",
+    "bytes": 166031920
+  },
+  {
+    "method": "scalar",
+    "task": "enter_dungeon",
+    "seed": 0,
+    "frames": 767033344,
+    "development_successes": 93,
+    "development_episodes": 256,
+    "status": "not_recovered",
+    "checkpoint": null,
+    "bytes": null
+  },
+  {
+    "method": "scalar",
+    "task": "unlock_gnomish_ladder",
+    "seed": 0,
+    "frames": 767033344,
+    "development_successes": 26,
+    "development_episodes": 256,
+    "status": "not_recovered",
+    "checkpoint": null,
+    "bytes": null
+  },
+  {
+    "method": "scalar",
+    "task": "enter_gnomish_mines",
+    "seed": 0,
+    "frames": 567803904,
+    "development_successes": 6,
+    "development_episodes": 256,
+    "status": "not_recovered",
+    "checkpoint": null,
+    "bytes": null
+  },
+  {
+    "method": "scalar",
+    "task": "collect_diamond",
+    "seed": 1,
+    "frames": 677380096,
+    "development_successes": 36,
+    "development_episodes": 256,
+    "status": "included",
+    "checkpoint": "scalar/collect_diamond/s1/000677380096.msgpack",
+    "bytes": 166031920
+  },
+  {
+    "method": "scalar",
+    "task": "enter_dungeon",
+    "seed": 1,
+    "frames": 757071872,
+    "development_successes": 94,
+    "development_episodes": 256,
+    "status": "included",
+    "checkpoint": "scalar/enter_dungeon/s1/000757071872.msgpack",
+    "bytes": 97964030
+  },
+  {
+    "method": "scalar",
+    "task": "unlock_gnomish_ladder",
+    "seed": 1,
+    "frames": 747110400,
+    "development_successes": 32,
+    "development_episodes": 256,
+    "status": "included",
+    "checkpoint": "scalar/unlock_gnomish_ladder/s1/000747110400.msgpack",
+    "bytes": 114981000
+  },
+  {
+    "method": "scalar",
+    "task": "enter_gnomish_mines",
+    "seed": 1,
+    "frames": 776994816,
+    "development_successes": 7,
+    "development_episodes": 256,
+    "status": "included",
+    "checkpoint": "scalar/enter_gnomish_mines/s1/000776994816.msgpack",
+    "bytes": 123489485
+  },
+  {
+    "method": "scalar",
+    "task": "collect_diamond",
+    "seed": 2,
+    "frames": 776994816,
+    "development_successes": 33,
+    "development_episodes": 256,
+    "status": "included",
+    "checkpoint": "scalar/collect_diamond/s2/000776994816.msgpack",
+    "bytes": 166031920
+  },
+  {
+    "method": "scalar",
+    "task": "enter_dungeon",
+    "seed": 2,
+    "frames": 587726848,
+    "development_successes": 95,
+    "development_episodes": 256,
+    "status": "included",
+    "checkpoint": "scalar/enter_dungeon/s2/000587726848.msgpack",
+    "bytes": 97964030
+  },
+  {
+    "method": "scalar",
+    "task": "unlock_gnomish_ladder",
+    "seed": 2,
+    "frames": 767033344,
+    "development_successes": 33,
+    "development_episodes": 256,
+    "status": "included",
+    "checkpoint": "scalar/unlock_gnomish_ladder/s2/000767033344.msgpack",
+    "bytes": 114981000
+  },
+  {
+    "method": "scalar",
+    "task": "enter_gnomish_mines",
+    "seed": 2,
+    "frames": 776994816,
+    "development_successes": 5,
+    "development_episodes": 256,
+    "status": "included",
+    "checkpoint": "scalar/enter_gnomish_mines/s2/000776994816.msgpack",
+    "bytes": 123489485
+  }
+]
