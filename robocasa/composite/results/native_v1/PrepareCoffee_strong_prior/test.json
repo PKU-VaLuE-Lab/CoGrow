@@ -1,0 +1,807 @@
+{
+  "episodes": 32,
+  "successes": 0,
+  "environment_steps": 57600,
+  "records": [
+    {
+      "seed": 92000000,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.590586338884703,
+        "place1": 0.18290656057696283,
+        "reach2": 0.3493727648241807,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.006754347306112257,
+        "place1": 0.18290656057696283,
+        "reach2": 0.0057471366737639725,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000001,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.5771102435286822,
+        "place1": 0.1660893603872454,
+        "reach2": 0.7335059561644846,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.0027239724685460863,
+        "place1": 0.1660893603872454,
+        "reach2": 0.002468691782562767,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000002,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.6121036495565061,
+        "place1": 0.1722892375955745,
+        "reach2": 0.4336034229138327,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.025191078902456865,
+        "place1": 0.17224970219469626,
+        "reach2": 0.01757179145972168,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000003,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.47034471807019745,
+        "place1": 0.15981366611529496,
+        "reach2": 0.547233865120981,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.005364896279508287,
+        "place1": 0.1598134704642305,
+        "reach2": 0.005088545096273337,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000004,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.6727682741760762,
+        "place1": 0.18035422904635653,
+        "reach2": 0.7285892891802991,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.05927272203011003,
+        "place1": 0.18034703669681992,
+        "reach2": 0.0868801729453549,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000005,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.5810752525602836,
+        "place1": 0.17344243425727277,
+        "reach2": 0.5328374764544065,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.005178659389584491,
+        "place1": 0.1733926998671496,
+        "reach2": 0.004130150468651917,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000006,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.4193661080972878,
+        "place1": 0.17744237423902776,
+        "reach2": 0.3265561077853523,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.024968302829058136,
+        "place1": 0.17744237113486883,
+        "reach2": 0.02118020755692004,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000007,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.5088816484930451,
+        "place1": 0.1798122086929715,
+        "reach2": 0.38238676222371465,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.016035973928240115,
+        "place1": 0.17980744632003234,
+        "reach2": 0.01323022848083589,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000008,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.488111873049203,
+        "place1": 0.16060749109621422,
+        "reach2": 0.4254786267793685,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.0013725129029384935,
+        "place1": 0.160607473123216,
+        "reach2": 0.0017185934954791937,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000009,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.5177760361351963,
+        "place1": 0.19172228716505993,
+        "reach2": 0.33687776699261796,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.011789116257761814,
+        "place1": 0.19169533654911697,
+        "reach2": 0.007777513449748699,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000010,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.5934535296542618,
+        "place1": 0.16870159707453886,
+        "reach2": 0.3613094174912348,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 1.2079846600985272e-05,
+        "place1": 0.16870158823313425,
+        "reach2": 1.1085012865642626e-05,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000011,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.7126486021279841,
+        "place1": 0.1715551988909645,
+        "reach2": 0.350760253481338,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.0006625742358941883,
+        "place1": 0.171532785028953,
+        "reach2": 0.0003735410099960488,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000012,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.5362662468741631,
+        "place1": 0.1792287404928797,
+        "reach2": 0.3153422275445749,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.09583676410395216,
+        "place1": 0.17914702206797134,
+        "reach2": 0.07243329221910974,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000013,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.579165664039147,
+        "place1": 0.17722810813867387,
+        "reach2": 0.5267776151966813,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.002741821111296996,
+        "place1": 0.17722603418528315,
+        "reach2": 0.003903643782090523,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000014,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.7052021721261742,
+        "place1": 0.1806541887080986,
+        "reach2": 0.6185496572768833,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 3.67586459720321e-05,
+        "place1": 0.1806374041363324,
+        "reach2": 2.348437707651323e-05,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000015,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.43226241988291103,
+        "place1": 0.16859867069581552,
+        "reach2": 0.7535796287882599,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.002204732486571335,
+        "place1": 0.1685931749297723,
+        "reach2": 0.002214032836954467,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000016,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.5660215269035921,
+        "place1": 0.18303678707608645,
+        "reach2": 0.3707092206543905,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.006569141022092427,
+        "place1": 0.18303215895793376,
+        "reach2": 0.004795651541669139,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000017,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.6191672993810753,
+        "place1": 0.17960786678571405,
+        "reach2": 0.5856908100699356,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.0006648470993464267,
+        "place1": 0.17958690004731281,
+        "reach2": 0.0007276570022770686,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000018,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.4601417871005908,
+        "place1": 0.1702018051661881,
+        "reach2": 0.4359034547120508,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.0006437322398105891,
+        "place1": 0.17014562603125627,
+        "reach2": 0.0007189520801606864,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000019,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.41361519219921195,
+        "place1": 0.15420515474969287,
+        "reach2": 0.8075202040677546,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.02464610243995227,
+        "place1": 0.15420514825495998,
+        "reach2": 0.02497993031618754,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000020,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.6150237656746879,
+        "place1": 0.15231001621488147,
+        "reach2": 0.7210848538793674,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.012274809862720022,
+        "place1": 0.1522580561116859,
+        "reach2": 0.01363704524459781,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000021,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.6366727187693917,
+        "place1": 0.17381380006205518,
+        "reach2": 0.8216674226559588,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 1.1590110938249666e-05,
+        "place1": 0.17381128863339657,
+        "reach2": 1.0444474916011242e-05,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000022,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.5999822835476164,
+        "place1": 0.15210762563052432,
+        "reach2": 0.662978085730934,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.001507155156168687,
+        "place1": 0.15210476231547232,
+        "reach2": 0.0020319764842831973,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000023,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.38517603405790457,
+        "place1": 0.1882252816635588,
+        "reach2": 0.35950624989034285,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.03137682815401537,
+        "place1": 0.18821550708601775,
+        "reach2": 0.03673898321816784,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000024,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.5300076384146213,
+        "place1": 0.1718859811868824,
+        "reach2": 0.6454970257894238,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.0002690416178286532,
+        "place1": 0.1718819309681002,
+        "reach2": 0.0002385125078601404,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000025,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.6819085955577878,
+        "place1": 0.17033089259667375,
+        "reach2": 0.6219257673424222,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.0032555152384444288,
+        "place1": 0.17032674759640792,
+        "reach2": 0.003481152069762233,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000026,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.48512409292959,
+        "place1": 0.17903861867170662,
+        "reach2": 0.6979191052157317,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.03901591618777145,
+        "place1": 0.17902467117662332,
+        "reach2": 0.057804804704796035,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000027,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.5641211205810566,
+        "place1": 0.18154825283694406,
+        "reach2": 0.8308047436239427,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 1.0715342476143722e-05,
+        "place1": 0.1815131907547569,
+        "reach2": 9.32799836430433e-06,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000028,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.6481979370705678,
+        "place1": 0.17956222133387567,
+        "reach2": 0.39991306372988333,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 1.4265913141391166e-06,
+        "place1": 0.17955198280855933,
+        "reach2": 7.839081658178086e-07,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000029,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.3521086546746222,
+        "place1": 0.16818654894232937,
+        "reach2": 0.4725842215290871,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.006898699067294002,
+        "place1": 0.1681823912258936,
+        "reach2": 0.006467140500120356,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000030,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.7285496932606035,
+        "place1": 0.1735065942001992,
+        "reach2": 0.7253022147611801,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.002096777008718993,
+        "place1": 0.17350658374289338,
+        "reach2": 0.001977572803263645,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    },
+    {
+      "seed": 92000031,
+      "success": false,
+      "length": 1800,
+      "max_metrics": {
+        "reach1": 0.4494592042840192,
+        "place1": 0.16941527477360868,
+        "reach2": 0.4347520369681174,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      },
+      "terminal_metrics": {
+        "reach1": 0.0018467945974244928,
+        "place1": 0.16940479787754015,
+        "reach2": 0.002047965659990186,
+        "place2": 0.0,
+        "finish": 0.0,
+        "done1": 0.0,
+        "done2": 0.0,
+        "success": 0.0
+      }
+    }
+  ]
+}

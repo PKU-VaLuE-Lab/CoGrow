@@ -1,0 +1,57 @@
+{
+  "task": "ArrangeTea",
+  "method": "strong_prior",
+  "output": ".",
+  "seed": 1,
+  "steps": 65536,
+  "num_envs": 4,
+  "dev_episodes": 8,
+  "test_episodes": 32,
+  "model": "gpt-6-luna",
+  "proxy": "",
+  "eval_workers": 4,
+  "resume": false,
+  "variant": "v3",
+  "base_std": 0.05,
+  "evaluate_only": false,
+  "initial_spec": [
+    {
+      "until": "done2",
+      "weights": {
+        "reach2": 0.1,
+        "fine2": 0.1,
+        "contact2": 0.1,
+        "grasp2": 0.15,
+        "lift2": 0.15,
+        "carry2": 0.15,
+        "place2": 0.25
+      }
+    },
+    {
+      "until": "done1",
+      "weights": {
+        "reach1": 0.1,
+        "fine1": 0.1,
+        "contact1": 0.1,
+        "grasp1": 0.15,
+        "lift1": 0.15,
+        "carry1": 0.15,
+        "place1": 0.25
+      }
+    },
+    {
+      "until": "success",
+      "weights": {
+        "handle_reach": 0.2,
+        "door_close": 0.5,
+        "release": 0.15,
+        "finish": 0.15
+      }
+    }
+  ],
+  "phase_capacity": 3,
+  "width": 128,
+  "training_budget_includes_both_candidate_branches": true,
+  "evaluation_budget_separate": true,
+  "planner_backend": "not used or pending"
+}

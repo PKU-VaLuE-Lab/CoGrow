@@ -1,0 +1,13 @@
+{
+  "method": "cogrow",
+  "adapted_accepted": false,
+  "development_episodes": 8,
+  "original_successes": 2,
+  "adapted_successes": 2,
+  "action_options": [
+    "--noise-scale",
+    "0.5"
+  ],
+  "selection": "Higher full-chain development successes; retain original on ties.",
+  "test_seed_base": 94000000
+}

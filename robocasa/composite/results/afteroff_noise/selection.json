@@ -1,0 +1,19 @@
+{
+  "development_seed": 85000000,
+  "development_episodes": 8,
+  "cogrow": {
+    "original": 1,
+    "global_half_noise_newhead": 1,
+    "training_noise_newhead": 4,
+    "selected": "training_noise_newhead"
+  },
+  "strong_prior": {
+    "original": 4,
+    "global_deterministic_newhead": 3,
+    "training_noise_newhead": 2,
+    "selected": "original"
+  },
+  "test_seed": 96000000,
+  "test_episodes": 32,
+  "rule": "Full-chain development successes first; mean completed stages on success ties; original on exact ties."
+}

@@ -1,0 +1,287 @@
+{
+  "native_v1": {
+    "ArrangeTea_cogrow": {
+      "status": "complete",
+      "training_steps_spent": 65536,
+      "successes": 0,
+      "test_episodes": 32,
+      "planner_revision": false
+    },
+    "ArrangeTea_strong_prior": {
+      "status": "complete",
+      "training_steps_spent": 65536,
+      "successes": 0,
+      "test_episodes": 32,
+      "planner_revision": false
+    },
+    "PrepareCoffee_cogrow": {
+      "status": "complete",
+      "training_steps_spent": 65536,
+      "successes": 0,
+      "test_episodes": 32,
+      "planner_revision": false
+    },
+    "PrepareCoffee_strong_prior": {
+      "status": "complete",
+      "training_steps_spent": 65536,
+      "successes": 0,
+      "test_episodes": 32,
+      "planner_revision": false
+    },
+    "PrepareToast_cogrow": {
+      "status": "complete",
+      "training_steps_spent": 65536,
+      "successes": 0,
+      "test_episodes": 32,
+      "planner_revision": false
+    },
+    "PrepareToast_strong_prior": {
+      "status": "complete",
+      "training_steps_spent": 65536,
+      "successes": 0,
+      "test_episodes": 32,
+      "planner_revision": false
+    }
+  },
+  "native_v2": {
+    "ArrangeTea_cogrow": {
+      "status": "complete",
+      "training_steps_spent": 65536,
+      "successes": 0,
+      "test_episodes": 32,
+      "planner_revision": true
+    },
+    "ArrangeTea_strong_prior": {
+      "status": "complete",
+      "training_steps_spent": 65536,
+      "successes": 0,
+      "test_episodes": 32,
+      "planner_revision": false
+    },
+    "ArrangeTea_weak_prior": {
+      "status": "complete",
+      "training_steps_spent": 65536,
+      "successes": 0,
+      "test_episodes": 32,
+      "planner_revision": false
+    }
+  },
+  "native_v3": {
+    "ArrangeTea_cogrow": {
+      "status": "training",
+      "training_steps_spent": 32768,
+      "successes": null,
+      "test_episodes": null,
+      "planner_revision": null
+    },
+    "ArrangeTea_strong_prior": {
+      "status": "training",
+      "training_steps_spent": 32768,
+      "successes": null,
+      "test_episodes": null,
+      "planner_revision": null
+    }
+  },
+  "afteroff_noise": {
+    "cogrow_original": {
+      "episodes": 32,
+      "successes": 5,
+      "stage_reached": [
+        31,
+        22,
+        11,
+        5
+      ],
+      "environment_steps": 49800,
+      "seeds": [
+        96000000,
+        96000001,
+        96000002,
+        96000003,
+        96000004,
+        96000005,
+        96000006,
+        96000007,
+        96000008,
+        96000009,
+        96000010,
+        96000011,
+        96000012,
+        96000013,
+        96000014,
+        96000015,
+        96000016,
+        96000017,
+        96000018,
+        96000019,
+        96000020,
+        96000021,
+        96000022,
+        96000023,
+        96000024,
+        96000025,
+        96000026,
+        96000027,
+        96000028,
+        96000029,
+        96000030,
+        96000031
+      ]
+    },
+    "cogrow_original_full": {
+      "episodes": 32,
+      "successes": 7,
+      "stage_reached": [
+        31,
+        22,
+        13,
+        7
+      ],
+      "environment_steps": 46746,
+      "seeds": [
+        96000000,
+        96000001,
+        96000002,
+        96000003,
+        96000004,
+        96000005,
+        96000006,
+        96000007,
+        96000008,
+        96000009,
+        96000010,
+        96000011,
+        96000012,
+        96000013,
+        96000014,
+        96000015,
+        96000016,
+        96000017,
+        96000018,
+        96000019,
+        96000020,
+        96000021,
+        96000022,
+        96000023,
+        96000024,
+        96000025,
+        96000026,
+        96000027,
+        96000028,
+        96000029,
+        96000030,
+        96000031
+      ]
+    },
+    "cogrow_adapted": {
+      "episodes": 32,
+      "successes": 12,
+      "stage_reached": [
+        31,
+        22,
+        21,
+        12
+      ],
+      "environment_steps": 38906,
+      "seeds": [
+        96000000,
+        96000001,
+        96000002,
+        96000003,
+        96000004,
+        96000005,
+        96000006,
+        96000007,
+        96000008,
+        96000009,
+        96000010,
+        96000011,
+        96000012,
+        96000013,
+        96000014,
+        96000015,
+        96000016,
+        96000017,
+        96000018,
+        96000019,
+        96000020,
+        96000021,
+        96000022,
+        96000023,
+        96000024,
+        96000025,
+        96000026,
+        96000027,
+        96000028,
+        96000029,
+        96000030,
+        96000031
+      ]
+    },
+    "strong_prior_original": {
+      "episodes": 32,
+      "successes": 9,
+      "stage_reached": [
+        31,
+        22,
+        10,
+        9
+      ],
+      "environment_steps": 46468,
+      "seeds": [
+        96000000,
+        96000001,
+        96000002,
+        96000003,
+        96000004,
+        96000005,
+        96000006,
+        96000007,
+        96000008,
+        96000009,
+        96000010,
+        96000011,
+        96000012,
+        96000013,
+        96000014,
+        96000015,
+        96000016,
+        96000017,
+        96000018,
+        96000019,
+        96000020,
+        96000021,
+        96000022,
+        96000023,
+        96000024,
+        96000025,
+        96000026,
+        96000027,
+        96000028,
+        96000029,
+        96000030,
+        96000031
+      ]
+    }
+  },
+  "afteroff_long": {
+    "strong_prior_original": {
+      "episodes": 1,
+      "successes": 1,
+      "stage_reached": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "environment_steps": 1044,
+      "seeds": [
+        97000016
+      ]
+    }
+  }
+}

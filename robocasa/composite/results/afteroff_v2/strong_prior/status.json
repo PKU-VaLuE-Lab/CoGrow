@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "method": "strong_prior",
+  "environment_steps": 18667,
+  "prerequisite_steps": 13035,
+  "learning_steps": 5632,
+  "successes": 6,
+  "completed_training_episodes": 16,
+  "discarded_failed_entries": 9,
+  "preserves_fresh_reset_controller": true,
+  "invalid_entry_learning_transitions": 0
+}

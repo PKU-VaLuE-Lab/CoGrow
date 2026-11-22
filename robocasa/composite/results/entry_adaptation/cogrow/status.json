@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "method": "cogrow",
+  "environment_steps": 18596,
+  "prerequisite_steps": 13476,
+  "learning_steps": 5120,
+  "successes": 20,
+  "target": "on",
+  "completed_training_episodes": 38,
+  "deterministic_entry": false
+}

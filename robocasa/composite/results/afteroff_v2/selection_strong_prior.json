@@ -1,0 +1,20 @@
+{
+  "method": "strong_prior",
+  "adapted_accepted": false,
+  "development_seed": 85000000,
+  "development_episodes": 8,
+  "original_score": [
+    4,
+    2.875
+  ],
+  "adapted_score": [
+    3,
+    2.75
+  ],
+  "rule": "Lexicographic full-chain success count then mean completed stages; original on exact ties.",
+  "test_seed": 95000000,
+  "test_episodes": 16,
+  "action_options": [
+    "--deterministic"
+  ]
+}

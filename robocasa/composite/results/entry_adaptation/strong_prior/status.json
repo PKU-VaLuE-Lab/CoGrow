@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "method": "strong_prior",
+  "environment_steps": 16386,
+  "prerequisite_steps": 10754,
+  "learning_steps": 5632,
+  "successes": 10,
+  "target": "on",
+  "completed_training_episodes": 24,
+  "deterministic_entry": true
+}

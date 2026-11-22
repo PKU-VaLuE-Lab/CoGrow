@@ -1,0 +1,48 @@
+{
+  "action": "revise",
+  "rationale": "Across development runs, reach1 peaked at 0.72 and fine1 at 0.34, with occasional contact, but grasp1 and lift1 stayed at zero. Terminal approach metrics also fell near zero, and no object was placed. The earliest bottleneck is turning kettle approach and finger contact into a grasp and lift; tray proximity alone does not show a successful handoff. Split at lifted1, then done1, so the placement phase can recover a lost grasp. The final phase combines mug handling and cabinet closure; closure rewards are gated until both objects are done. This is a proposal for evaluation, not a claim of improved performance.",
+  "leaves": [
+    {
+      "until": "lifted1",
+      "weights": {
+        "reach1": 0.15,
+        "fine1": 0.2,
+        "contact1": 0.25,
+        "grasp1": 0.25,
+        "lift1": 0.15
+      }
+    },
+    {
+      "until": "done1",
+      "weights": {
+        "reach1": 0.06,
+        "fine1": 0.06,
+        "contact1": 0.1,
+        "grasp1": 0.16,
+        "lift1": 0.2,
+        "carry1": 0.2,
+        "place1": 0.22
+      }
+    },
+    {
+      "until": "success",
+      "weights": {
+        "reach2": 0.15,
+        "fine2": 0.15,
+        "contact2": 0.15,
+        "grasp2": 0.15,
+        "lift2": 0.1,
+        "carry2": 0.09,
+        "place2": 0.09,
+        "handle_reach": 0.03,
+        "door_close": 0.06,
+        "release": 0.03
+      }
+    }
+  ],
+  "head_sources": [
+    0,
+    0,
+    0
+  ]
+}

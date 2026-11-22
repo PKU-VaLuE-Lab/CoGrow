@@ -1,0 +1,30 @@
+{
+  "task": "PrepareCoffee",
+  "method": "cogrow",
+  "output": ".",
+  "seed": 0,
+  "steps": 65536,
+  "num_envs": 4,
+  "dev_episodes": 8,
+  "test_episodes": 32,
+  "model": "gpt-6-luna",
+  "proxy": "",
+  "initial_spec": [
+    {
+      "until": "success",
+      "weights": {
+        "reach1": 0.2,
+        "place1": 0.2,
+        "reach2": 0.2,
+        "place2": 0.2,
+        "finish": 0.2
+      }
+    }
+  ],
+  "phase_capacity": 3,
+  "width": 128,
+  "training_budget_includes_both_candidate_branches": true,
+  "evaluation_budget_separate": true,
+  "eval_workers": 4,
+  "planner_backend": "unavailable; no online revision"
+}

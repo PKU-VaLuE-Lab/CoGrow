@@ -1,0 +1,6 @@
+{
+  "required_stages": 8,
+  "test_seed": 97000000,
+  "episodes": 32,
+  "selection": "Frozen from four-stage development; no eight-stage tuning."
+}

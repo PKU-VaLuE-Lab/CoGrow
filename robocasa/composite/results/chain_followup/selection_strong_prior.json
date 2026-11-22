@@ -1,0 +1,12 @@
+{
+  "method": "strong_prior",
+  "adapted_accepted": false,
+  "development_episodes": 8,
+  "original_successes": 6,
+  "adapted_successes": 1,
+  "action_options": [
+    "--deterministic"
+  ],
+  "selection": "Higher full-chain development successes; retain original on ties.",
+  "test_seed_base": 94000000
+}

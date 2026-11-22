@@ -1,0 +1,172 @@
+{
+  "seed": 80000000,
+  "control": "fixed_base",
+  "diagnostic_only": true,
+  "cabinet_class": "HingeCabinet",
+  "handle_ids": [],
+  "action_split_indexes": {
+    "right": [
+      0,
+      6
+    ],
+    "right_gripper": [
+      6,
+      7
+    ],
+    "base": [
+      7,
+      10
+    ],
+    "torso": [
+      10,
+      11
+    ]
+  },
+  "handle_names": {
+    "left_handle_name": "cab_2_main_group_left_door_handle_handle",
+    "right_handle_name": "cab_2_main_group_right_door_handle_handle",
+    "handle_name": null
+  },
+  "actual_handle_geoms": [
+    "cab_2_main_group_left_door_handle_g0",
+    "cab_2_main_group_left_door_handle_g1",
+    "cab_2_main_group_left_door_handle_g2",
+    "cab_2_main_group_left_door_handle_g3",
+    "cab_2_main_group_left_door_handle_reg_main",
+    "cab_2_main_group_right_door_handle_g0",
+    "cab_2_main_group_right_door_handle_g1",
+    "cab_2_main_group_right_door_handle_g2",
+    "cab_2_main_group_right_door_handle_g3",
+    "cab_2_main_group_right_door_handle_reg_main"
+  ],
+  "proprio_shapes": {
+    "robot0_joint_pos": [
+      7
+    ],
+    "robot0_joint_pos_cos": [
+      7
+    ],
+    "robot0_joint_pos_sin": [
+      7
+    ],
+    "robot0_joint_vel": [
+      7
+    ],
+    "robot0_joint_acc": [
+      7
+    ],
+    "robot0_eef_pos": [
+      3
+    ],
+    "robot0_eef_quat": [
+      4
+    ],
+    "robot0_eef_quat_site": [
+      4
+    ],
+    "robot0_gripper_qpos": [
+      2
+    ],
+    "robot0_gripper_qvel": [
+      2
+    ],
+    "robot0_base_pos": [
+      3
+    ],
+    "robot0_base_quat": [
+      4
+    ],
+    "robot0_base_to_eef_pos": [
+      3
+    ],
+    "robot0_base_to_eef_quat": [
+      4
+    ],
+    "robot0_base_to_eef_quat_site": [
+      4
+    ],
+    "robot0_proprio-state": [
+      68
+    ]
+  },
+  "length": 2250,
+  "native_success": false,
+  "action_mean": [
+    0.01124036921084755,
+    -0.04768233182612393,
+    -0.05504378163711064,
+    0.046415620035284925,
+    0.014715991988674635,
+    -0.023264920763257476,
+    0.006306373500782583,
+    0.0,
+    0.0,
+    0.0,
+    -0.07773217989214593,
+    -0.056757141650861334
+  ],
+  "action_std": [
+    0.27367305704599204,
+    0.3643754307915065,
+    0.3118692963612785,
+    0.2600645083911464,
+    0.26665439982077954,
+    0.3083899969820284,
+    0.30854709852489826,
+    0.0,
+    0.0,
+    0.0,
+    0.24371799894148416,
+    0.2467053959636618
+  ],
+  "clipping_fraction": [
+    0.00044444444444444447,
+    0.004,
+    0.0017777777777777779,
+    0.0,
+    0.0,
+    0.0008888888888888889,
+    0.00044444444444444447,
+    0.0,
+    0.0008888888888888889,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "positive_mode_fraction": 0.41644444444444445,
+  "mode_flip_fraction": 0.4637616718541574,
+  "base_displacement": 0.1632839952688616,
+  "base_path_length": 2.1756055053925363,
+  "eef_distance_initial": 0.3798242418397069,
+  "eef_distance_min": 0.28335546374910425,
+  "eef_distance_final": 0.5050463525918184,
+  "max_metrics": {
+    "reach1": 0.38886687697891986,
+    "place1": 0.05185274695403782,
+    "reach2": 0.21403613918929418,
+    "place2": 0.33194368236888827,
+    "finish": 0.12013855963611675,
+    "done1": 0.0,
+    "done2": 0.0,
+    "success": 0.0,
+    "fine1": 0.02895700032220379,
+    "contact1": 0.0,
+    "grasp1": 0.0,
+    "lift1": 0.0,
+    "carry1": 0.0,
+    "grasped1": 0.0,
+    "lifted1": 0.0,
+    "fine2": 0.003085507859000124,
+    "contact2": 0.0,
+    "grasp2": 0.0,
+    "lift2": 0.0,
+    "carry2": 0.0,
+    "grasped2": 0.0,
+    "lifted2": 0.0,
+    "cab_closed": 0.0,
+    "door_close": 0.12013855963611675,
+    "handle_reach": 0.0,
+    "objects_done": 0.0,
+    "release": 0.0
+  }
+}

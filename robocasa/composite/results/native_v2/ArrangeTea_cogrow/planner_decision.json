@@ -1,0 +1,47 @@
+{
+  "action": "revise",
+  "rationale": "The earliest bottleneck is approaching and grasping the kettle: across both development measurements and recent episodes, contact1, grasp1, and lift1 stay at zero. Reach and place maxima sometimes rise, but terminal reach falls near zero and no object is completed, so those broad signals are not producing a grasp. Split the skill to focus first on kettle contact and grasp, then on completing both object placements, and only then on cabinet closure. This preserves the grasp handoff while letting the next skill recover if the grasp is lost; cabinet rewards begin only after objects_done. The candidate still requires PPO adaptation and matched fresh-reset complete-task evaluation.",
+  "leaves": [
+    {
+      "until": "grasped1",
+      "weights": {
+        "reach1": 0.15,
+        "fine1": 0.2,
+        "contact1": 0.3,
+        "grasp1": 0.35
+      }
+    },
+    {
+      "until": "objects_done",
+      "weights": {
+        "reach1": 0.04,
+        "fine1": 0.05,
+        "contact1": 0.05,
+        "grasp1": 0.07,
+        "lift1": 0.17,
+        "carry1": 0.1,
+        "place1": 0.14,
+        "reach2": 0.07,
+        "fine2": 0.08,
+        "contact2": 0.06,
+        "grasp2": 0.06,
+        "lift2": 0.03,
+        "carry2": 0.03,
+        "place2": 0.05
+      }
+    },
+    {
+      "until": "success",
+      "weights": {
+        "handle_reach": 0.3,
+        "door_close": 0.45,
+        "release": 0.25
+      }
+    }
+  ],
+  "head_sources": [
+    0,
+    0,
+    0
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "reason": "Parallel evaluation replaces serial evaluation at saved training block boundary.",
+  "resumed_checkpoint": "warm_2.zip",
+  "discarded_interactions": "Partial serial development episodes are not counted as results; no training block is rerun.",
+  "evaluation_workers": 4
+}

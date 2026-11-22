@@ -41,3 +41,5 @@ Install official RoboCasa assets (the recovered installation reports RoboCasa 1.
 The code uses the existing MIT license; bundled upstream code retains its own notices. The 20 RoboCasa weights are distributed with this package, separately from Git. The separate `cogrow-craftax-scalar-weights.tgz` contains nine selected SCALAR checkpoints; extract it under `craftax/weights/` (selection index: `craftax/weights/scalar_index.json`).
 
 See `EXPERIMENTS.md` for the experiment-to-file map and the few remaining artifacts needed to complete the historical release. No experiments were rerun for packaging.
+
+The [RoboCasa extension](robocasa/composite/README.md) includes three native composite tasks and a continuous microwave skill-transfer experiment. [Results and failure analysis](robocasa/composite/RESULTS.md) report the new measurements. To use the supplied weights, unpack `cogrow-anonymous.zip` and `cogrow-robocasa-extension.zip` into the same directory, then run the example from `cogrow-anonymous/robocasa/composite/`.

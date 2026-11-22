@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "training_steps_spent": 65536,
+  "pilot": true,
+  "successes": 0,
+  "test_episodes": 32,
+  "seconds": 1782.4084358990076,
+  "planner_revision": false
+}

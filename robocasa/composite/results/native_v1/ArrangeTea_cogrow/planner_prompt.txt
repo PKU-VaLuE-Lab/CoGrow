@@ -1,0 +1,44 @@
+You are the CoGrow planner for one native RoboCasa composite task. Optimize
+native complete-task success using ONLY the supplied run evidence. Do not use
+other runs or held-out tests. Physics, native reset, 12-dimensional actions,
+observations, episode horizon, PPO and interaction budget cannot change.
+
+Start from the supplied whole-task leaf. Compare the last TWO fresh-root
+development checkpoints. If native success improves, keep the specification.
+Otherwise diagnose the earliest persistent unmet prerequisite using per-episode
+maximum metrics, terminal metrics and completed-episode denominators. A low
+time-average contact score is not proof that contact never happened. Task reward
+or partial completion is never full success. Zero versus zero native success
+does not establish an improvement.
+
+If skills interfere, propose at most three sequential leaves, each cloned from
+an existing trained head. Do not insert a scripted policy, movement target,
+action mask or external successful state. Preserve useful approach shaping.
+Avoid an attraction to an already completed object that blocks later actions;
+isolate pick/place, second-object manipulation, and final closure/retreat only
+when the observed bottleneck warrants it. Use the actual native predicate and
+metric source. Finishing coffee requires the mug under the dispenser, machine
+on and retreat; completing toast/tea requires BOTH object placements and closure.
+Do not confuse reaching an object with placing it. A proposed change must name
+one physical hypothesis and an observable failure signal. All final decisions
+are validated by matched fresh-root episodes after controller adaptation.
+
+Reply with JSON only:
+{"action":"keep","reason":"..."}
+or
+{"action":"revise","reason":"evidence and hypothesis","failure_signal":"...",
+ "leaves":[{"until":"done1","weights":{"reach1":0.4,"place1":0.6}},
+           {"until":"done2","weights":{"reach2":0.4,"place2":0.6}},
+           {"until":"success","weights":{"finish":1.0}}],
+ "head_sources":[0,0,0]}.
+
+The shown leaves are a schema example, not a mandatory decomposition. Allowed
+conditions: done1, done2, success; final leaf must use success. Reward weights
+use reach1, place1, reach2, place2, finish, are nonnegative and sum to <=1 per
+leaf. Keep native reward weight 1. No occupancy reward or phase bonus is added.
+Up to three leaves and existing source heads only. Actions can be KEEP or a
+SeqAnd refinement; XOR is not implemented in this composite pilot. Do not claim
+that it tests XOR. This is a development pilot, not the paper's final evaluation.
+
+CURRENT RUN
+{"prior": {"task": "ArrangeTea", "horizon": 2250, "robocasa_version": "1.0.1", "instruction": "Pick the kettle from the counter and place it on the tray. Then pick the mug from the cabinet and place it on the tray. Then close the cabinet doors.", "native_success_source": "    def _check_success(self):\n        obj1_container_contact = OU.check_obj_in_receptacle(self, \"obj\", \"container\")\n        obj2_container_contact = OU.check_obj_in_receptacle(self, \"obj2\", \"container\")\n        cab_closed = self.cab.is_closed(env=self)\n        gripper_obj_far = OU.gripper_obj_far(\n            self\n        )  # no need to check all gripper objs far bc all objs in the same place\n\n        return (\n            obj1_container_contact\n            and obj2_container_contact\n            and gripper_obj_far\n            and cab_closed\n        )\n", "metric_source": "    def measure(self):\n        n=self.native\n        eef,obj,target,second,destination=self.geometry()\n        near=lambda a,b:float(np.exp(-np.linalg.norm(a-b)/.3))\n        if self.task=='PrepareCoffee':\n            done1=bool(n.coffee_machine.check_receptacle_placement_for_pouring(n,'obj'))\n            done2=bool(n.coffee_machine._turned_on)\n            finish=float(done1 and done2)*float(n.coffee_machine.gripper_button_far(n) and OU.gripper_obj_far(n))\n            place2=float(done2)\n        else:\n            done1=bool(OU.check_obj_in_receptacle(n,'obj','container'))\n            done2=bool(OU.check_obj_fixture_contact(n,'obj2',n.counter) if self.task=='PrepareToast'\n                       else OU.check_obj_in_receptacle(n,'obj2','container'))\n            door=n.cab.get_door_state(n) if hasattr(n.cab,'get_door_state') else {}\n            finish=(float(np.mean([1-np.clip(v,0,1) for v in door.values()]))\n                    if door else float(n.cab.is_closed(env=n)))\n            place2=1. if done2 else near(second,destination)\n        return dict(reach1=near(eef,obj),place1=1. if done1 else near(obj,target),\n                    reach2=near(eef,second),place2=place2,finish=finish,\n                    done1=float(done1),done2=float(done2),success=float(n._check_success()))\n", "metric_geometry_source": "    def geometry(self):\n        n=self.native\n        eef=np.array(n.sim.data.site_xpos[n.robots[0].eef_site_id['right']])\n        obj=self.position('obj')\n        if self.task=='PrepareCoffee':\n            machine=n.coffee_machine\n            target=np.array(n.sim.data.site_xpos[n.sim.model.site_name2id(machine.naming_prefix+'receptacle_place_site')])\n            buttons=[n.sim.data.geom_xpos[n.sim.model.geom_name2id(machine.naming_prefix+x)]\n                     for x in machine._start_button_names]\n            second=np.array(min(buttons,key=lambda p:np.linalg.norm(p-eef)))\n            destination=second\n        else:\n            target=self.position('container')\n            second=self.position('obj2')\n            destination=(np.array(n.counter.pos) if self.task=='PrepareToast' else target)\n        return eef,obj,target,second,destination\n"}, "spec": [{"until": "success", "weights": {"reach1": 0.2, "place1": 0.2, "reach2": 0.2, "place2": 0.2, "finish": 0.2}}], "development": [{"training_steps": 16384, "episodes": 8, "successes": 0, "mean_episode_max": {"reach1": 0.5425082479845349, "place1": 0.0897702478353602, "reach2": 0.18416718852020053, "place2": 0.37435823696993986, "finish": 0.06462920482341104, "done1": 0.0, "done2": 0.0, "success": 0.0}, "mean_terminal": {"reach1": 0.02676114500338824, "place1": 0.0897333699635234, "reach2": 0.005000864163235872, "place2": 0.3742623342703863, "finish": 0.04152909941834238, "done1": 0.0, "done2": 0.0, "success": 0.0}}, {"training_steps": 32768, "episodes": 8, "successes": 0, "mean_episode_max": {"reach1": 0.3709858188502439, "place1": 0.08903247898129893, "reach2": 0.1535446762357367, "place2": 0.369042549304996, "finish": 0.09739818552551177, "done1": 0.0, "done2": 0.0, "success": 0.0}, "mean_terminal": {"reach1": 0.01717753127005694, "place1": 0.0890269701936659, "reach2": 0.01420586652214648, "place2": 0.3689255129527347, "finish": 0.0665371461301186, "done1": 0.0, "done2": 0.0, "success": 0.0}}], "completed_training_episodes": [{"length": 2250, "max_metrics": {"reach1": 0.5448382863048759, "place1": 0.11837877098028407, "reach2": 0.033733869411995084, "place2": 0.25920235631782174, "finish": 0.0478345819088693, "done1": 0, "done2": 0, "success": 0}, "success": false, "terminal_metrics": {"reach1": 0.006606694887048592, "place1": 0.11837877098028407, "reach2": 0.0017648626537779529, "place2": 0.25919666878786674, "finish": 0.021448535200270236, "done1": 0.0, "done2": 0.0, "success": 0.0}}, {"length": 2250, "max_metrics": {"reach1": 0.37753133304417485, "place1": 0.1627668942949394, "reach2": 0.42585068064883563, "place2": 0.35664119981218323, "finish": 0.3213001983364543, "done1": 0, "done2": 0, "success": 0}, "success": false, "terminal_metrics": {"reach1": 0.020624968789536933, "place1": 0.16276660974785367, "reach2": 0.039817338274928636, "place2": 0.32861928997194995, "finish": 0.25973932987525145, "done1": 0.0, "done2": 0.0, "success": 0.0}}, {"length": 2250, "max_metrics": {"reach1": 0.5015055995828492, "place1": 0.1217720277618268, "reach2": 0.19653376619119647, "place2": 0.1548056982212544, "finish": 0.04922307852137414, "done1": 0, "done2": 0, "success": 0}, "success": false, "terminal_metrics": {"reach1": 0.028939900536088078, "place1": 0.12167254180009823, "reach2": 0.02854371859715251, "place2": 0.15477753656104754, "finish": 0.04922307852137414, "done1": 0.0, "done2": 0.0, "success": 0.0}}, {"length": 2250, "max_metrics": {"reach1": 0.37398688663547175, "place1": 0.07973971590480897, "reach2": 0.045074774855026464, "place2": 0.504850435039817, "finish": 0.08419382474428705, "done1": 0, "done2": 0, "success": 0}, "success": false, "terminal_metrics": {"reach1": 0.03553152312014873, "place1": 0.07973879323986938, "reach2": 0.0130087053498221, "place2": 0.5047950125708829, "finish": 0.03988021331827529, "done1": 0.0, "done2": 0.0, "success": 0.0}}]}

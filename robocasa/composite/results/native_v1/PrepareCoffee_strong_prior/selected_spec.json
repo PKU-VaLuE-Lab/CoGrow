@@ -1,0 +1,22 @@
+[
+  {
+    "until": "done1",
+    "weights": {
+      "reach1": 0.4,
+      "place1": 0.6
+    }
+  },
+  {
+    "until": "done2",
+    "weights": {
+      "reach2": 0.4,
+      "place2": 0.6
+    }
+  },
+  {
+    "until": "success",
+    "weights": {
+      "finish": 1.0
+    }
+  }
+]

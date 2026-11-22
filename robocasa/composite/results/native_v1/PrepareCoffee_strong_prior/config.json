@@ -1,0 +1,40 @@
+{
+  "task": "PrepareCoffee",
+  "method": "strong_prior",
+  "output": ".",
+  "seed": 0,
+  "steps": 65536,
+  "num_envs": 4,
+  "dev_episodes": 8,
+  "test_episodes": 32,
+  "model": "gpt-6-luna",
+  "proxy": "",
+  "initial_spec": [
+    {
+      "until": "done1",
+      "weights": {
+        "reach1": 0.4,
+        "place1": 0.6
+      }
+    },
+    {
+      "until": "done2",
+      "weights": {
+        "reach2": 0.4,
+        "place2": 0.6
+      }
+    },
+    {
+      "until": "success",
+      "weights": {
+        "finish": 1.0
+      }
+    }
+  ],
+  "phase_capacity": 3,
+  "width": 128,
+  "training_budget_includes_both_candidate_branches": true,
+  "evaluation_budget_separate": true,
+  "eval_workers": 4,
+  "planner_backend": "not used or pending"
+}
