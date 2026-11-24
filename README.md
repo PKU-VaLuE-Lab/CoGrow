@@ -2,6 +2,8 @@
 
 Anonymous research release. The historical Python package name `beat` is retained so saved checkpoints remain loadable.
 
+For the RoboCasa one-shot AI reward baseline, run `python launch.py --run 02_StartCoffeeMachine_fixed --ai-prior --prior-scene initial_scene.png --output runs/coffee_ai` from `robocasa/`. Supply a PNG of the initial native scene. The vision-language model sees this image, the task and success definitions, and the available reward features. It chooses one fixed potential before training. To initialize adaptive CoGrow with that exact reward, add `--initial-ai-reward runs/coffee_ai/initial_ai_reward.json` to the corresponding CoGrow launch. The native composite trainer also accepts `--method ai_prior --prior-scene initial_scene.png` and `--initial-ai-reward`. The archived fixed-prior results use the original hand-designed rewards.
+
 | Experiment | Code and inputs | Results |
 |---|---|---|
 | Full Craftax (Tables 2/12; learning and prior curves) | `craftax/beat`, `craftax/assets`, `craftax/prompts` | `craftax/results` |

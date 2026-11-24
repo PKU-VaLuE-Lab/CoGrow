@@ -37,7 +37,8 @@ class Census(BaseCallback):
         super().__init__(); self.episodes=[]; self.active={}
     def _on_step(self):
         for i,info in enumerate(self.locals['infos']):
-            row=self.active.setdefault(i,dict(length=0,max_metrics={}))
+            row=self.active.setdefault(i,dict(length=0,max_metrics={},training_return=0.))
+            row['training_return']+=float(self.locals['rewards'][i])
             row['length']+=1
             row['last_metrics']=dict(info['metrics'])
             if 'diagnostics' in info:
@@ -164,13 +165,26 @@ def main(a):
     env_class,root,prior_spec=interface(a.variant)
     spec=prior_spec(a.task) if a.method=='strong_prior' else root()
     if a.initial_spec_path is not None:spec=json.loads(a.initial_spec_path.read_text())
-    write(a.output/('resume_config.json' if a.resume else 'config.json'),dict(**{k:str(v) if isinstance(v,Path) else v for k,v in vars(a).items()},
-          initial_spec=spec,phase_capacity=3,width=128,
-          training_budget_includes_both_candidate_branches=True,evaluation_budget_separate=True))
-    env=SubprocVecEnv([make_env(a.task,spec,a.seed+i,a.variant) for i in range(a.num_envs)],start_method='spawn')
+    env=None
     evaluation=env_class(a.task,spec,a.seed+1000)
     try:
         prior=evaluation.prior();write(a.output/'native_task.json',prior)
+        if a.method=='ai_prior' or a.initial_ai_reward or a.write_prior_only:
+            from beat.robocasa.initial_reward import initial_weights
+            if a.method not in ('ai_prior','cogrow') or a.initial_spec_path:
+                raise ValueError('Choose one reward source for ai_prior or cogrow')
+            saved=a.output/'initial_ai_reward.json'
+            source=saved if a.resume and saved.exists() else a.initial_ai_reward
+            keys=prior.get('reward_keys',root()[0]['weights'].keys())
+            weights=initial_weights(a.task,prior,keys,'native + 2*(Phi_next-Phi)',a.output,
+                                    a.model,a.proxy,source,a.prior_scene)
+            spec=[dict(until='success',weights=weights)]
+            evaluation.set_spec(spec)
+        if a.write_prior_only:return
+        env=SubprocVecEnv([make_env(a.task,spec,a.seed+i,a.variant) for i in range(a.num_envs)],start_method='spawn')
+        write(a.output/('resume_config.json' if a.resume else 'config.json'),dict(**{k:str(v) if isinstance(v,Path) else v for k,v in vars(a).items()},
+              initial_spec=spec,phase_capacity=3,width=128,
+              training_budget_includes_both_candidate_branches=True,evaluation_budget_separate=True))
         if a.initial_checkpoint is not None:
             learner=PPO.load(a.initial_checkpoint,env=env,device='cpu')
             learner.seed=a.seed;learner.set_random_seed(a.seed)
@@ -239,11 +253,16 @@ def main(a):
             pilot=True,successes=final['successes'],test_episodes=final['episodes'],
             seconds=time.monotonic()-start,planner_revision=proposal is not None))
         print(a.task,a.method,'complete',summary(final),flush=True)
-    finally:env.close();evaluation.close()
+    finally:
+        if env is not None:env.close()
+        evaluation.close()
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--task',choices=TASKS,required=True)
-    p.add_argument('--method',choices=['cogrow','strong_prior','weak_prior'],required=True)
+    p.add_argument('--method',choices=['cogrow','ai_prior','strong_prior','weak_prior'],required=True)
+    p.add_argument('--write-prior-only',action='store_true',help='Save a shared reward before starting either learner')
+    p.add_argument('--prior-scene',type=Path,help='Native reset image for VLM reward generation')
+    p.add_argument('--initial-ai-reward',type=Path,help='Reuse initial_ai_reward.json for a matched start')
     p.add_argument('--output',type=Path,required=True);p.add_argument('--seed',type=int,default=0)
     p.add_argument('--steps',type=int,default=65536);p.add_argument('--num-envs',type=int,default=4)
     p.add_argument('--dev-episodes',type=int,default=8);p.add_argument('--test-episodes',type=int,default=32)

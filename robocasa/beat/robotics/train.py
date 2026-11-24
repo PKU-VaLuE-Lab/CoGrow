@@ -124,6 +124,8 @@ class OnlineControl(BaseCallback):
         self.focus_queue, self.focus_index, self.focus_start = ["root"], 0, 0
         self.deferred_focus_call = None
         self.last_progress = 0
+        self.episode_returns = np.zeros(args.num_envs)
+        self.episode_native_returns = np.zeros(args.num_envs)
         self.reset_statistics = {}
         self._pending_episode_starts = {}
 
@@ -136,6 +138,8 @@ class OnlineControl(BaseCallback):
         getter = getattr(self.model, 'get_env', None)
         infos = getattr(getter() if getter else None, 'reset_infos', ())
         if indices is None:
+            self.episode_returns.fill(0)
+            self.episode_native_returns.fill(0)
             self._pending_episode_starts.clear()
             indices = range(len(infos))
         for index in indices:
@@ -254,7 +258,9 @@ class OnlineControl(BaseCallback):
 
     def _on_step(self):
         self._observe_learner_step()
+        self.episode_returns += self.locals["rewards"]
         for index, (info, done) in enumerate(zip(self.locals["infos"], self.locals["dones"])):
+            self.episode_native_returns[index] += info["native_reward"]
             self._commit_training_start(index)
             phase = info["phase_id"]
             self.phase_frames[phase] += 1
@@ -276,6 +282,10 @@ class OnlineControl(BaseCallback):
                     self.phase_diagnostic_sums[phase][key] = self.phase_diagnostic_sums[phase].get(key, 0.) + value
                     self.phase_diagnostic_minima[phase][key] = min(self.phase_diagnostic_minima[phase].get(key, value), value)
             if done:
+                self.emit("training_episode_return", worker=index, revision=self.curriculum["revision"],
+                          objective_return=float(self.episode_returns[index]),
+                          native_return=float(self.episode_native_returns[index]))
+                self.episode_returns[index] = self.episode_native_returns[index] = 0.
                 self.episodes += 1
                 native_success = bool(info.get("episode_success", info["is_success"]))
                 self.training_successes += int(native_success)
@@ -548,7 +558,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--benchmark", choices=["robosuite", "robocasa"], default="robosuite")
     p.add_argument("--task", required=True)
-    p.add_argument("--method", choices=["beat", "fixed", "ppo", "sac"], required=True)
+    p.add_argument("--method", choices=["beat", "fixed", "ai_prior", "ppo", "sac"], required=True)
+    p.add_argument("--prior-scene", help="Initial native scene PNG for VLM reward generation")
+    p.add_argument("--initial-ai-reward", help="Reuse a saved initial_ai_reward.json with ai_prior or beat")
     p.add_argument('--beat-learner', choices=['ppo','sac'], default='ppo',
                    help='Explicit BEAT learner variant; SAC currently supports only the microwave own-entry interface')
     p.add_argument('--sac-value-feedback', action='store_true',
@@ -583,6 +595,9 @@ def main():
                    help='Explicit versioned common PPO prior/observation/learner candidate JSON')
     p.add_argument('--eval-workers',type=int,default=1)
     args = p.parse_args()
+    if (args.method == 'ai_prior' or args.initial_ai_reward) and (
+            args.benchmark != 'robocasa' or args.method not in ('ai_prior','beat') or args.beat_learner != 'ppo'):
+        p.error('The AI reward prior is for RoboCasa PPO (ai_prior or beat)')
     args.experiment = json.loads(Path(args.experiment_config).read_text()) if args.experiment_config else None
     if args.sac_value_feedback and args.beat_learner != 'sac':
         p.error('SAC value feedback requires the explicit BEAT-SAC learner')
@@ -694,8 +709,6 @@ def main():
         planner.validate_curriculum(curriculum)
         planner.validate_controls({k:v for k,v in config.items() if k in planner.CONTROL_KEYS},
                                   replay_supported=env_class.frontier_replay_supported)
-    write(args.output / "settings.json", {**vars(args), "output":str(args.output),
-         "initial_curriculum":curriculum, "initial_config":config})
     reward_mode = "sparse" if args.method == "ppo" else "dense" if args.method == "sac" else "curriculum"
     if args.benchmark == "robocasa" and args.method == "sac":
         reward_mode = "curriculum"  # Same fixed generic prior as the PPO control arm.
@@ -711,6 +724,27 @@ def main():
         if args.experiment:
             from beat.robocasa.optimization import enrich_prior
             prior = enrich_prior(prior, args.experiment)
+        if args.method == 'ai_prior' or args.initial_ai_reward:
+            from beat.robocasa.initial_reward import initial_weights
+            reward = curriculum['leaves'][0]['reward']
+            facts = {k:v for k,v in prior.items() if k not in ('optimization_protocol','native_source_file')}
+            rule = {k:config[k] for k in ('shaping_rule','gamma','dense_reward_scale',
+                    'dense_metric_weight','distance_scale','front_offset') if k in config}
+            rule.setdefault('shaping_rule', 'potential')
+            rule['formula'] = ('native + scale*(Phi_next-Phi) + dense_metric_weight*Phi_next'
+                               if rule['shaping_rule']=='progress' else
+                               'native + scale*(gamma*Phi_next-Phi) + dense_metric_weight*Phi_next; '
+                               'discounted potential uses zero next potential on termination')
+            weights = initial_weights(args.task, facts, set(reward)-{'phase_bonus','native'}, rule,
+                                      args.output, args.model, args.proxy, args.initial_ai_reward, args.prior_scene)
+            reward.update(weights, native=1., phase_bonus=0.)
+            planner.validate_curriculum(curriculum)
+            env.env_method('set_curriculum', curriculum, config)
+            eval_env.set_curriculum(curriculum, config)
+            if 'optimization_protocol' in prior:
+                prior['optimization_protocol'] = {**prior['optimization_protocol'], 'initial_weights':weights}
+        write(args.output / "settings.json", {**vars(args), "output":str(args.output),
+             "initial_curriculum":curriculum, "initial_config":config})
         write(args.output / "environment_prior.json", prior)
         if args.eval_workers>1:
             if args.method=='sac' or args.beat_learner!='ppo':

@@ -197,6 +197,8 @@ def _run_codex_once(
         f"{isolated_home}/codex",
         "exec",
         *( ["resume"] if session_id else [] ),
+        *(["--image", f"{isolated_workspace}/evidence/initial_scene.png"]
+          if isolated_evidence_only and (evidence_dir / "initial_scene.png").is_file() else []),
         "--model",
         model,
         "--config",
