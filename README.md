@@ -68,7 +68,12 @@ python -m cogrow.language_table.train --task block_to_absolute --method cogrow \
 
 ## Archived RoboCasa policies
 
-The separate [four-task RoboCasa evaluation](robocasa/evaluate.py) uses an optional archive of 20 checkpoints. From the repository root, run `python robocasa/scripts/import_atomic_weights.py /path/to/extracted/robocasa/weights` to install them, then `python robocasa/evaluate.py --run 00_StartCoffeeMachine_cogrow --output runs/coffee_eval.json` to evaluate the selected coffee-machine policy.
+The separate [four-task RoboCasa evaluation](robocasa/evaluate.py) uses an optional archive of 20 checkpoints. For an archive extracted alongside this repository in `../cogrow-archive`, run the following from the repository root.
+
+```sh
+python robocasa/scripts/import_atomic_weights.py ../cogrow-archive/robocasa/weights
+python robocasa/evaluate.py --run 00_StartCoffeeMachine_cogrow --output runs/coffee_eval.json
+```
 
 ## License
 
