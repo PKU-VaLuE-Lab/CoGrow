@@ -1,4 +1,4 @@
-BEAT declarative controller interface
+CoGrow declarative controller interface
 
 Each skill is {"name": string, "success_condition": condition, "reward": reward}.
 Condition objects use a "type" key and the following argument keys:

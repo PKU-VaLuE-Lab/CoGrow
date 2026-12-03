@@ -1,0 +1,25 @@
+{
+  "task": "TurnOnMicrowave",
+  "reward_rule": "native + 2.0 * (Phi_after - Phi_before) + 0.005 * Phi_after",
+  "available_metrics": [
+    "align",
+    "contact",
+    "front",
+    "goal",
+    "grasp",
+    "reach",
+    "reach_long",
+    "retreat",
+    "task_progress"
+  ],
+  "initial_scene_seed": 8101,
+  "weights": {
+    "reach_long": 0.15,
+    "reach": 0.1,
+    "front": 0.1,
+    "goal": 0.4,
+    "retreat": 0.25
+  },
+  "scene_observation": "The two views show a black microwave above the stove, with a vertical control panel on its right side. The robot grippers are below and in front of the microwave.",
+  "rationale": "Long-range proximity guides the initial approach, while front and close-range proximity support reaching the start button. The largest weight rewards turning the microwave on. Goal-gated retreat rewards withdrawing afterward, as native success requires both activation and distance from the button. Grasp and sustained contact are unnecessary."
+}

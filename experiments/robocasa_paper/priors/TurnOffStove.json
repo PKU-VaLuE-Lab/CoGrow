@@ -1,0 +1,23 @@
+{
+  "task": "TurnOffStove",
+  "reward_rule": "native + 2.0 * (Phi_after - Phi_before) + 0.005 * Phi_after",
+  "available_metrics": [
+    "align",
+    "contact",
+    "front",
+    "goal",
+    "grasp",
+    "reach",
+    "reach_long",
+    "retreat",
+    "task_progress"
+  ],
+  "initial_scene_seed": 8101,
+  "weights": {
+    "goal": 0.8,
+    "reach_long": 0.15,
+    "reach": 0.05
+  },
+  "scene_observation": "The front-right burner glows red in both views. A pan sits on the front-left burner, and the robot arms partially obscure the stove controls.",
+  "rationale": "Prioritize progress toward switching the specified burner off, matching native success directly. Small proximity weights help guide the gripper toward its control from the initial pose. Omit contact, grasp, and alignment rewards because these intermediate conditions need not indicate successful knob rotation and could encourage lingering without turning the burner off."
+}

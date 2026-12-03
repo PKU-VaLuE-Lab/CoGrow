@@ -1,4 +1,4 @@
-# BEAT planning prior
+# CoGrow planning prior
 
 - The immutable objective is to collect one diamond from a fresh random
   `Craftax-Symbolic-v1` world with `always_diamond=false`. The PPO substrate,

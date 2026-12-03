@@ -1,0 +1,24 @@
+{
+  "task": "OpenDrawer",
+  "reward_rule": "native + 2.0 * (Phi_after - Phi_before) + 0.005 * Phi_after",
+  "available_metrics": [
+    "align",
+    "contact",
+    "front",
+    "goal",
+    "grasp",
+    "reach",
+    "reach_long",
+    "retreat",
+    "task_progress"
+  ],
+  "initial_scene_seed": 8101,
+  "weights": {
+    "goal": 0.75,
+    "reach_long": 0.1,
+    "reach": 0.05,
+    "grasp": 0.1
+  },
+  "scene_observation": "The left drawer appears closed beneath the white countertop beside the stove, with a horizontal silver handle. The robot arms occupy the foreground, and a refrigerator stands to the right.",
+  "rationale": "Most weight rewards drawer opening toward the native success threshold of 0.95. Longer-range and close-range proximity provide approach guidance, while a modest grasp term encourages securing the handle for pulling. Omitting contact and alignment avoids rewarding redundant intermediate behaviors at the expense of opening."
+}

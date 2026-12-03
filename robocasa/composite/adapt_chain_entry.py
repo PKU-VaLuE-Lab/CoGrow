@@ -10,9 +10,9 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.vec_env import SubprocVecEnv
 from stable_baselines3.common.logger import configure
-from beat.robocasa.microwave_environment import MicrowaveRobocasaEnv
-from beat.robocasa.button_environment import ButtonRobocasaEnv
-from beat.robocasa.informed_planner import METRICS
+from cogrow.robocasa.microwave_environment import MicrowaveRobocasaEnv
+from cogrow.robocasa.button_environment import ButtonRobocasaEnv
+from cogrow.robocasa.informed_planner import METRICS
 
 def settings(path):
     x=json.loads(Path(path).read_text())

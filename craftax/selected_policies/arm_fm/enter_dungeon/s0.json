@@ -1,5 +1,5 @@
 {
-  "format": "beat_phase_policy_run",
+  "format": "cogrow_phase_policy_run",
   "format_version": 1,
   "config": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_dungeon/s0/config.json",
   "skills": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_dungeon/s0/inputs/runtime_skills.json",

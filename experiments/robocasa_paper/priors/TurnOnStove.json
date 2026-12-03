@@ -1,0 +1,25 @@
+{
+  "task": "TurnOnStove",
+  "reward_rule": "native + 2.0 * (Phi_after - Phi_before) + 0.005 * Phi_after",
+  "available_metrics": [
+    "align",
+    "contact",
+    "front",
+    "goal",
+    "grasp",
+    "reach",
+    "reach_long",
+    "retreat",
+    "task_progress"
+  ],
+  "initial_scene_seed": 8101,
+  "weights": {
+    "goal": 0.65,
+    "reach": 0.15,
+    "reach_long": 0.1,
+    "align": 0.05,
+    "contact": 0.05
+  },
+  "scene_observation": "The two views show a black electric cooktop with rear-mounted controls. A pan occupies the front-left area; the front-right burner appears empty and unlit. The robot arms partly obscure the controls.",
+  "rationale": "Prioritize the requested burner's activation, matching native success. Longer-range and close-range proximity provide approach guidance, while modest alignment and contact rewards support knob manipulation. Omit grasp and retreat because neither is required by native success, and omit task_progress to avoid duplicating approach and goal shaping."
+}

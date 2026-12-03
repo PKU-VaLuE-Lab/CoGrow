@@ -1,0 +1,23 @@
+{
+  "task": "OpenMicrowave",
+  "reward_rule": "native + 2.0 * (Phi_after - Phi_before) + 0.005 * Phi_after",
+  "available_metrics": [
+    "align",
+    "contact",
+    "front",
+    "goal",
+    "grasp",
+    "reach",
+    "reach_long",
+    "retreat",
+    "task_progress"
+  ],
+  "initial_scene_seed": 8101,
+  "weights": {
+    "goal": 0.75,
+    "reach_long": 0.15,
+    "reach": 0.1
+  },
+  "scene_observation": "Both views show a closed, dark microwave above a black stovetop, with its control panel on the right. The robot arm is in front of the appliance; white counters and a brick backsplash surround it.",
+  "rationale": "Emphasize actual door-opening progress, which directly supports native success. Longer-range proximity guides the initial approach, while close-range proximity supports reaching the interaction target. Omit contact, grasp, and orientation rewards to avoid encouraging sustained proxy behaviors over opening the door."
+}

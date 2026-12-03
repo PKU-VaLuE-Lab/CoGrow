@@ -1,0 +1,22 @@
+{
+  "task": "CloseMicrowave",
+  "reward_rule": "native + 2.0 * (Phi_after - Phi_before) + 0.005 * Phi_after",
+  "available_metrics": [
+    "align",
+    "contact",
+    "front",
+    "goal",
+    "grasp",
+    "reach",
+    "reach_long",
+    "retreat",
+    "task_progress"
+  ],
+  "initial_scene_seed": 8101,
+  "weights": {
+    "goal": 0.9,
+    "reach_long": 0.1
+  },
+  "scene_observation": "The microwave is above the stove with its door swung open. The robot arms are positioned in front of the open door.",
+  "rationale": "Prioritize progress toward the native closed-fixture state, with a small smooth proximity term to help establish useful interaction. Closing can be accomplished by pushing, so grasp, orientation, and sustained contact bonuses are omitted to avoid competing with door closure. The native success coefficient remains one."
+}

@@ -12,7 +12,7 @@ import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = ROOT / "third_party/scalar_upstream"
-RUNTIME = Path("/tmp/beat_scalar_runtime")
+RUNTIME = ROOT / "runs/scalar_runtime"
 BENCHMARK = ROOT / "third_party/craftax/craftax"
 
 
@@ -23,9 +23,10 @@ def function_text(source, name):
 
 
 def prepare():
-    lock = Path("/tmp/beat_scalar_prepare.lock").open("a")
+    RUNTIME.parent.mkdir(parents=True, exist_ok=True)
+    lock = (RUNTIME.parent / "scalar_prepare.lock").open("a")
     fcntl.flock(lock, fcntl.LOCK_EX)
-    marker = RUNTIME / "BEAT_READY_V1.json"
+    marker = RUNTIME / "COGROW_READY_V1.json"
     if marker.exists():
         return RUNTIME
     RUNTIME.mkdir(exist_ok=True)
@@ -77,7 +78,7 @@ from .models.actor_critic import (ActorCritic, ActorCriticConv, ActorCriticMoE,
     ActorCriticMoEImproved, ActorCriticMoEFrameStack, ActorCriticMoEShared, ActorCriticMoEGV)
 from .wrappers import LogWrapper, OptimisticResetVecEnvWrapper, BatchEnvWrapper, AutoResetEnvWrapper
 '''
-    (RUNTIME / "flowrl/beat_training.py").write_text(header + "\n" + training)
+    (RUNTIME / "flowrl/cogrow_training.py").write_text(header + "\n" + training)
     marker.write_text(json.dumps(dict(
         learner_commit="e0d940fc2b193d1d884038b8139d77cffbc7b6e2",
         environment_commit="96cd5e1706d02b09500e28d7498e635e578e4815",
@@ -171,7 +172,7 @@ def make_full_diamond_published_module(destination):
              'Collect Coal', 'Collect Iron', 'Make Iron Pickaxe', 'Collect Diamond']
     counts = [3, 1, 3, 1, 1, 1, 3, 3, 1, 1, 1, 1]
     provenance = dict(
-        source=str(source_path), source_sha256=hashlib.sha256(source.encode()).hexdigest(),
+        source=source_path.relative_to(ROOT.parent).as_posix(), source_sha256=hashlib.sha256(source.encode()).hexdigest(),
         variant='Published SCALAR shared1 Diamond skill module adapted to Full Craftax',
         execution_plan=list(zip(names, counts)), online_llm_refinement=False,
         changes=['Full Craftax import paths and callback signatures',

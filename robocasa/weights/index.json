@@ -1,12 +1,12 @@
 [
   {
-    "run_id": "00_StartCoffeeMachine_beat",
+    "run_id": "00_StartCoffeeMachine_cogrow",
     "task": "StartCoffeeMachine",
     "method": "CoGrow",
-    "method_code": "beat",
+    "method_code": "cogrow",
     "training_steps": 163840,
-    "checkpoint": "weights/00_StartCoffeeMachine_beat/163840_best.zip",
-    "settings": "weights/00_StartCoffeeMachine_beat/settings.json",
+    "checkpoint": "weights/00_StartCoffeeMachine_cogrow/163840_best.zip",
+    "settings": "weights/00_StartCoffeeMachine_cogrow/settings.json",
     "origin": "archival"
   },
   {
@@ -30,13 +30,13 @@
     "origin": "archival"
   },
   {
-    "run_id": "05_TurnOffMicrowave_beat",
+    "run_id": "05_TurnOffMicrowave_cogrow",
     "task": "TurnOffMicrowave",
     "method": "CoGrow",
-    "method_code": "beat",
+    "method_code": "cogrow",
     "training_steps": 131072,
-    "checkpoint": "weights/05_TurnOffMicrowave_beat/131072_best.zip",
-    "settings": "weights/05_TurnOffMicrowave_beat/settings.json",
+    "checkpoint": "weights/05_TurnOffMicrowave_cogrow/131072_best.zip",
+    "settings": "weights/05_TurnOffMicrowave_cogrow/settings.json",
     "origin": "archival"
   },
   {
@@ -60,13 +60,13 @@
     "origin": "archival"
   },
   {
-    "run_id": "10_CloseDrawer_beat",
+    "run_id": "10_CloseDrawer_cogrow",
     "task": "CloseDrawer",
     "method": "CoGrow",
-    "method_code": "beat",
+    "method_code": "cogrow",
     "training_steps": 110592,
-    "checkpoint": "weights/10_CloseDrawer_beat/110592_revision_1.zip",
-    "settings": "weights/10_CloseDrawer_beat/settings.json",
+    "checkpoint": "weights/10_CloseDrawer_cogrow/110592_revision_1.zip",
+    "settings": "weights/10_CloseDrawer_cogrow/settings.json",
     "origin": "archival",
     "note": "Archived 575/1024 checkpoint; the later paper 962/1024 author retest does not have a recovered matching checkpoint."
   },
@@ -81,13 +81,13 @@
     "origin": "archival"
   },
   {
-    "run_id": "15_TurnOnMicrowave_beat",
+    "run_id": "15_TurnOnMicrowave_cogrow",
     "task": "TurnOnMicrowave",
     "method": "CoGrow",
-    "method_code": "beat",
+    "method_code": "cogrow",
     "training_steps": 196608,
-    "checkpoint": "weights/15_TurnOnMicrowave_beat/196608_best.zip",
-    "settings": "weights/15_TurnOnMicrowave_beat/settings.json",
+    "checkpoint": "weights/15_TurnOnMicrowave_cogrow/196608_best.zip",
+    "settings": "weights/15_TurnOnMicrowave_cogrow/settings.json",
     "origin": "archival"
   },
   {

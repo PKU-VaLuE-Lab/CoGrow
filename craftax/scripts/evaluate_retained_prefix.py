@@ -27,8 +27,8 @@ def main():
         from run_selected_scalar import evaluator
     else:
         sys.path.insert(0, str(ROOT))
-        from beat.craftax.selected_native import make_evaluator
-        from beat.craftax.native_experiment import TASKS
+        from cogrow.craftax.selected_native import make_evaluator
+        from cogrow.craftax.native_experiment import TASKS
     import jax
     from flax import serialization
     config = json.loads((Path(selected[0]["run"]) / "config.json").read_text())

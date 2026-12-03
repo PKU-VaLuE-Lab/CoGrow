@@ -2,11 +2,11 @@
   "schema_version": 1,
   "rows": [
     {
-      "run_id": "00_StartCoffeeMachine_beat",
+      "run_id": "00_StartCoffeeMachine_cogrow",
       "task": "StartCoffeeMachine",
       "method": "CoGrow",
       "evidence_type": "archived_episode_records",
-      "source": "independent_test/00_StartCoffeeMachine_beat_163840.json",
+      "source": "independent_test/00_StartCoffeeMachine_cogrow_163840.json",
       "source_sha256": "3d36f1ec8c474da3f00e02b99b9b98e5da3c8dea5de332d5d4568d1ddfa7db87"
     },
     {
@@ -42,11 +42,11 @@
       "source_sha256": "71469fe131be974bb068e7edb36eae90d8ad135e9f6c7bfefdbcbab6383fdbc5"
     },
     {
-      "run_id": "05_TurnOffMicrowave_beat",
+      "run_id": "05_TurnOffMicrowave_cogrow",
       "task": "TurnOffMicrowave",
       "method": "CoGrow",
       "evidence_type": "archived_episode_records",
-      "source": "independent_test/05_TurnOffMicrowave_beat_131072.json",
+      "source": "independent_test/05_TurnOffMicrowave_cogrow_131072.json",
       "source_sha256": "c7da2ab26171e2994a2e6d6a5f2ba6c0b1f2f8f02381f3eaae654b117665ae3d"
     },
     {
@@ -82,7 +82,7 @@
       "source_sha256": "7bbc924d3dad0d624ffa67d9449d4a57e47d3495a8eb863c57b2f5b1783eb450"
     },
     {
-      "run_id": "10_CloseDrawer_beat",
+      "run_id": "10_CloseDrawer_cogrow",
       "task": "CloseDrawer",
       "method": "CoGrow",
       "evidence_type": "author_reported_aggregate_retest",
@@ -122,11 +122,11 @@
       "source_sha256": "398b0caeba41c839ed08665d4ec84c9821dc80a8afd4fe6216d6222a6cb53eab"
     },
     {
-      "run_id": "15_TurnOnMicrowave_beat",
+      "run_id": "15_TurnOnMicrowave_cogrow",
       "task": "TurnOnMicrowave",
       "method": "CoGrow",
       "evidence_type": "archived_episode_records",
-      "source": "independent_test/15_TurnOnMicrowave_beat_196608.json",
+      "source": "independent_test/15_TurnOnMicrowave_cogrow_196608.json",
       "source_sha256": "051f5078646abc764f815e5af5933a834b28bbcd89750647ad0becc4a4f8b418"
     },
     {

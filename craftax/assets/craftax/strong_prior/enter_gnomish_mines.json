@@ -1,5 +1,5 @@
 {
-  "source": "Codex initial generation for enter_gnomish_mines; shared by fixed-prior PPO and BEAT",
+  "source": "Codex initial generation for enter_gnomish_mines; shared by fixed-prior PPO and CoGrow",
   "skills": [
     {
       "name": "prepare_and_enter_dungeon",

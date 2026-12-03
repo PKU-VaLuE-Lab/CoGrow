@@ -1,12 +1,12 @@
 {
-  "format": "beat_tree_run",
+  "format": "cogrow_tree_run",
   "config": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/best_config.json",
-  "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/collect_diamond.json",
-  "planner_prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/collect_diamond.md",
+  "skills": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/collect_diamond.json",
+  "planner_prior": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/collect_diamond.md",
   "latest_checkpoint": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/checkpoints/best.msgpack",
   "total_frames": 587726848,
   "curriculum": {
-    "format": "beat_tree",
+    "format": "cogrow_tree",
     "format_version": 1,
     "revision": 7,
     "skills": [
@@ -235,53 +235,53 @@
     ],
     "tree": {
       "type": "seqand",
-      "node_id": "beat_root",
+      "node_id": "cogrow_root",
       "children": [
         {
           "type": "phase",
-          "node_id": "beat_stage_stone",
+          "node_id": "cogrow_stage_stone",
           "phase": "stone_tools"
         },
         {
           "type": "seqand",
-          "node_id": "beat_iron_sequence",
+          "node_id": "cogrow_iron_sequence",
           "children": [
             {
               "type": "phase",
-              "node_id": "beat_stage_materials",
+              "node_id": "cogrow_stage_materials",
               "phase": "iron_materials"
             },
             {
               "type": "phase",
-              "node_id": "beat_stage_iron",
+              "node_id": "cogrow_stage_iron",
               "phase": "iron_pickaxe"
             }
           ]
         },
         {
           "type": "xor",
-          "node_id": "beat_diamond_route",
+          "node_id": "cogrow_diamond_route",
           "selector": {
             "type": "current_floor_has_diamond"
           },
           "children": [
             {
               "type": "phase",
-              "node_id": "beat_stage_diamond",
+              "node_id": "cogrow_stage_diamond",
               "phase": "collect_diamond"
             },
             {
               "type": "seqand",
-              "node_id": "beat_dungeon_route",
+              "node_id": "cogrow_dungeon_route",
               "children": [
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_dungeon_entry",
+                  "node_id": "cogrow_stage_dungeon_entry",
                   "phase": "dungeon_entry"
                 },
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_underground_diamond",
+                  "node_id": "cogrow_stage_underground_diamond",
                   "phase": "underground_diamond"
                 }
               ]
@@ -291,7 +291,7 @@
       ]
     },
     "stage_node_ids": [
-      "beat_root"
+      "cogrow_root"
     ],
     "stage_names": [
       "collect_diamond"
@@ -302,17 +302,17 @@
       "target": 1
     },
     "focus_node_ids": [
-      "beat_root"
+      "cogrow_root"
     ]
   },
   "focus_node_ids": [
-    "beat_root"
+    "cogrow_root"
   ],
   "selection_success_rate": 0.2421875,
   "controller": {
     "config": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/config.json",
-    "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/collect_diamond.json",
-    "prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/collect_diamond.md",
+    "skills": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/collect_diamond.json",
+    "prior": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/collect_diamond.md",
     "output_dir": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2",
     "model": "gpt-6.1-sol",
     "reasoning_effort": "xhigh",

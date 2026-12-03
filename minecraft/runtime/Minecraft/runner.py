@@ -34,13 +34,13 @@ from .methods import COUNT_RULE, SKILL_RULES, CodexPlanner, FixedJarvis, Optimus
 from .root import RootAgent, plan_to_spec, revise_spec, single_leaf
 from .rl_trajectory import REWARD_MODE, PhaseTrajectories
 from .settings import OUTPUT, SPLIT_SEEDS, case_for
-from .paths import BEAT_ROOT
+from .paths import COGROW_ROOT
 
 
-DEFAULT_JAR = os.environ.get("BEAT_MINECRAFT_JAR", str(BEAT_ROOT / "assets/minecraft_runtime/engine/build/libs/mcprec-6.13.jar"))
-DEFAULT_STEVE = os.environ.get("BEAT_STEVE_MODEL", str(BEAT_ROOT / "assets/models/steve1"))
-DEFAULT_OPTIMUS = os.environ.get("BEAT_OPTIMUS_SOURCE", str(BEAT_ROOT / "third_party/optimus1"))
-DEFAULT_XENON = os.environ.get("BEAT_XENON_SOURCE", str(BEAT_ROOT / "third_party/xenon"))
+DEFAULT_JAR = os.environ.get("COGROW_MINECRAFT_JAR", str(COGROW_ROOT / "assets/minecraft_runtime/engine/build/libs/mcprec-6.13.jar"))
+DEFAULT_STEVE = os.environ.get("COGROW_STEVE_MODEL", str(COGROW_ROOT / "assets/models/steve1"))
+DEFAULT_OPTIMUS = os.environ.get("COGROW_OPTIMUS_SOURCE", str(COGROW_ROOT / "third_party/optimus1"))
+DEFAULT_XENON = os.environ.get("COGROW_XENON_SOURCE", str(COGROW_ROOT / "third_party/xenon"))
 FROZEN_TREES = {"root", "fixed", "prompt_only", "chain"}
 FROZEN_PROGRAMS = {"code", "react_offline", "voyager_offline"}
 FROZEN_GRAPHS = {"plan4mc_frozen", "psn_frozen", "mineevolve_frozen"}

@@ -1,47 +1,75 @@
 # CoGrow
 
-Anonymous research release. The historical Python package name `beat` is retained so saved checkpoints remain loadable.
+**Collaborative Planner-Controller Evolution through Closed-Loop Execution**
 
-For the RoboCasa one-shot AI reward baseline, run `python launch.py --run 02_StartCoffeeMachine_fixed --ai-prior --prior-scene initial_scene.png --output runs/coffee_ai` from `robocasa/`. Supply a PNG of the initial native scene. The vision-language model sees this image, the task and success definitions, and the available reward features. It chooses one fixed potential before training. To initialize adaptive CoGrow with that exact reward, add `--initial-ai-reward runs/coffee_ai/initial_ai_reward.json` to the corresponding CoGrow launch. The native composite trainer also accepts `--method ai_prior --prior-scene initial_scene.png` and `--initial-ai-reward`. The archived fixed-prior results use the original hand-designed rewards.
+CoGrow learns long-horizon tasks by adapting both the planner's skill tree and the controllers that execute it. When a skill repeatedly fails, CoGrow trains its controller on the states where it gets stuck. If progress stalls, the planner can split that skill into stages or choose a different skill for each situation. The agent tests the revised tree on the complete task before accepting the change.
 
-| Experiment | Code and inputs | Results |
-|---|---|---|
-| Full Craftax (Tables 2/12; learning and prior curves) | `craftax/beat`, `craftax/assets`, `craftax/prompts` | `craftax/results` |
-| Minecraft (30 tasks; structure/RL comparisons) | `minecraft/` | `minecraft/results` |
-| Language Table (4 tasks, state observations) | `language_table/beat` | `language_table/results` |
-| RoboCasa (4 tasks × 5 methods) | `robocasa/beat`, `robocasa/weights` | `robocasa/results` |
+![How CoGrow uses execution feedback to revise a skill tree and train its controllers](assets/cogrow-overview.png)
 
-Use a separate Python environment for each domain. From the repository root, run `python scripts/fetch_dependencies.py DOMAIN` (DOMAIN: `craftax`, `scalar`, `robocasa`, `minecraft`, `language_table`). The fetcher places recorded simulator revisions in `<domain>/third_party/`; `scalar` uses `craftax/third_party/`. Then enter the domain directory, install its `requirements.txt`, and install the fetched checkout with `pip install -e third_party/NAME`. Run the domain commands below from that domain's directory. CUDA, Java/Minecraft, and simulator assets are external. Online planning additionally uses the authenticated Codex CLI plus `codex-code-mode-host` and Linux `bwrap`; authentication stays outside this repository.
+## Experiments
 
-**Craftax** (Python 3.11):
+| Environment | Paper result | Data |
+| --- | --- | --- |
+| Minecraft | 58.6% average success across 30 item-acquisition tasks | [Task results](minecraft/results/minecraft_all_results.csv) |
+| Full Craftax | 40.13% average held-out success across four goals learned from scratch | [Per-seed results](craftax/results/final_test_per_seed_800M.csv) |
+| RoboCasa | 72.36% average final training success across nine kitchen tasks | [Training protocol and results](experiments/robocasa_paper/) |
+| Language Table | Higher success than fixed-specification PPO on three of four tabletop tasks | [Evaluation records](language_table/evidence/table8_records.csv) |
 
-```bash
+The [experiment guide](EXPERIMENTS.md) also links the six-task Minecraft ablation, the Craftax diamond case study and the recorded evaluation data.
+
+## Setup
+
+```sh
+git clone https://github.com/PKU-VaLuE-Lab/CoGrow.git
+cd CoGrow
+```
+
+Use a separate Python environment for each simulator. For Craftax, `python -m pip install -r craftax/requirements.txt` installs the pinned simulator. For Minecraft and Language Table, run `python scripts/fetch_dependencies.py <domain>` and `python -m pip install -r <domain>/requirements.txt` from the repository root, using `minecraft` or `language_table` for `<domain>`. The RoboCasa guide below covers its simulator and kitchen assets. Online planner runs require an authenticated Codex CLI, `codex-code-mode-host` and Linux `bwrap`.
+
+## Training and evaluation
+
+Start each example from the repository root with the corresponding environment active.
+
+**Minecraft.** Install Java 8 and MineStudio with its renderer. Set `COGROW_MINECRAFT_JAR` to the engine JAR and `COGROW_STEVE_MODEL` to the STEVE-1 model directory. The command evaluates the released skill tree for crafting a bucket. The [bottleneck PPO trainer](minecraft/runtime/Minecraft/rl_bottleneck.py) trains controllers for the 30-task comparison.
+
+```sh
+cd minecraft
+python -m pip install -e third_party/MineStudio
+python -m cogrow.minecraft.run --tasks bucket --method cogrow --output runs/bucket
+```
+
+**Full Craftax.** Use Python 3.11 and a JAX GPU backend compatible with the [pinned versions](craftax/requirements.txt). This example trains one seed on CollectDiamond. The [checkpoint evaluator](craftax/scripts/evaluate_craftax_frozen.py) measures success on fresh worlds.
+
+```sh
 cd craftax
-pip install -r requirements.txt
-python scripts/run_craftax_online.py --output runs/new \
-  --arms online --seeds 0 1 2 --gpus 0 1 2 3 --review-policy adaptive \
-  --max-calls 12 --review-interval 50000000 --minimum-post-review 100000000 \
-  --allow-architecture-change
+python scripts/run_craftax_online.py --tasks collect_diamond --arms online \
+  --seeds 0 --gpus 0 --review-policy adaptive --max-calls 12 \
+  --review-interval 50000000 --minimum-post-review 100000000 \
+  --allow-architecture-change --output runs/diamond
 ```
 
-This uses the current Python interpreter and launches all four tasks at 800M transitions; set `--gpus` to your available GPU IDs. Initial tasks and priors are under `assets/craftax`; one complete 12-call trace is in `prompts/diamond_seed2`. Native learner entry: `python -m beat.craftax.native_experiment --help`; frozen checkpoint evaluation: `python scripts/evaluate_craftax_frozen.py --help`.
+**RoboCasa.** Install the simulator and official kitchen assets as described in the [nine-task guide](experiments/robocasa_paper/README.md). To train CoGrow on closing the microwave door, run
 
-**RoboCasa** (Python 3.11):
-
-```bash
-cd robocasa
-pip install -r requirements.txt
-python evaluate.py --run 00_StartCoffeeMachine_beat --output runs/coffee_test.json
+```sh
+python experiments/robocasa_paper/train.py --task CloseMicrowave --method cogrow \
+  --output runs/robocasa/CloseMicrowave/cogrow
 ```
 
-Install official RoboCasa assets (the recovered installation reports RoboCasa 1.0.1 / RoboSuite 1.5.2) first. `weights/index.json` lists the selected models and matching curricula. Evaluation uses the original 450-step horizon and 1,024 fresh reset seeds. For a new run of the original online configuration: `python launch.py --run 00_StartCoffeeMachine_beat --output runs/coffee_train`. This retains the original 524,288-step schedule; the paper selects its checkpoint within 200k. `train.py` runs the documented 196,608-step baseline replacements, e.g. `python train.py --run 01_StartCoffeeMachine_ppo --output runs/ppo`.
+The guide gives the per-task training budgets and the continuation settings used for the published curves.
 
-**Minecraft**: install Java 8, MineStudio and STEVE-1, then set `BEAT_MINECRAFT_JAR` and `BEAT_STEVE_MODEL` to their local paths. From `minecraft/`, evaluate the released frozen trees with `python -m beat.minecraft.run --tasks bucket --method beat --output runs/bucket`; change `--method point` for the Point organization. Chain/Code: `python -m beat.minecraft.structure_ablation --tasks bucket --methods chain code --workers 16 --output runs/structure`. The compact frozen-tree adapter is distinct from the original October table runtime under `runtime/`; that runtime's training entry is `python -m Minecraft.rl_bottleneck` (from `minecraft/runtime/`). Set `BEAT_MINECRAFT_SPEC_DIR` to an absolute task-spec directory (the released trees are `minecraft/assets/minecraft/specs`) and `BEAT_MINECRAFT_INITIAL_CHECKPOINT` to the STEVE-1 native-value initialization. Without the explicit spec directory, it uses the historical source index.
+**Language Table.** The agent observes block poses, the end effector, and the target. This example trains the controller to push a block to an absolute target position.
 
-**Language Table**: install its upstream simulator, then run `python -m beat.language_table.train --task block_to_absolute --method beat --seed 0 --output-dir runs/new --spec assets/language_table/block_to_absolute.json`. Other tasks: `block_to_block`, `block_to_reloc`, `separate_blocks`; methods: `beat`, `ppo`, `sac`.
+```sh
+cd language_table
+python -m pip install --no-deps -e third_party/language-table
+python -m cogrow.language_table.train --task block_to_absolute --method cogrow \
+  --seed 0 --output-dir runs/block_to_absolute/s0
+```
 
-The code uses the existing MIT license; bundled upstream code retains its own notices. The 20 RoboCasa weights are distributed with this package, separately from Git. The separate `cogrow-craftax-scalar-weights.tgz` contains nine selected SCALAR checkpoints; extract it under `craftax/weights/` (selection index: `craftax/weights/scalar_index.json`).
+## Archived RoboCasa policies
 
-See `EXPERIMENTS.md` for the experiment-to-file map and the few remaining artifacts needed to complete the historical release. No experiments were rerun for packaging.
+The separate [four-task RoboCasa evaluation](robocasa/evaluate.py) uses an optional archive of 20 checkpoints. From the repository root, run `python robocasa/scripts/import_atomic_weights.py /path/to/extracted/robocasa/weights` to install them, then `python robocasa/evaluate.py --run 00_StartCoffeeMachine_cogrow --output runs/coffee_eval.json` to evaluate the selected coffee-machine policy.
 
-The [RoboCasa extension](robocasa/composite/README.md) includes three native composite tasks and a continuous microwave skill-transfer experiment. [Results and failure analysis](robocasa/composite/RESULTS.md) report the new measurements. To use the supplied weights, unpack `cogrow-anonymous.zip` and `cogrow-robocasa-extension.zip` into the same directory, then run the example from `cogrow-anonymous/robocasa/composite/`.
+## License
+
+CoGrow uses the [MIT License](LICENSE). Bundled dependencies retain their [upstream licenses](THIRD_PARTY.md).

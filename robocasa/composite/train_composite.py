@@ -16,7 +16,7 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.vec_env import SubprocVecEnv
 from stable_baselines3.common.logger import configure
-from beat.language_table.policy import HeadActorCriticPolicy
+from cogrow.language_table.policy import HeadActorCriticPolicy
 from composite_env import CompositeEnv, TASKS, root_spec, strong_spec
 
 def interface(variant):
@@ -119,7 +119,7 @@ def learn(model, spec, count, output, label):
     return census
 
 def ask(prior, spec, history, census, output, model, proxy):
-    from beat.planner import run_codex_json
+    from cogrow.planner import run_codex_json
     folder=output/'planner'; folder.mkdir()
     evidence=folder/'evidence'; evidence.mkdir()
     payload=dict(prior=prior,spec=spec,development=history,
@@ -170,7 +170,7 @@ def main(a):
     try:
         prior=evaluation.prior();write(a.output/'native_task.json',prior)
         if a.method=='ai_prior' or a.initial_ai_reward or a.write_prior_only:
-            from beat.robocasa.initial_reward import initial_weights
+            from cogrow.robocasa.initial_reward import initial_weights
             if a.method not in ('ai_prior','cogrow') or a.initial_spec_path:
                 raise ValueError('Choose one reward source for ai_prior or cogrow')
             saved=a.output/'initial_ai_reward.json'

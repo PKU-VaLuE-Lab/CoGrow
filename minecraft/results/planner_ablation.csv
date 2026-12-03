@@ -1,0 +1,6 @@
+variant,bucket,iron_nugget,shield,tripwire_hook,jukebox,crossbow,mean_percent,sd_percent
+Point,6.3,3.1,0.0,15.6,0.0,0.0,4.2,5.6
+Chain,87.5,78.1,62.5,31.3,18.8,43.8,53.6,24.6
+Code,81.3,96.9,56.3,25.0,37.5,37.5,55.7,25.7
+CoGrow,84.4,96.9,62.5,75.0,65.6,21.9,67.7,23.5
+CoGrow w/o RL,84.4,90.6,34.4,68.8,43.8,18.8,56.8,26.4

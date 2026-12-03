@@ -1,0 +1,24 @@
+{
+  "task": "TurnOffMicrowave",
+  "reward_rule": "native + 2.0 * (Phi_after - Phi_before) + 0.02 * Phi_after",
+  "available_metrics": [
+    "align",
+    "contact",
+    "front",
+    "goal",
+    "grasp",
+    "reach",
+    "reach_long",
+    "retreat",
+    "task_progress"
+  ],
+  "initial_scene_seed": 8101,
+  "weights": {
+    "reach_long": 0.1,
+    "reach": 0.15,
+    "goal": 0.45,
+    "retreat": 0.3
+  },
+  "scene_observation": "Both views show the same microwave mounted above a stovetop, with a vertical control panel on its right. The robot gripper is raised near the appliance; the stop-button label is not legible.",
+  "rationale": "Long-range and close-range proximity provide guidance toward the stop button. The largest weight rewards turning the microwave off, while substantial goal-gated retreat rewards withdrawing afterward, as native success requires both the off state and a gripper sufficiently far from the button. Grasp and sustained contact are unnecessary. Weights sum to one, and the native success coefficient remains one."
+}

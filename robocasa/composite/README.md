@@ -1,8 +1,12 @@
 # CoGrow: RoboCasa extension
 
-Extract this overlay into the paper release at `cogrow-anonymous/robocasa/composite/`.
-Run these commands from that directory after installing the paper's RoboCasa
-environment. Sibling `beat/` and `weights/` directories come from the main package.
+Run the commands below from `robocasa/composite/` with the RoboCasa environment
+active. The frozen microwave chain uses the four-task policies. From the
+repository root, run `python robocasa/scripts/import_atomic_weights.py /path/to/extracted/robocasa/weights`
+to install them. For the adapted controllers, copy the checkpoint ZIP files from
+the extension archive's `robocasa/composite/results/` into this directory's
+`results/`, preserving their subdirectories.
+
 See [RESULTS.md](RESULTS.md) for measurements, protocols and failure analysis.
 
 ## Rerun the frozen four-stage result

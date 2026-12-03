@@ -6,24 +6,24 @@ ROOT=Path(__file__).resolve().parent
 def environment_class(task,adaptive):
     if task=='CloseDrawer':
         if adaptive:
-            from beat.robocasa.adaptive_environment import AdaptiveRobocasaEnv as E
+            from cogrow.robocasa.adaptive_environment import AdaptiveRobocasaEnv as E
         else:
-            from beat.robocasa.informed_environment import InformedRobocasaEnv as E
+            from cogrow.robocasa.informed_environment import InformedRobocasaEnv as E
     elif task=='TurnOnMicrowave':
         if adaptive:
-            from beat.robocasa.microwave_frontier_environment import MicrowaveFrontierRobocasaEnv as E
+            from cogrow.robocasa.microwave_frontier_environment import MicrowaveFrontierRobocasaEnv as E
         else:
-            from beat.robocasa.microwave_environment import MicrowaveRobocasaEnv as E
+            from cogrow.robocasa.microwave_environment import MicrowaveRobocasaEnv as E
     else:
         if adaptive:
-            from beat.robocasa.button_environment import ButtonFrontierRobocasaEnv as E
+            from cogrow.robocasa.button_environment import ButtonFrontierRobocasaEnv as E
         else:
-            from beat.robocasa.button_environment import ButtonRobocasaEnv as E
+            from cogrow.robocasa.button_environment import ButtonRobocasaEnv as E
     return E
 
 def compatible_settings(settings):
     # New telemetry dimensions have exactly zero reward weight for old models.
-    from beat.robocasa.informed_planner import METRICS
+    from cogrow.robocasa.informed_planner import METRICS
     settings=deepcopy(settings)
     for leaf in settings['curriculum']['leaves']:
         for key in METRICS:leaf['reward'].setdefault(key,0.0)
@@ -42,12 +42,12 @@ def main():
     record=next(r for r in records if r['run_id']==a.run)
     settings=compatible_settings(json.loads((ROOT/record['settings']).read_text()))
     if record['method_code']=='pqn':
-        from beat.robotics.pqn_ac import PQNAC
+        from cogrow.robotics.pqn_ac import PQNAC
         model=PQNAC.load(str(ROOT/record['checkpoint']),device='cpu')
     else:
         model=(SAC if record['method_code']=='sac' else PPO).load(str(ROOT/record['checkpoint']),device='cpu')
     torch.set_num_threads(1)
-    E=environment_class(record['task'],record['method_code']=='beat')
+    E=environment_class(record['task'],record['method_code']=='cogrow')
     mode='sparse' if record['method_code']=='ppo' else 'curriculum'
     env=E(record['task'],settings['curriculum'],settings['config'],reward_mode=mode,horizon=450,training=False)
     protocol=json.loads((ROOT/'results/protocol.json').read_text())

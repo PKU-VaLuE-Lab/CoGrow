@@ -22,7 +22,7 @@ from orbax.checkpoint import (
 )
 
 from checkpointing import resolve_checkpoint
-from full_craftax import maybe_add_beat_nearest_offsets
+from full_craftax import maybe_add_cogrow_nearest_offsets
 from models.discrete import PolicyNetwork, categorical_sample
 from models.actor_critic import ActorCritic
 
@@ -204,7 +204,7 @@ def parse_args():
 def main():
     args = parse_args()
     env = make_craftax_env_from_name("Craftax-Symbolic-v1", False)
-    env = maybe_add_beat_nearest_offsets(env, args.nearest_offset_radius)
+    env = maybe_add_cogrow_nearest_offsets(env, args.nearest_offset_radius)
     env_params = env.default_params.replace(max_timesteps=args.max_episode_steps)
     if args.algorithm == "pqn":
         from pqn import QNetwork

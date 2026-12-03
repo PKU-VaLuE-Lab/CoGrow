@@ -1,12 +1,12 @@
 {
-  "format": "beat_tree_run",
+  "format": "cogrow_tree_run",
   "config": "runs/selected_craftax_3seed_20261020/v2/enter_dungeon/s2/best_config.json",
-  "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/enter_dungeon.json",
-  "planner_prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/enter_dungeon.md",
+  "skills": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/enter_dungeon.json",
+  "planner_prior": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/enter_dungeon.md",
   "latest_checkpoint": "runs/selected_craftax_3seed_20261020/v2/enter_dungeon/s2/checkpoints/best.msgpack",
   "total_frames": 737148928,
   "curriculum": {
-    "format": "beat_tree",
+    "format": "cogrow_tree",
     "format_version": 1,
     "revision": 6,
     "skills": [
@@ -30,17 +30,17 @@
     ],
     "tree": {
       "type": "seqand",
-      "node_id": "beat_root",
+      "node_id": "cogrow_root",
       "children": [
         {
           "type": "phase",
-          "node_id": "beat_stage_00",
+          "node_id": "cogrow_stage_00",
           "phase": "enter_dungeon"
         }
       ]
     },
     "stage_node_ids": [
-      "beat_root"
+      "cogrow_root"
     ],
     "stage_names": [
       "enter_dungeon"
@@ -50,17 +50,17 @@
       "level": 1
     },
     "focus_node_ids": [
-      "beat_root"
+      "cogrow_root"
     ]
   },
   "focus_node_ids": [
-    "beat_root"
+    "cogrow_root"
   ],
   "selection_success_rate": 0.98046875,
   "controller": {
     "config": "runs/selected_craftax_3seed_20261020/v2/enter_dungeon/s2/config.json",
-    "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/enter_dungeon.json",
-    "prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/enter_dungeon.md",
+    "skills": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/enter_dungeon.json",
+    "prior": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/enter_dungeon.md",
     "output_dir": "runs/selected_craftax_3seed_20261020/v2/enter_dungeon/s2",
     "model": "gpt-6.1-sol",
     "reasoning_effort": "xhigh",

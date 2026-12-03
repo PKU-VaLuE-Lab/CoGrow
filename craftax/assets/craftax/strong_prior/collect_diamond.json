@@ -1,5 +1,5 @@
 {
-  "source": "BEAT fixed-prior task decomposition with 13 stages and matched auxiliary rewards",
+  "source": "CoGrow fixed-prior task decomposition with 13 stages and matched auxiliary rewards",
   "skills": [
     {
       "name": "collect_wood",

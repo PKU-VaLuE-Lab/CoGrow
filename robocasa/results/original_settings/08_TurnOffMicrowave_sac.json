@@ -2,7 +2,7 @@
   "benchmark": "robocasa",
   "task": "TurnOffMicrowave",
   "method": "sac",
-  "beat_learner": "ppo",
+  "cogrow_learner": "ppo",
   "sac_value_feedback": false,
   "seed": 0,
   "device": "cuda",

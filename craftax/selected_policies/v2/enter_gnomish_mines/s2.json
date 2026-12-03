@@ -1,12 +1,12 @@
 {
-  "format": "beat_tree_run",
+  "format": "cogrow_tree_run",
   "config": "runs/selected_craftax_3seed_20261020/v2/enter_gnomish_mines/s2/best_config.json",
-  "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/enter_gnomish_mines.json",
-  "planner_prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/enter_gnomish_mines.md",
+  "skills": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/enter_gnomish_mines.json",
+  "planner_prior": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/enter_gnomish_mines.md",
   "latest_checkpoint": "runs/selected_craftax_3seed_20261020/v2/enter_gnomish_mines/s2/checkpoints/best.msgpack",
   "total_frames": 786956288,
   "curriculum": {
-    "format": "beat_tree",
+    "format": "cogrow_tree",
     "format_version": 1,
     "revision": 9,
     "skills": [
@@ -108,29 +108,29 @@
     ],
     "tree": {
       "type": "seqand",
-      "node_id": "beat_root",
+      "node_id": "cogrow_root",
       "children": [
         {
           "type": "seqand",
-          "node_id": "beat_stage_00",
+          "node_id": "cogrow_stage_00",
           "children": [
             {
               "type": "phase",
-              "node_id": "beat_prepare_01",
+              "node_id": "cogrow_prepare_01",
               "phase": "prepare_and_enter_dungeon"
             },
             {
               "type": "seqand",
-              "node_id": "beat_dungeon_06",
+              "node_id": "cogrow_dungeon_06",
               "children": [
                 {
                   "type": "phase",
-                  "node_id": "beat_clearance_09",
+                  "node_id": "cogrow_clearance_09",
                   "phase": "clear_dungeon_floor"
                 },
                 {
                   "type": "phase",
-                  "node_id": "beat_descend_09",
+                  "node_id": "cogrow_descend_09",
                   "phase": "enter_gnomish_mines"
                 }
               ]
@@ -140,7 +140,7 @@
       ]
     },
     "stage_node_ids": [
-      "beat_root"
+      "cogrow_root"
     ],
     "stage_names": [
       "enter_gnomish_mines"
@@ -150,17 +150,17 @@
       "level": 2
     },
     "focus_node_ids": [
-      "beat_descend_09"
+      "cogrow_descend_09"
     ]
   },
   "focus_node_ids": [
-    "beat_descend_09"
+    "cogrow_descend_09"
   ],
   "selection_success_rate": 0.11328125,
   "controller": {
     "config": "runs/selected_craftax_3seed_20261020/v2/enter_gnomish_mines/s2/config.json",
-    "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/enter_gnomish_mines.json",
-    "prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/enter_gnomish_mines.md",
+    "skills": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/enter_gnomish_mines.json",
+    "prior": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/enter_gnomish_mines.md",
     "output_dir": "runs/selected_craftax_3seed_20261020/v2/enter_gnomish_mines/s2",
     "model": "gpt-6.1-sol",
     "reasoning_effort": "xhigh",

@@ -1,5 +1,5 @@
 {
-  "format": "beat_phase_policy_run",
+  "format": "cogrow_phase_policy_run",
   "format_version": 1,
   "config": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/unlock_gnomish_ladder/s2/config.json",
   "skills": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/arm_fm/unlock_gnomish_ladder/s2/inputs/runtime_skills.json",

@@ -14,7 +14,7 @@
       ],
       "type": "all"
     },
-    "format": "beat_tree",
+    "format": "cogrow_tree",
     "format_version": 1,
     "revision": 0,
     "skills": [
@@ -88,27 +88,27 @@
       "unlock_gnomish_ladder"
     ],
     "stage_node_ids": [
-      "beat_stage_00",
-      "beat_stage_01"
+      "cogrow_stage_00",
+      "cogrow_stage_01"
     ],
     "tree": {
       "children": [
         {
-          "node_id": "beat_stage_00",
+          "node_id": "cogrow_stage_00",
           "phase": "prepare_stone_sword_in_dungeon",
           "type": "phase"
         },
         {
-          "node_id": "beat_stage_01",
+          "node_id": "cogrow_stage_01",
           "phase": "unlock_gnomish_ladder",
           "type": "phase"
         }
       ],
-      "node_id": "beat_root",
+      "node_id": "cogrow_root",
       "type": "seqand"
     }
   },
-  "format": "beat_tree_run",
+  "format": "cogrow_tree_run",
   "format_version": 1,
   "latest_checkpoint": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/unlock_gnomish_ladder/s2/checkpoints/selected_800M.msgpack",
   "planner_prior": "runs/selected_craftax_3seed_20261020/repair_missing_800M_20261024/voyager/unlock_gnomish_ladder/s2/inputs/planner_prior.md",

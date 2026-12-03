@@ -13,9 +13,9 @@ import time
 import numpy as np
 import torch
 from stable_baselines3 import PPO
-from beat.robocasa.microwave_environment import MicrowaveRobocasaEnv
-from beat.robocasa.button_environment import ButtonRobocasaEnv
-from beat.robocasa.informed_planner import METRICS
+from cogrow.robocasa.microwave_environment import MicrowaveRobocasaEnv
+from cogrow.robocasa.button_environment import ButtonRobocasaEnv
+from cogrow.robocasa.informed_planner import METRICS
 
 def main(a):
     torch.set_num_threads(1);torch.set_num_interop_threads(1)

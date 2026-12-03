@@ -5,7 +5,7 @@
       "level": 1,
       "type": "player_level_at_least"
     },
-    "format": "beat_tree",
+    "format": "cogrow_tree",
     "format_version": 1,
     "revision": 0,
     "skills": [
@@ -34,21 +34,21 @@
       "enter_first_dungeon"
     ],
     "stage_node_ids": [
-      "beat_stage_00"
+      "cogrow_stage_00"
     ],
     "tree": {
       "children": [
         {
-          "node_id": "beat_stage_00",
+          "node_id": "cogrow_stage_00",
           "phase": "enter_first_dungeon",
           "type": "phase"
         }
       ],
-      "node_id": "beat_root",
+      "node_id": "cogrow_root",
       "type": "seqand"
     }
   },
-  "format": "beat_tree_run",
+  "format": "cogrow_tree_run",
   "format_version": 1,
   "latest_checkpoint": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_dungeon/s1/checkpoints/best.msgpack",
   "planner_prior": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_dungeon/s1/inputs/planner_prior.md",

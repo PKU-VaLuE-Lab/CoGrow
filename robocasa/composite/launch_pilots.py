@@ -6,7 +6,7 @@ import subprocess
 
 p=argparse.ArgumentParser()
 p.add_argument('--python',required=True)
-p.add_argument('--source',required=True,help='Directory containing the original beat package')
+p.add_argument('--source',required=True,help='Directory containing the original cogrow package')
 p.add_argument('--output',type=Path,required=True)
 p.add_argument('--proxy',default='')
 p.add_argument('--baseline',choices=['ai_prior','strong_prior'],default='ai_prior')

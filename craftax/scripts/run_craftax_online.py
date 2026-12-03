@@ -1,4 +1,4 @@
-"""Run the weak-start online BEAT and its matched frozen-controller control."""
+"""Run the weak-start online CoGrow and its matched frozen-controller control."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from beat.craftax.parameters import PPO
+from cogrow.craftax.parameters import PPO
 
 TASKS = ("collect_diamond", "enter_dungeon", "unlock_gnomish_ladder", "enter_gnomish_mines")
 # Strongest prior reference rates from the previous benchmark table.
@@ -24,7 +24,7 @@ REFERENCE_TARGETS = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "runs/beat_online_weak_prior_20261019")
+    parser.add_argument("--output", type=Path, default=ROOT / "runs/cogrow_online_weak_prior_20261019")
     parser.add_argument("--seeds", nargs="+", type=int, default=[0])
     parser.add_argument("--arms", nargs="+", choices=["online", "fixed"], default=["online", "fixed"])
     parser.add_argument("--gpus", nargs="+", type=int, default=list(range(8)))
@@ -74,7 +74,7 @@ def main():
             config_path = directory / "config.json"
             if not existing:
                 config_path.write_text(json.dumps(config, indent=2)+"\n")
-            command = [str(args.python), "-u", "-m", "beat.craftax.online",
+            command = [str(args.python), "-u", "-m", "cogrow.craftax.online",
                 "--config", str(config_path),
                 "--skills", str(ROOT / "assets/craftax/initial" / f"{task}.json"),
                 "--prior", str(ROOT / "assets/craftax/priors" / f"{task}.md"),

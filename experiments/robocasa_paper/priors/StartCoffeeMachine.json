@@ -1,0 +1,24 @@
+{
+  "task": "StartCoffeeMachine",
+  "reward_rule": "native + 2.0 * (Phi_after - Phi_before) + 0.02 * Phi_after",
+  "available_metrics": [
+    "align",
+    "contact",
+    "front",
+    "goal",
+    "grasp",
+    "reach",
+    "reach_long",
+    "retreat",
+    "task_progress"
+  ],
+  "initial_scene_seed": 8101,
+  "weights": {
+    "reach_long": 0.15,
+    "reach": 0.1,
+    "goal": 0.5,
+    "retreat": 0.25
+  },
+  "scene_observation": "The black coffee machine sits on the counter with a mug beneath its dispenser. The robot arm is nearby, and a sink is to the machine's right.",
+  "rationale": "Long-range and close-range proximity provide guidance toward the button. The largest weight rewards turning the machine on, while goal-gated retreat encourages withdrawing the gripper to satisfy native success. Grasp and sustained contact are unnecessary and could encourage lingering at the button."
+}

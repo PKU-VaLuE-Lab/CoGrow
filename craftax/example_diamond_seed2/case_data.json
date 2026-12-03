@@ -1,0 +1,606 @@
+{
+  "task": "Collect Diamond",
+  "seed": 2,
+  "source": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/manifest.json",
+  "source_sha256": "cc0045b6574c51efc03c8ff339dd9fb4231cced5dc26f65bf453e6f2e387661c",
+  "development": [
+    {
+      "frame": 9961472,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 19922944,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 29884416,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 39845888,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 49807360,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 59768832,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 69730304,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 79691776,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 89653248,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 99614720,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 109576192,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 119537664,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 129499136,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 139460608,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 149422080,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 159383552,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 169345024,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 179306496,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 189267968,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 199229440,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 209190912,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 219152384,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 229113856,
+      "s": 0,
+      "n": 256
+    },
+    {
+      "frame": 239075328,
+      "s": 1,
+      "n": 256
+    },
+    {
+      "frame": 249036800,
+      "s": 2,
+      "n": 256
+    },
+    {
+      "frame": 258998272,
+      "s": 10,
+      "n": 256
+    },
+    {
+      "frame": 268959744,
+      "s": 9,
+      "n": 256
+    },
+    {
+      "frame": 278921216,
+      "s": 17,
+      "n": 256
+    },
+    {
+      "frame": 288882688,
+      "s": 14,
+      "n": 256
+    },
+    {
+      "frame": 298844160,
+      "s": 11,
+      "n": 256
+    },
+    {
+      "frame": 308805632,
+      "s": 22,
+      "n": 256
+    },
+    {
+      "frame": 318767104,
+      "s": 12,
+      "n": 256
+    },
+    {
+      "frame": 328728576,
+      "s": 30,
+      "n": 256
+    },
+    {
+      "frame": 338690048,
+      "s": 13,
+      "n": 256
+    },
+    {
+      "frame": 348651520,
+      "s": 15,
+      "n": 256
+    },
+    {
+      "frame": 358612992,
+      "s": 15,
+      "n": 256
+    },
+    {
+      "frame": 368574464,
+      "s": 18,
+      "n": 256
+    },
+    {
+      "frame": 378535936,
+      "s": 11,
+      "n": 256
+    },
+    {
+      "frame": 388497408,
+      "s": 26,
+      "n": 256
+    },
+    {
+      "frame": 398458880,
+      "s": 12,
+      "n": 256
+    },
+    {
+      "frame": 408420352,
+      "s": 5,
+      "n": 256
+    },
+    {
+      "frame": 418381824,
+      "s": 12,
+      "n": 256
+    },
+    {
+      "frame": 428343296,
+      "s": 5,
+      "n": 256
+    },
+    {
+      "frame": 438304768,
+      "s": 10,
+      "n": 256
+    },
+    {
+      "frame": 448266240,
+      "s": 20,
+      "n": 256
+    },
+    {
+      "frame": 458227712,
+      "s": 25,
+      "n": 256
+    },
+    {
+      "frame": 468189184,
+      "s": 33,
+      "n": 256
+    },
+    {
+      "frame": 478150656,
+      "s": 36,
+      "n": 256
+    },
+    {
+      "frame": 488112128,
+      "s": 26,
+      "n": 256
+    },
+    {
+      "frame": 498073600,
+      "s": 38,
+      "n": 256
+    },
+    {
+      "frame": 508035072,
+      "s": 40,
+      "n": 256
+    },
+    {
+      "frame": 517996544,
+      "s": 27,
+      "n": 256
+    },
+    {
+      "frame": 527958016,
+      "s": 29,
+      "n": 256
+    },
+    {
+      "frame": 537919488,
+      "s": 36,
+      "n": 256
+    },
+    {
+      "frame": 547880960,
+      "s": 36,
+      "n": 256
+    },
+    {
+      "frame": 557842432,
+      "s": 41,
+      "n": 256
+    },
+    {
+      "frame": 567803904,
+      "s": 44,
+      "n": 256
+    },
+    {
+      "frame": 577765376,
+      "s": 55,
+      "n": 256
+    },
+    {
+      "frame": 587726848,
+      "s": 62,
+      "n": 256
+    },
+    {
+      "frame": 597688320,
+      "s": 55,
+      "n": 256
+    },
+    {
+      "frame": 607649792,
+      "s": 54,
+      "n": 256
+    },
+    {
+      "frame": 617611264,
+      "s": 62,
+      "n": 256
+    },
+    {
+      "frame": 627572736,
+      "s": 62,
+      "n": 256
+    },
+    {
+      "frame": 637534208,
+      "s": 56,
+      "n": 256
+    },
+    {
+      "frame": 647495680,
+      "s": 60,
+      "n": 256
+    },
+    {
+      "frame": 657457152,
+      "s": 52,
+      "n": 256
+    },
+    {
+      "frame": 667418624,
+      "s": 38,
+      "n": 256
+    },
+    {
+      "frame": 677380096,
+      "s": 32,
+      "n": 256
+    },
+    {
+      "frame": 687341568,
+      "s": 32,
+      "n": 256
+    },
+    {
+      "frame": 697303040,
+      "s": 47,
+      "n": 256
+    },
+    {
+      "frame": 707264512,
+      "s": 46,
+      "n": 256
+    },
+    {
+      "frame": 717225984,
+      "s": 45,
+      "n": 256
+    },
+    {
+      "frame": 727187456,
+      "s": 46,
+      "n": 256
+    },
+    {
+      "frame": 737148928,
+      "s": 49,
+      "n": 256
+    },
+    {
+      "frame": 747110400,
+      "s": 56,
+      "n": 256
+    },
+    {
+      "frame": 757071872,
+      "s": 53,
+      "n": 256
+    },
+    {
+      "frame": 767033344,
+      "s": 51,
+      "n": 256
+    },
+    {
+      "frame": 776994816,
+      "s": 60,
+      "n": 256
+    },
+    {
+      "frame": 786956288,
+      "s": 61,
+      "n": 256
+    },
+    {
+      "frame": 796917760,
+      "s": 58,
+      "n": 256
+    },
+    {
+      "frame": 799997952,
+      "s": 61,
+      "n": 256
+    }
+  ],
+  "structural_edits": [
+    {
+      "frame": 130875392,
+      "revision": 2,
+      "tree": {
+        "type": "seqand",
+        "node_id": "cogrow_root",
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "cogrow_stage_stone",
+            "phase": "stone_tools"
+          },
+          {
+            "type": "phase",
+            "node_id": "cogrow_stage_iron",
+            "phase": "iron_pickaxe"
+          },
+          {
+            "type": "phase",
+            "node_id": "cogrow_stage_diamond",
+            "phase": "collect_diamond"
+          }
+        ]
+      }
+    },
+    {
+      "frame": 189333504,
+      "revision": 3,
+      "tree": {
+        "type": "seqand",
+        "node_id": "cogrow_root",
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "cogrow_stage_stone",
+            "phase": "stone_tools"
+          },
+          {
+            "type": "seqand",
+            "node_id": "cogrow_iron_sequence",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "cogrow_stage_materials",
+                "phase": "iron_materials"
+              },
+              {
+                "type": "phase",
+                "node_id": "cogrow_stage_iron",
+                "phase": "iron_pickaxe"
+              }
+            ]
+          },
+          {
+            "type": "phase",
+            "node_id": "cogrow_stage_diamond",
+            "phase": "collect_diamond"
+          }
+        ]
+      }
+    },
+    {
+      "frame": 518000000,
+      "frame_source": "Author correction (518M training frames)",
+      "revision": 7,
+      "tree": {
+        "type": "seqand",
+        "node_id": "cogrow_root",
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "cogrow_stage_stone",
+            "phase": "stone_tools"
+          },
+          {
+            "type": "seqand",
+            "node_id": "cogrow_iron_sequence",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "cogrow_stage_materials",
+                "phase": "iron_materials"
+              },
+              {
+                "type": "phase",
+                "node_id": "cogrow_stage_iron",
+                "phase": "iron_pickaxe"
+              }
+            ]
+          },
+          {
+            "type": "xor",
+            "node_id": "cogrow_diamond_route",
+            "selector": {
+              "type": "current_floor_has_diamond"
+            },
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "cogrow_stage_diamond",
+                "phase": "collect_diamond"
+              },
+              {
+                "type": "seqand",
+                "node_id": "cogrow_dungeon_route",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "cogrow_stage_dungeon_entry",
+                    "phase": "dungeon_entry"
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "cogrow_stage_underground_diamond",
+                    "phase": "underground_diamond"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "frame": 647561216,
+      "revision": 8,
+      "tree": {
+        "type": "seqand",
+        "node_id": "cogrow_root",
+        "children": [
+          {
+            "type": "phase",
+            "node_id": "cogrow_stage_stone",
+            "phase": "stone_tools"
+          },
+          {
+            "type": "seqand",
+            "node_id": "cogrow_iron_sequence",
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "cogrow_stage_materials",
+                "phase": "iron_materials"
+              },
+              {
+                "type": "phase",
+                "node_id": "cogrow_stage_iron",
+                "phase": "iron_pickaxe"
+              }
+            ]
+          },
+          {
+            "type": "xor",
+            "node_id": "cogrow_diamond_route",
+            "selector": {
+              "type": "current_floor_has_diamond"
+            },
+            "children": [
+              {
+                "type": "phase",
+                "node_id": "cogrow_stage_diamond",
+                "phase": "collect_diamond"
+              },
+              {
+                "type": "seqand",
+                "node_id": "cogrow_dungeon_route",
+                "children": [
+                  {
+                    "type": "phase",
+                    "node_id": "cogrow_stage_dungeon_supplies",
+                    "phase": "dungeon_supplies"
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "cogrow_stage_dungeon_entry",
+                    "phase": "dungeon_entry"
+                  },
+                  {
+                    "type": "phase",
+                    "node_id": "cogrow_stage_underground_diamond",
+                    "phase": "underground_diamond"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "best_checkpoint": 587726848,
+  "end": 799997952
+}

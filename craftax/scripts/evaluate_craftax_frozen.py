@@ -14,15 +14,15 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from beat.craftax.adaptive import make_tree_evaluator
-from beat.craftax.baselines.arm_fm.arm_model import ArmFmActorCritic
-from beat.craftax.baselines.arm_fm.embedding import state_embedding_matrix
-from beat.craftax.baselines.arm_fm.machine import load_machine, machine_skills
-from beat.craftax.model import PhaseActorCritic
-from beat.craftax.native_experiment import make_evaluator as make_native_evaluator
-from beat.craftax.run import METHODS, TASKS
-from beat.craftax.train import make_evaluator, make_observer, make_skill_runtime
-from beat.craftax.tree import compile_tree_runtime, make_initial_curriculum
+from cogrow.craftax.adaptive import make_tree_evaluator
+from cogrow.craftax.baselines.arm_fm.arm_model import ArmFmActorCritic
+from cogrow.craftax.baselines.arm_fm.embedding import state_embedding_matrix
+from cogrow.craftax.baselines.arm_fm.machine import load_machine, machine_skills
+from cogrow.craftax.model import PhaseActorCritic
+from cogrow.craftax.native_experiment import make_evaluator as make_native_evaluator
+from cogrow.craftax.run import METHODS, TASKS
+from cogrow.craftax.train import make_evaluator, make_observer, make_skill_runtime
+from cogrow.craftax.tree import compile_tree_runtime, make_initial_curriculum
 
 NATIVE = {"ppo", "pqn", "sac", "grpo", "weak_prior"}
 

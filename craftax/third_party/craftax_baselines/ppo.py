@@ -27,7 +27,7 @@ from full_craftax import (
     RunLogger,
     WeakPriorRewardWrapper,
     load_weak_prior_spec,
-    maybe_add_beat_nearest_offsets,
+    maybe_add_cogrow_nearest_offsets,
 )
 
 from models.actor_critic import (
@@ -65,7 +65,7 @@ def make_train(config, logger=None):
     env = make_craftax_env_from_name(
         config["ENV_NAME"], not config["USE_OPTIMISTIC_RESETS"]
     )
-    env = maybe_add_beat_nearest_offsets(
+    env = maybe_add_cogrow_nearest_offsets(
         env, config["NEAREST_OFFSET_RADIUS"]
     )
     if config["WEAK_PRIOR_SPEC"]:

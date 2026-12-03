@@ -10,15 +10,15 @@ def main():
     from stable_baselines3 import PPO,SAC
     from stable_baselines3.common.vec_env import SubprocVecEnv
     from stable_baselines3.common.callbacks import BaseCallback
-    from beat.robocasa.informed_policy import InformedHeadPolicy,InformedExtractor
+    from cogrow.robocasa.informed_policy import InformedHeadPolicy,InformedExtractor
     p=argparse.ArgumentParser()
     p.add_argument('--run',required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--device',default='cpu')
     a=p.parse_args()
     settings=json.loads((ROOT/'results/original_settings'/f'{a.run}.json').read_text())
-    if settings['method']=='beat':
-        p.error('Use beat/robotics/train.py for online CoGrow, which includes planner-driven revisions.')
+    if settings['method']=='cogrow':
+        p.error('Use cogrow/robotics/train.py for online CoGrow, which includes planner-driven revisions.')
     pair=compatible_settings(dict(curriculum=settings['initial_curriculum'],config=settings['initial_config']))
     curriculum,config=pair['curriculum'],pair['config']
     record=next(r for r in json.loads((ROOT/'weights/index.json').read_text()) if r['run_id']==a.run)
@@ -41,7 +41,7 @@ def main():
         def maybe_development(self,learner):save(learner)
     try:
         if settings['method']=='pqn':
-            from beat.robotics.pqn_ac import PQNAC
+            from cogrow.robotics.pqn_ac import PQNAC
             from stable_baselines3.common.logger import configure
             model=PQNAC(env,seed=0,total_steps=settings['total_steps'],device=a.device)
             model.logger=configure(str(a.output),['csv'])
@@ -55,14 +55,14 @@ def main():
                 experiment=settings.get('experiment') or {};learner=experiment.get('learner',{})
                 policy=InformedHeadPolicy
                 if experiment.get('observation')=='compact_geometry':
-                    from beat.robocasa.optimization import CompactGeometryHeadPolicy
+                    from cogrow.robocasa.optimization import CompactGeometryHeadPolicy
                     policy=CompactGeometryHeadPolicy
                 model=PPO(policy,env,learning_rate=config['learning_rate'],n_steps=learner.get('n_steps',256),
                     batch_size=learner.get('batch_size',256),n_epochs=learner.get('n_epochs',4),gamma=config['gamma'],
                     gae_lambda=config['gae_lambda'],clip_range=.2,ent_coef=config['entropy_coef'],vf_coef=.5,max_grad_norm=1.,
                     seed=0,device=a.device,policy_kwargs=dict(log_std_init=-.5))
                 if experiment:
-                    from beat.robocasa.informed_policy import apply_exploration_controls
+                    from cogrow.robocasa.informed_policy import apply_exploration_controls
                     apply_exploration_controls(model.policy,curriculum,experiment.get('initial_exploration',{}))
             model.learn(total_timesteps=196608,callback=Callback())
         save(model)

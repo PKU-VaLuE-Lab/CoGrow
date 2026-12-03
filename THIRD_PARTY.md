@@ -1,6 +1,6 @@
 # Third-party code and dependencies
 
-The BEAT MIT license applies to original BEAT code. Upstream code retains its
+The CoGrow MIT license applies to original CoGrow code. Upstream code retains its
 own license and copyright notices. Those notices identify upstream authors,
 not this submission's authors, and are intentionally preserved.
 
@@ -19,6 +19,10 @@ The shared fetcher writes checkouts and applies patches in `<domain>/third_party
   `47af6d7b35c89ddfe633aaf7341bdb8964cb7cce`, under Apache 2.0
   (`LICENSE-PQN`). Import paths and the entry point are simplified; optional
   checkpoint callbacks preserve model parameters and BatchRenorm state.
+- The RoboCasa [PQN-AC trainer](experiments/robocasa_paper/study_pqn.py)
+  adapts the continuous-action learner from the same PureJaxQL revision to
+  CPU PyTorch. Its upstream terms are included in the
+  [Apache 2.0 license](craftax/third_party/craftax_baselines/LICENSE-PQN).
 - [Craftax](https://github.com/MichaelTMatthews/Craftax) is installed externally
   at `c3c2e0d038c4e641f9481320c158f457f30c28f3`.
 - [Language Table](https://github.com/google-research/language-table) is fetched
@@ -53,7 +57,7 @@ shared frozen-controller interface.
   `python scripts/fetch_dependencies.py scalar` prepares the two source archives;
   `craftax/scripts/prepare_scalar_runtime.py` documents the compatibility and
   matched-game patches. These upstream sources retain their original terms;
-  the BEAT MIT license does not relicense them. The small historical symbolic
+  the CoGrow MIT license does not relicense them. The small historical symbolic
   source snapshots in `craftax` identify the
   exact runtime used for the retained results.
 - [RoboCasa](https://github.com/robocasa/robocasa) is pinned to

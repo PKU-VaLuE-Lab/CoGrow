@@ -37,7 +37,7 @@ TARGET_KEYS = (
     "Achievements/enter_gnomish_mines",
 )
 
-BEAT_NEAREST_BLOCKS = (
+COGROW_NEAREST_BLOCKS = (
     "WATER",
     "STONE",
     "TREE",
@@ -58,7 +58,7 @@ BEAT_NEAREST_BLOCKS = (
     "FOUNTAIN",
 )
 
-BEAT_NEAREST_ENTITIES = (
+COGROW_NEAREST_ENTITIES = (
     "melee_mobs",
     "passive_mobs",
     "ranged_mobs",
@@ -145,14 +145,14 @@ class NearestOffsetEnvironment(GymnaxWrapper):
         return self.get_obs(next_state), next_state, reward, done, info
 
 
-def maybe_add_beat_nearest_offsets(env, radius):
+def maybe_add_cogrow_nearest_offsets(env, radius):
     if int(radius) <= 0:
         return env
     return NearestOffsetEnvironment(
         env,
         int(radius),
-        BEAT_NEAREST_BLOCKS,
-        BEAT_NEAREST_ENTITIES,
+        COGROW_NEAREST_BLOCKS,
+        COGROW_NEAREST_ENTITIES,
     )
 
 

@@ -1,5 +1,5 @@
 {
-  "source": "Codex initial generation for enter_dungeon; shared by fixed-prior PPO and BEAT",
+  "source": "Codex initial generation for enter_dungeon; shared by fixed-prior PPO and CoGrow",
   "skills": [
     {
       "name": "enter_dungeon",

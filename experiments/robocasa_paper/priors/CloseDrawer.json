@@ -1,0 +1,23 @@
+{
+  "task": "CloseDrawer",
+  "reward_rule": "native + 2.0 * (Phi_after - Phi_before) + 0.005 * Phi_after",
+  "available_metrics": [
+    "align",
+    "contact",
+    "front",
+    "goal",
+    "grasp",
+    "reach",
+    "reach_long",
+    "retreat",
+    "task_progress"
+  ],
+  "initial_scene_seed": 8101,
+  "weights": {
+    "goal": 0.85,
+    "reach_long": 0.1,
+    "reach": 0.05
+  },
+  "scene_observation": "The left drawer beneath the countertop beside the stove is visibly open. The robot's grippers are nearby, and the refrigerator constrains space on the right.",
+  "rationale": "Emphasize native drawer-closing progress to drive the fixture toward the success threshold of at most 0.05 opening. Small proximity terms provide approach guidance before pushing. Omit grasp, contact, and alignment rewards because closing can succeed through a simple push, and sustained engagement should not outweigh closure."
+}

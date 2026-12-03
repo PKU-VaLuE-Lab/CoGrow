@@ -1,5 +1,5 @@
 {
-  "run_id": "10_CloseDrawer_beat",
+  "run_id": "10_CloseDrawer_cogrow",
   "task": "CloseDrawer",
   "method": "CoGrow",
   "evidence_type": "author_reported_aggregate_retest",

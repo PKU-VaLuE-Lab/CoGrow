@@ -18,7 +18,7 @@ def main():
     import jax
     import numpy as np
     from flax import serialization
-    from beat.craftax.native_experiment import make_evaluator, TASKS
+    from cogrow.craftax.native_experiment import make_evaluator, TASKS
 
     doc = json.loads((args.run / ("config.json" if args.method == "pqn"
                                   else "run_manifest.json")).read_text())

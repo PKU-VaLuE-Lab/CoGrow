@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from beat.craftax.parameters import PPO
+from cogrow.craftax.parameters import PPO
 
 
 def main():
@@ -26,7 +26,7 @@ def main():
                            cwd=ROOT, stdout=log, stderr=log, check=True)
     if args.method in ("ppo", "pqn", "sac", "grpo", "weak_prior"):
         os.environ["JAX_PLATFORMS"] = "cuda,cpu"
-        run("beat.craftax.native_experiment", ["--method", args.method, "--seed", args.seed,
+        run("cogrow.craftax.native_experiment", ["--method", args.method, "--seed", args.seed,
             "--output", output], "train.log")
         return
     config = dict(PPO, seed=args.seed,
@@ -37,31 +37,31 @@ def main():
                "--codex-proxy", os.environ.get("HTTPS_PROXY", "")]
     if args.method == "strong_prior":
         spec = ROOT / "assets/craftax/strong_prior" / f"{args.task}.json"
-        run("beat.craftax.train", ["--config", config_path, "--skills", spec,
+        run("cogrow.craftax.train", ["--config", config_path, "--skills", spec,
             "--output-dir", output], "train.log")
     elif args.method == "arm_fm":
         machine = output / "inputs/machine.json"
-        run("beat.craftax.baselines.arm_fm.generate", ["--task", args.task,
+        run("cogrow.craftax.baselines.arm_fm.generate", ["--task", args.task,
             "--output", machine, "--generation-dir", output / "inputs/planner", *planner], "generate.log")
-        run("beat.craftax.baselines.arm_fm.train", ["--task", args.task,
+        run("cogrow.craftax.baselines.arm_fm.train", ["--task", args.task,
             "--config", config_path, "--machine", machine, "--output-dir", output], "train.log")
     else:
         import importlib
-        generator = importlib.import_module(f"beat.craftax.baselines.{args.method}.generate")
+        generator = importlib.import_module(f"cogrow.craftax.baselines.{args.method}.generate")
         paths = generator.prepare(args.task, output)
         spec = paths["bank" if args.method == "skillrl" else "library"]
-        run(f"beat.craftax.baselines.{args.method}.train", ["--task", args.task,
+        run(f"cogrow.craftax.baselines.{args.method}.train", ["--task", args.task,
             "--config", config_path, "--skills", paths["spec" if args.method == "skillrl" else "skills"],
             "--output-dir", output, "--skill-bank" if args.method == "skillrl" else "--library",
             spec, "--planner-prior", paths["prior"], *planner], "train.log")
     test_seed = 80_000_000 + args.seed * 10_000
     if args.method == "arm_fm":
         best = json.loads((output / "best_manifest.json").read_text())
-        run("beat.craftax.baselines.arm_fm.evaluate", ["--checkpoint", best["latest_checkpoint"],
+        run("cogrow.craftax.baselines.arm_fm.evaluate", ["--checkpoint", best["latest_checkpoint"],
             "--machine", machine, "--config", config_path, "--task", args.task,
             "--episodes", 256, "--seed", test_seed, "--output", output / "test.json"], "evaluate.log")
     else:
-        run("beat.craftax.evaluate", ["--manifest", output / "best_manifest.json",
+        run("cogrow.craftax.evaluate", ["--manifest", output / "best_manifest.json",
             "--seed", test_seed, "--output", output / "test.json"], "evaluate.log")
 
 

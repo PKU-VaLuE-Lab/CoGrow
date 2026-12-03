@@ -18,7 +18,7 @@
   "schedule_frames": 1000000000,
   "execution_limit": 800000000,
   "skill_module_source": {
-    "source": "/tmp/beat_scalar_runtime/paper_experiments/craftax_classic_diamond_shared1/0.py",
+    "source": "craftax/runs/scalar_runtime/paper_experiments/craftax_classic_diamond_shared1/0.py",
     "source_sha256": "f1b51e418c2995326bfe41d21f0d79eb297b5e8cd12c57cfc22af3981ddeef95",
     "variant": "Published SCALAR shared1 Diamond skill module adapted to Full Craftax",
     "execution_plan": [

@@ -1,13 +1,13 @@
 {
-  "format": "beat_tree_run",
+  "format": "cogrow_tree_run",
   "config": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/best_config.json",
-  "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/collect_diamond.json",
-  "planner_prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/collect_diamond.md",
+  "skills": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/collect_diamond.json",
+  "planner_prior": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/collect_diamond.md",
   "latest_checkpoint": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/checkpoints/best.msgpack",
   "total_frames": 587726848,
   "status": "running",
   "curriculum": {
-    "format": "beat_tree",
+    "format": "cogrow_tree",
     "format_version": 1,
     "revision": 7,
     "skills": [
@@ -236,53 +236,53 @@
     ],
     "tree": {
       "type": "seqand",
-      "node_id": "beat_root",
+      "node_id": "cogrow_root",
       "children": [
         {
           "type": "phase",
-          "node_id": "beat_stage_stone",
+          "node_id": "cogrow_stage_stone",
           "phase": "stone_tools"
         },
         {
           "type": "seqand",
-          "node_id": "beat_iron_sequence",
+          "node_id": "cogrow_iron_sequence",
           "children": [
             {
               "type": "phase",
-              "node_id": "beat_stage_materials",
+              "node_id": "cogrow_stage_materials",
               "phase": "iron_materials"
             },
             {
               "type": "phase",
-              "node_id": "beat_stage_iron",
+              "node_id": "cogrow_stage_iron",
               "phase": "iron_pickaxe"
             }
           ]
         },
         {
           "type": "xor",
-          "node_id": "beat_diamond_route",
+          "node_id": "cogrow_diamond_route",
           "selector": {
             "type": "current_floor_has_diamond"
           },
           "children": [
             {
               "type": "phase",
-              "node_id": "beat_stage_diamond",
+              "node_id": "cogrow_stage_diamond",
               "phase": "collect_diamond"
             },
             {
               "type": "seqand",
-              "node_id": "beat_dungeon_route",
+              "node_id": "cogrow_dungeon_route",
               "children": [
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_dungeon_entry",
+                  "node_id": "cogrow_stage_dungeon_entry",
                   "phase": "dungeon_entry"
                 },
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_underground_diamond",
+                  "node_id": "cogrow_stage_underground_diamond",
                   "phase": "underground_diamond"
                 }
               ]
@@ -292,7 +292,7 @@
       ]
     },
     "stage_node_ids": [
-      "beat_root"
+      "cogrow_root"
     ],
     "stage_names": [
       "collect_diamond"
@@ -303,7 +303,7 @@
       "target": 1
     },
     "focus_node_ids": [
-      "beat_root"
+      "cogrow_root"
     ]
   },
   "root_goal_history": [
@@ -13175,7 +13175,7 @@
   "history": [
     {
       "total_frames": 9961472,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 0,
@@ -13275,7 +13275,7 @@
     },
     {
       "total_frames": 19922944,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 0,
@@ -13375,7 +13375,7 @@
     },
     {
       "total_frames": 29884416,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 0,
@@ -13477,7 +13477,7 @@
     },
     {
       "total_frames": 39845888,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 0,
@@ -13577,7 +13577,7 @@
     },
     {
       "total_frames": 49807360,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 0,
@@ -13679,7 +13679,7 @@
     },
     {
       "total_frames": 59768832,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 0,
@@ -13783,7 +13783,7 @@
     },
     {
       "total_frames": 69730304,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 0,
@@ -13887,7 +13887,7 @@
     },
     {
       "total_frames": 79691776,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 0,
@@ -13997,7 +13997,7 @@
     },
     {
       "total_frames": 89653248,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 0,
@@ -14111,7 +14111,7 @@
     },
     {
       "total_frames": 99614720,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 0,
@@ -14225,7 +14225,7 @@
     },
     {
       "total_frames": 109576192,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 0,
@@ -14339,7 +14339,7 @@
     },
     {
       "total_frames": 119537664,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 0,
@@ -14453,7 +14453,7 @@
     },
     {
       "total_frames": 129499136,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 0,
@@ -14567,7 +14567,7 @@
     },
     {
       "total_frames": 139460608,
-      "target_node_id": "beat_stage_iron",
+      "target_node_id": "cogrow_stage_iron",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1003,
@@ -14683,7 +14683,7 @@
     },
     {
       "total_frames": 149422080,
-      "target_node_id": "beat_stage_iron",
+      "target_node_id": "cogrow_stage_iron",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1010,
@@ -14799,7 +14799,7 @@
     },
     {
       "total_frames": 159383552,
-      "target_node_id": "beat_stage_iron",
+      "target_node_id": "cogrow_stage_iron",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1017,
@@ -14915,7 +14915,7 @@
     },
     {
       "total_frames": 169345024,
-      "target_node_id": "beat_stage_iron",
+      "target_node_id": "cogrow_stage_iron",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1020,
@@ -15031,7 +15031,7 @@
     },
     {
       "total_frames": 179306496,
-      "target_node_id": "beat_stage_iron",
+      "target_node_id": "cogrow_stage_iron",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1021,
@@ -15147,7 +15147,7 @@
     },
     {
       "total_frames": 189267968,
-      "target_node_id": "beat_stage_iron",
+      "target_node_id": "cogrow_stage_iron",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1024,
@@ -15263,7 +15263,7 @@
     },
     {
       "total_frames": 199229440,
-      "target_node_id": "beat_stage_materials",
+      "target_node_id": "cogrow_stage_materials",
       "conditional_success_rate": 0.3359375,
       "conditional_action_required_episodes": 256,
       "frontier_count": 869,
@@ -15413,7 +15413,7 @@
     },
     {
       "total_frames": 209190912,
-      "target_node_id": "beat_stage_iron",
+      "target_node_id": "cogrow_stage_iron",
       "conditional_success_rate": 0.0,
       "conditional_action_required_episodes": 256,
       "frontier_count": 577,
@@ -15530,7 +15530,7 @@
     },
     {
       "total_frames": 219152384,
-      "target_node_id": "beat_stage_iron",
+      "target_node_id": "cogrow_stage_iron",
       "conditional_success_rate": 0.41015625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 679,
@@ -15680,7 +15680,7 @@
     },
     {
       "total_frames": 229113856,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.03125,
       "conditional_action_required_episodes": 256,
       "frontier_count": 423,
@@ -15832,7 +15832,7 @@
     },
     {
       "total_frames": 239075328,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.05078125,
       "conditional_action_required_episodes": 256,
       "frontier_count": 545,
@@ -15984,7 +15984,7 @@
     },
     {
       "total_frames": 249036800,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.15625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 612,
@@ -16135,7 +16135,7 @@
     },
     {
       "total_frames": 258998272,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.22265625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 716,
@@ -16288,7 +16288,7 @@
     },
     {
       "total_frames": 268959744,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.140625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 881,
@@ -16445,7 +16445,7 @@
     },
     {
       "total_frames": 278921216,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.171875,
       "conditional_action_required_episodes": 256,
       "frontier_count": 962,
@@ -16602,7 +16602,7 @@
     },
     {
       "total_frames": 288882688,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.17578125,
       "conditional_action_required_episodes": 256,
       "frontier_count": 999,
@@ -16753,7 +16753,7 @@
     },
     {
       "total_frames": 298844160,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.1796875,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1012,
@@ -16908,7 +16908,7 @@
     },
     {
       "total_frames": 308805632,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.15625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1019,
@@ -17063,7 +17063,7 @@
     },
     {
       "total_frames": 318767104,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.1875,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1021,
@@ -17216,7 +17216,7 @@
     },
     {
       "total_frames": 328728576,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.17578125,
       "conditional_action_required_episodes": 256,
       "frontier_count": 705,
@@ -17367,7 +17367,7 @@
     },
     {
       "total_frames": 338690048,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.20703125,
       "conditional_action_required_episodes": 256,
       "frontier_count": 792,
@@ -17524,7 +17524,7 @@
     },
     {
       "total_frames": 348651520,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.16015625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 831,
@@ -17679,7 +17679,7 @@
     },
     {
       "total_frames": 358612992,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.16015625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 854,
@@ -17834,7 +17834,7 @@
     },
     {
       "total_frames": 368574464,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.1875,
       "conditional_action_required_episodes": 256,
       "frontier_count": 873,
@@ -17989,7 +17989,7 @@
     },
     {
       "total_frames": 378535936,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.20703125,
       "conditional_action_required_episodes": 256,
       "frontier_count": 887,
@@ -18148,7 +18148,7 @@
     },
     {
       "total_frames": 388497408,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.21484375,
       "conditional_action_required_episodes": 256,
       "frontier_count": 631,
@@ -18305,7 +18305,7 @@
     },
     {
       "total_frames": 398458880,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.23828125,
       "conditional_action_required_episodes": 256,
       "frontier_count": 671,
@@ -18460,7 +18460,7 @@
     },
     {
       "total_frames": 408420352,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.203125,
       "conditional_action_required_episodes": 256,
       "frontier_count": 691,
@@ -18613,7 +18613,7 @@
     },
     {
       "total_frames": 418381824,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.234375,
       "conditional_action_required_episodes": 256,
       "frontier_count": 724,
@@ -18768,7 +18768,7 @@
     },
     {
       "total_frames": 428343296,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.16796875,
       "conditional_action_required_episodes": 256,
       "frontier_count": 742,
@@ -18921,7 +18921,7 @@
     },
     {
       "total_frames": 438304768,
-      "target_node_id": "beat_stage_diamond",
+      "target_node_id": "cogrow_stage_diamond",
       "conditional_success_rate": 0.15625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 780,
@@ -19074,7 +19074,7 @@
     },
     {
       "total_frames": 448266240,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.078125,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1022,
@@ -19340,7 +19340,7 @@
     },
     {
       "total_frames": 458227712,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.09765625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1023,
@@ -19606,7 +19606,7 @@
     },
     {
       "total_frames": 468189184,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.12890625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1024,
@@ -19874,7 +19874,7 @@
     },
     {
       "total_frames": 478150656,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.140625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1024,
@@ -20139,7 +20139,7 @@
     },
     {
       "total_frames": 488112128,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.1015625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1024,
@@ -20405,7 +20405,7 @@
     },
     {
       "total_frames": 498073600,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.1484375,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1024,
@@ -20671,7 +20671,7 @@
     },
     {
       "total_frames": 508035072,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.15625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1024,
@@ -20938,7 +20938,7 @@
     },
     {
       "total_frames": 517996544,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.10546875,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1024,
@@ -21203,7 +21203,7 @@
     },
     {
       "total_frames": 527958016,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.11328125,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1024,
@@ -21467,7 +21467,7 @@
     },
     {
       "total_frames": 537919488,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.140625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1024,
@@ -21732,7 +21732,7 @@
     },
     {
       "total_frames": 547880960,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.140625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1024,
@@ -22000,7 +22000,7 @@
     },
     {
       "total_frames": 557842432,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.16015625,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1024,
@@ -22265,7 +22265,7 @@
     },
     {
       "total_frames": 567803904,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.171875,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1024,
@@ -22529,7 +22529,7 @@
     },
     {
       "total_frames": 577765376,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.21484375,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1023,
@@ -22869,7 +22869,7 @@
     },
     {
       "total_frames": 587726848,
-      "target_node_id": "beat_root",
+      "target_node_id": "cogrow_root",
       "conditional_success_rate": 0.2421875,
       "conditional_action_required_episodes": 256,
       "frontier_count": 1024,
@@ -23211,7 +23211,7 @@
       "revision": 0,
       "directory": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/planner/call_00_59768832",
       "focus_node_ids": [
-        "beat_root"
+        "cogrow_root"
       ]
     },
     {
@@ -23221,11 +23221,11 @@
         "action": "revise_curriculum",
         "tree": {
           "type": "seqand",
-          "node_id": "beat_root",
+          "node_id": "cogrow_root",
           "children": [
             {
               "type": "phase",
-              "node_id": "beat_stage_00",
+              "node_id": "cogrow_stage_00",
               "phase": "collect_diamond"
             }
           ]
@@ -23255,7 +23255,7 @@
           "collect_diamond": "collect_diamond"
         },
         "focus_node_ids": [
-          "beat_root"
+          "cogrow_root"
         ],
         "config_changes": {
           "add_native_reward": true,
@@ -23282,7 +23282,7 @@
       "revision": 1,
       "directory": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/planner/call_01_119537664",
       "focus_node_ids": [
-        "beat_root"
+        "cogrow_root"
       ]
     },
     {
@@ -23292,21 +23292,21 @@
         "action": "revise_curriculum",
         "tree": {
           "type": "seqand",
-          "node_id": "beat_root",
+          "node_id": "cogrow_root",
           "children": [
             {
               "type": "phase",
-              "node_id": "beat_stage_stone",
+              "node_id": "cogrow_stage_stone",
               "phase": "stone_tools"
             },
             {
               "type": "phase",
-              "node_id": "beat_stage_iron",
+              "node_id": "cogrow_stage_iron",
               "phase": "iron_pickaxe"
             },
             {
               "type": "phase",
-              "node_id": "beat_stage_diamond",
+              "node_id": "cogrow_stage_diamond",
               "phase": "collect_diamond"
             }
           ]
@@ -23401,8 +23401,8 @@
           "collect_diamond": "collect_diamond"
         },
         "focus_node_ids": [
-          "beat_stage_iron",
-          "beat_stage_diamond"
+          "cogrow_stage_iron",
+          "cogrow_stage_diamond"
         ],
         "config_changes": {
           "gamma": 0.997,
@@ -23429,8 +23429,8 @@
       "revision": 2,
       "directory": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/planner/call_02_179306496",
       "focus_node_ids": [
-        "beat_stage_iron",
-        "beat_stage_diamond"
+        "cogrow_stage_iron",
+        "cogrow_stage_diamond"
       ]
     },
     {
@@ -23440,32 +23440,32 @@
         "action": "revise_curriculum",
         "tree": {
           "type": "seqand",
-          "node_id": "beat_root",
+          "node_id": "cogrow_root",
           "children": [
             {
               "type": "phase",
-              "node_id": "beat_stage_stone",
+              "node_id": "cogrow_stage_stone",
               "phase": "stone_tools"
             },
             {
               "type": "seqand",
-              "node_id": "beat_iron_sequence",
+              "node_id": "cogrow_iron_sequence",
               "children": [
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_materials",
+                  "node_id": "cogrow_stage_materials",
                   "phase": "iron_materials"
                 },
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_iron",
+                  "node_id": "cogrow_stage_iron",
                   "phase": "iron_pickaxe"
                 }
               ]
             },
             {
               "type": "phase",
-              "node_id": "beat_stage_diamond",
+              "node_id": "cogrow_stage_diamond",
               "phase": "collect_diamond"
             }
           ]
@@ -23612,9 +23612,9 @@
           "collect_diamond": "collect_diamond"
         },
         "focus_node_ids": [
-          "beat_stage_materials",
-          "beat_stage_iron",
-          "beat_stage_diamond"
+          "cogrow_stage_materials",
+          "cogrow_stage_iron",
+          "cogrow_stage_diamond"
         ],
         "config_changes": {},
         "review_after_frames": 40000000,
@@ -23632,15 +23632,15 @@
     {
       "event": "focus_advanced",
       "total_frames": 199229440,
-      "previous": "beat_stage_materials",
-      "current": "beat_stage_iron",
+      "previous": "cogrow_stage_materials",
+      "current": "cogrow_stage_iron",
       "conditional_rate": 0.3359375
     },
     {
       "event": "focus_advanced",
       "total_frames": 219152384,
-      "previous": "beat_stage_iron",
-      "current": "beat_stage_diamond",
+      "previous": "cogrow_stage_iron",
+      "current": "cogrow_stage_diamond",
       "conditional_rate": 0.41015625
     },
     {
@@ -23651,7 +23651,7 @@
       "revision": 3,
       "directory": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/planner/call_03_239075328",
       "focus_node_ids": [
-        "beat_stage_diamond"
+        "cogrow_stage_diamond"
       ]
     },
     {
@@ -23678,7 +23678,7 @@
       "revision": 3,
       "directory": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/planner/call_04_278921216",
       "focus_node_ids": [
-        "beat_stage_diamond"
+        "cogrow_stage_diamond"
       ]
     },
     {
@@ -23705,7 +23705,7 @@
       "revision": 3,
       "directory": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/planner/call_05_318767104",
       "focus_node_ids": [
-        "beat_stage_diamond"
+        "cogrow_stage_diamond"
       ]
     },
     {
@@ -23715,32 +23715,32 @@
         "action": "revise_curriculum",
         "tree": {
           "type": "seqand",
-          "node_id": "beat_root",
+          "node_id": "cogrow_root",
           "children": [
             {
               "type": "phase",
-              "node_id": "beat_stage_stone",
+              "node_id": "cogrow_stage_stone",
               "phase": "stone_tools"
             },
             {
               "type": "seqand",
-              "node_id": "beat_iron_sequence",
+              "node_id": "cogrow_iron_sequence",
               "children": [
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_materials",
+                  "node_id": "cogrow_stage_materials",
                   "phase": "iron_materials"
                 },
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_iron",
+                  "node_id": "cogrow_stage_iron",
                   "phase": "iron_pickaxe"
                 }
               ]
             },
             {
               "type": "phase",
-              "node_id": "beat_stage_diamond",
+              "node_id": "cogrow_stage_diamond",
               "phase": "collect_diamond"
             }
           ]
@@ -23887,7 +23887,7 @@
           "collect_diamond": "collect_diamond"
         },
         "focus_node_ids": [
-          "beat_stage_diamond"
+          "cogrow_stage_diamond"
         ],
         "config_changes": {
           "entropy_coef": 0.001
@@ -23912,7 +23912,7 @@
       "revision": 4,
       "directory": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/planner/call_06_378535936",
       "focus_node_ids": [
-        "beat_stage_diamond"
+        "cogrow_stage_diamond"
       ]
     },
     {
@@ -23922,32 +23922,32 @@
         "action": "revise_curriculum",
         "tree": {
           "type": "seqand",
-          "node_id": "beat_root",
+          "node_id": "cogrow_root",
           "children": [
             {
               "type": "phase",
-              "node_id": "beat_stage_stone",
+              "node_id": "cogrow_stage_stone",
               "phase": "stone_tools"
             },
             {
               "type": "seqand",
-              "node_id": "beat_iron_sequence",
+              "node_id": "cogrow_iron_sequence",
               "children": [
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_materials",
+                  "node_id": "cogrow_stage_materials",
                   "phase": "iron_materials"
                 },
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_iron",
+                  "node_id": "cogrow_stage_iron",
                   "phase": "iron_pickaxe"
                 }
               ]
             },
             {
               "type": "phase",
-              "node_id": "beat_stage_diamond",
+              "node_id": "cogrow_stage_diamond",
               "phase": "collect_diamond"
             }
           ]
@@ -24094,7 +24094,7 @@
           "collect_diamond": "collect_diamond"
         },
         "focus_node_ids": [
-          "beat_stage_diamond"
+          "cogrow_stage_diamond"
         ],
         "config_changes": {
           "gamma": 0.9995,
@@ -24120,7 +24120,7 @@
       "revision": 5,
       "directory": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/planner/call_07_438304768",
       "focus_node_ids": [
-        "beat_stage_diamond"
+        "cogrow_stage_diamond"
       ]
     },
     {
@@ -24130,32 +24130,32 @@
         "action": "revise_curriculum",
         "tree": {
           "type": "seqand",
-          "node_id": "beat_root",
+          "node_id": "cogrow_root",
           "children": [
             {
               "type": "phase",
-              "node_id": "beat_stage_stone",
+              "node_id": "cogrow_stage_stone",
               "phase": "stone_tools"
             },
             {
               "type": "seqand",
-              "node_id": "beat_iron_sequence",
+              "node_id": "cogrow_iron_sequence",
               "children": [
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_materials",
+                  "node_id": "cogrow_stage_materials",
                   "phase": "iron_materials"
                 },
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_iron",
+                  "node_id": "cogrow_stage_iron",
                   "phase": "iron_pickaxe"
                 }
               ]
             },
             {
               "type": "phase",
-              "node_id": "beat_stage_diamond",
+              "node_id": "cogrow_stage_diamond",
               "phase": "collect_diamond"
             }
           ]
@@ -24302,18 +24302,18 @@
           "collect_diamond": "collect_diamond"
         },
         "focus_node_ids": [
-          "beat_root"
+          "cogrow_root"
         ],
         "config_changes": {},
         "review_after_frames": 50000000,
-        "reason": "The stronger final-credit intervention failed its prediction after 56.03M applied frames: conditional success never reached 64/256 in the reported evaluations, root success reached 26/256 only once, and recent root mean fell from 0.0573 to 0.0352. Upstream coverage is now a major observed obstacle: stone success fell from 210/256 to 143/256 and diamond-phase entries from 93/256 to 57/256. Meanwhile 53.39M of 56.03M measured training transitions went to collect_diamond. Switch the focus to beat_root, which always trains from fresh resets, to increase upstream exposure and train diamond collection on current live handoffs. Preserve rewards, architecture, and optimizer settings to isolate this coverage hypothesis. Predict recurring recovery in diamond-phase entries and immutable root success within 50M applied frames.",
+        "reason": "The stronger final-credit intervention failed its prediction after 56.03M applied frames: conditional success never reached 64/256 in the reported evaluations, root success reached 26/256 only once, and recent root mean fell from 0.0573 to 0.0352. Upstream coverage is now a major observed obstacle: stone success fell from 210/256 to 143/256 and diamond-phase entries from 93/256 to 57/256. Meanwhile 53.39M of 56.03M measured training transitions went to collect_diamond. Switch the focus to cogrow_root, which always trains from fresh resets, to increase upstream exposure and train diamond collection on current live handoffs. Preserve rewards, architecture, and optimizer settings to isolate this coverage hypothesis. Predict recurring recovery in diamond-phase entries and immutable root success within 50M applied frames.",
         "experiment": {
           "hypothesis": "Diamond-focused replay underexposes upstream skills and contributes to declining end-to-end performance; fresh-root training will restore upstream completion and improve final success.",
           "evidence": "Approximately 95.3% of review-window transitions trained collect_diamond. Latest root phase successes were 143 stone, 69 materials, 57 iron pickaxe, and 10 diamond out of 256 resets. Before the previous intervention, 93 episodes reached diamond and 11 succeeded. Conditional diamond success also declined from 53/256 to 40/256, so upstream coverage is a testable contributor rather than a complete causal diagnosis.",
           "predicted_effect": "Within 50M frames after application, upstream phases occupy at least 20% of training transitions, and at least two scheduled root evaluations reach 90/256 diamond-phase entries and 20/256 final successes.",
           "failure_signal": "The prediction fails if those root thresholds do not recur. If upstream entries recover while final success remains near 10/256, collection remains the dominant unresolved obstacle; if upstream exposure increases without entry recovery, inadequate replay coverage alone does not explain the regression."
         },
-        "memory": "At frame 438304768, the gamma=0.9995 and final-bonus=50 intervention had 56.03M applied exposure and failed its recurring-success prediction. Latest root success was 10/256, diamond entries 57/256, conditional diamond 40/256; recent root mean was 0.0352. This decision changes only focus from beat_stage_diamond to beat_root, preserving all heads, rewards, architecture, and config. Root focus starts at the first leaf and therefore uses fresh resets despite frontier_reset_probability=0.9. Count exposure from actual application. Compare upstream transition share, root diamond entries, diamond conversion, and recurring final success. Root-focus evaluations start fresh and are not comparable to the old conditional diamond evaluations. Repeated development worlds remain correlated; endpoint resource deficits do not establish causes of death."
+        "memory": "At frame 438304768, the gamma=0.9995 and final-bonus=50 intervention had 56.03M applied exposure and failed its recurring-success prediction. Latest root success was 10/256, diamond entries 57/256, conditional diamond 40/256; recent root mean was 0.0352. This decision changes only focus from cogrow_stage_diamond to cogrow_root, preserving all heads, rewards, architecture, and config. Root focus starts at the first leaf and therefore uses fresh resets despite frontier_reset_probability=0.9. Count exposure from actual application. Compare upstream transition share, root diamond entries, diamond conversion, and recurring final success. Root-focus evaluations start fresh and are not comparable to the old conditional diamond evaluations. Repeated development worlds remain correlated; endpoint resource deficits do not establish causes of death."
       },
       "revision": 6
     },
@@ -24325,7 +24325,7 @@
       "revision": 6,
       "directory": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/planner/call_08_498073600",
       "focus_node_ids": [
-        "beat_root"
+        "cogrow_root"
       ]
     },
     {
@@ -24341,7 +24341,7 @@
           "predicted_effect": "Within another 50M applied frames, at least two scheduled root evaluations achieve at least 45/256 final successes with at least 128/256 diamond-phase entries.",
           "failure_signal": "Failure to repeat both thresholds indicates insufficient continued improvement. Stable entries with stalled conversion implicate collection as the next training bottleneck; falling entries indicate upstream regression."
         },
-        "memory": "Preserve revision 6 and beat_root focus. The root-focus intervention applied at frame 442433536 and has 55.64M exposure at this snapshot. Root starts at the first leaf, so training uses fresh resets despite frontier_reset_probability=0.9. Previous coverage and recurring-success predictions passed. Latest phase successes: 204 stone, 148 materials, 139 iron pickaxe, 38 diamond out of 256 roots. Compare future results against recent root mean 0.130208 and latest diamond conversion 38/139. Repeated development worlds are correlated; terminal resource deficits do not diagnose death causes. Architecture remains first_layer_shared."
+        "memory": "Preserve revision 6 and cogrow_root focus. The root-focus intervention applied at frame 442433536 and has 55.64M exposure at this snapshot. Root starts at the first leaf, so training uses fresh resets despite frontier_reset_probability=0.9. Previous coverage and recurring-success predictions passed. Latest phase successes: 204 stone, 148 materials, 139 iron pickaxe, 38 diamond out of 256 roots. Compare future results against recent root mean 0.130208 and latest diamond conversion 38/139. Repeated development worlds are correlated; terminal resource deficits do not diagnose death causes. Architecture remains first_layer_shared."
       }
     },
     {
@@ -24352,7 +24352,7 @@
       "revision": 6,
       "directory": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/planner/call_09_557842432",
       "focus_node_ids": [
-        "beat_root"
+        "cogrow_root"
       ]
     },
     {
@@ -24362,53 +24362,53 @@
         "action": "revise_curriculum",
         "tree": {
           "type": "seqand",
-          "node_id": "beat_root",
+          "node_id": "cogrow_root",
           "children": [
             {
               "type": "phase",
-              "node_id": "beat_stage_stone",
+              "node_id": "cogrow_stage_stone",
               "phase": "stone_tools"
             },
             {
               "type": "seqand",
-              "node_id": "beat_iron_sequence",
+              "node_id": "cogrow_iron_sequence",
               "children": [
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_materials",
+                  "node_id": "cogrow_stage_materials",
                   "phase": "iron_materials"
                 },
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_iron",
+                  "node_id": "cogrow_stage_iron",
                   "phase": "iron_pickaxe"
                 }
               ]
             },
             {
               "type": "xor",
-              "node_id": "beat_diamond_route",
+              "node_id": "cogrow_diamond_route",
               "selector": {
                 "type": "current_floor_has_diamond"
               },
               "children": [
                 {
                   "type": "phase",
-                  "node_id": "beat_stage_diamond",
+                  "node_id": "cogrow_stage_diamond",
                   "phase": "collect_diamond"
                 },
                 {
                   "type": "seqand",
-                  "node_id": "beat_dungeon_route",
+                  "node_id": "cogrow_dungeon_route",
                   "children": [
                     {
                       "type": "phase",
-                      "node_id": "beat_stage_dungeon_entry",
+                      "node_id": "cogrow_stage_dungeon_entry",
                       "phase": "dungeon_entry"
                     },
                     {
                       "type": "phase",
-                      "node_id": "beat_stage_underground_diamond",
+                      "node_id": "cogrow_stage_underground_diamond",
                       "phase": "underground_diamond"
                     }
                   ]
@@ -24650,7 +24650,7 @@
           "underground_diamond": "collect_diamond"
         },
         "focus_node_ids": [
-          "beat_root"
+          "cogrow_root"
         ],
         "config_changes": {},
         "review_after_frames": 60000000,
@@ -24661,21 +24661,21 @@
           "predicted_effect": "Within 60M applied frames, dungeon_entry succeeds on at least 20% of its routed development attempts in two evaluations, while total iron-pickaxe handoffs remain at least 128/256. At least two root evaluations reach 45/256 final successes.",
           "failure_signal": "An absent-surface branch receiving fewer than 10% of route entries weakens the hypothesis. Frequent routed attempts without improving dungeon entry indicate access learning failed. Improved entry without improved root success identifies the underground continuation or its handoff as the next bottleneck. Falling iron-pickaxe handoffs indicate upstream regression."
         },
-        "memory": "Revision 6 root training restored useful coverage, but its latest continuation prediction failed after 58.26M applied frames. Baseline for this revision: recent root mean 0.1471354; latest 41/256 final successes, 147/256 iron-pickaxe handoffs, and 41/147 collection conversion. Surface absence was not measured and remains a hypothesis. New routing uses complete current-floor diamond presence only at the post-iron XOR. Both new heads copy collect_diamond weights and Adam moments. Keep beat_root focus: it starts at the first leaf and therefore uses fresh resets despite frontier_reset_probability=0.9. Compare aggregate post-iron route entries across both branches, not the now surface-only collect_diamond denominator. Check dungeon-entry attempts, supplied handoffs, subsequent final success, and upstream retention. Architecture remains first_layer_shared. Repeated development worlds are correlated; terminal resource deficits do not establish death causes."
+        "memory": "Revision 6 root training restored useful coverage, but its latest continuation prediction failed after 58.26M applied frames. Baseline for this revision: recent root mean 0.1471354; latest 41/256 final successes, 147/256 iron-pickaxe handoffs, and 41/147 collection conversion. Surface absence was not measured and remains a hypothesis. New routing uses complete current-floor diamond presence only at the post-iron XOR. Both new heads copy collect_diamond weights and Adam moments. Keep cogrow_root focus: it starts at the first leaf and therefore uses fresh resets despite frontier_reset_probability=0.9. Compare aggregate post-iron route entries across both branches, not the now surface-only collect_diamond denominator. Check dungeon-entry attempts, supplied handoffs, subsequent final success, and upstream retention. Architecture remains first_layer_shared. Repeated development worlds are correlated; terminal resource deficits do not establish death causes."
       },
       "revision": 7
     }
   ],
-  "planner_memory": "Revision 6 root training restored useful coverage, but its latest continuation prediction failed after 58.26M applied frames. Baseline for this revision: recent root mean 0.1471354; latest 41/256 final successes, 147/256 iron-pickaxe handoffs, and 41/147 collection conversion. Surface absence was not measured and remains a hypothesis. New routing uses complete current-floor diamond presence only at the post-iron XOR. Both new heads copy collect_diamond weights and Adam moments. Keep beat_root focus: it starts at the first leaf and therefore uses fresh resets despite frontier_reset_probability=0.9. Compare aggregate post-iron route entries across both branches, not the now surface-only collect_diamond denominator. Check dungeon-entry attempts, supplied handoffs, subsequent final success, and upstream retention. Architecture remains first_layer_shared. Repeated development worlds are correlated; terminal resource deficits do not establish death causes.",
+  "planner_memory": "Revision 6 root training restored useful coverage, but its latest continuation prediction failed after 58.26M applied frames. Baseline for this revision: recent root mean 0.1471354; latest 41/256 final successes, 147/256 iron-pickaxe handoffs, and 41/147 collection conversion. Surface absence was not measured and remains a hypothesis. New routing uses complete current-floor diamond presence only at the post-iron XOR. Both new heads copy collect_diamond weights and Adam moments. Keep cogrow_root focus: it starts at the first leaf and therefore uses fresh resets despite frontier_reset_probability=0.9. Compare aggregate post-iron route entries across both branches, not the now surface-only collect_diamond denominator. Check dungeon-entry attempts, supplied handoffs, subsequent final success, and upstream retention. Architecture remains first_layer_shared. Repeated development worlds are correlated; terminal resource deficits do not establish death causes.",
   "focus_node_ids": [
-    "beat_root"
+    "cogrow_root"
   ],
   "selection_success_rate": 0.2421875,
   "elapsed_seconds": 17381.378688031808,
   "controller": {
     "config": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2/config.json",
-    "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/collect_diamond.json",
-    "prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/collect_diamond.md",
+    "skills": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/collect_diamond.json",
+    "prior": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/collect_diamond.md",
     "output_dir": "runs/selected_craftax_3seed_20261020/v2/collect_diamond/s2",
     "model": "gpt-6.1-sol",
     "reasoning_effort": "xhigh",

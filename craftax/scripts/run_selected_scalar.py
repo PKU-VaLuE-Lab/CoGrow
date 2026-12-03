@@ -49,7 +49,7 @@ def evaluator(config, task, episodes, max_steps=100_000):
     import jax
     import jax.numpy as jnp
     from craftax.craftax_env import make_craftax_flow_env_from_name
-    from flowrl.beat_training import make_train
+    from flowrl.cogrow_training import make_train
 
     spec = importlib.util.spec_from_file_location("scalar_reward", config["MODULE_PATH"])
     module = importlib.util.module_from_spec(spec)
@@ -98,7 +98,7 @@ def run(args):
     import jax
     import numpy as np
     from flax import serialization
-    from flowrl.beat_training import make_train
+    from flowrl.cogrow_training import make_train
 
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -146,7 +146,7 @@ def run(args):
         recipe="scripts/ablations/network_ablations/run_craftax_enter_gnomish_shared1.sh",
         paper="https://arxiv.org/html/2603.09036v1#A4.SS2",
         recipe_override="frontier reset probability 0.9, matching paper Sections D.2/D.4",
-        source=json.loads((runtime / "BEAT_READY_V1.json").read_text()),
+        source=json.loads((runtime / "COGROW_READY_V1.json").read_text()),
         runtime=str(runtime), schedule_frames=int(config["TOTAL_TIMESTEPS"]),
         execution_limit=execution_limit,
         skill_module_source=json.loads(module.with_suffix(".json").read_text())))
@@ -262,7 +262,8 @@ def run(args):
     if recovery_file != canonical_recovery:
         # Keep dense intermediate checkpoints locally. Export all information
         # needed for final evaluation and exact continuation to the shared run.
-        lock_path = Path(f"/tmp/beat_selected_archive_{os.getuid()}.lock")
+        lock_path = ROOT / "runs" / f"selected_archive_{os.getuid()}.lock"
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
         with lock_path.open("a") as archive_lock:
             fcntl.flock(archive_lock, fcntl.LOCK_EX)
             manifest = json.loads(history_file.read_text())

@@ -3,113 +3,113 @@
     "method": "v2",
     "task": "collect_diamond",
     "seed": 0,
-    "run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/collect_diamond/s0",
+    "run": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/collect_diamond/s0",
     "frames": 747110400,
     "development_successes": 60,
     "development_episodes": 256,
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/v2/collect_diamond/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/collect_diamond/s0.json",
-    "checkpoint": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/collect_diamond/s0/checkpoints/best.msgpack"
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/collect_diamond/s0.json",
+    "checkpoint": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/collect_diamond/s0/checkpoints/best.msgpack"
   },
   {
     "method": "v2",
     "task": "enter_dungeon",
     "seed": 0,
-    "run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/enter_dungeon/s0",
+    "run": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/enter_dungeon/s0",
     "frames": 657457152,
     "development_successes": 233,
     "development_episodes": 256,
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/v2/enter_dungeon/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/enter_dungeon/s0.json",
-    "checkpoint": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/enter_dungeon/s0/checkpoints/best.msgpack"
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/enter_dungeon/s0.json",
+    "checkpoint": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/enter_dungeon/s0/checkpoints/best.msgpack"
   },
   {
     "method": "v2",
     "task": "unlock_gnomish_ladder",
     "seed": 0,
-    "run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0",
+    "run": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0",
     "frames": 786956288,
     "development_successes": 53,
     "development_episodes": 256,
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/v2/unlock_gnomish_ladder/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/unlock_gnomish_ladder/s0.json",
-    "checkpoint": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0/checkpoints/best.msgpack"
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/unlock_gnomish_ladder/s0.json",
+    "checkpoint": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0/checkpoints/best.msgpack"
   },
   {
     "method": "v2",
     "task": "enter_gnomish_mines",
     "seed": 0,
-    "run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/enter_gnomish_mines/s0",
+    "run": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/enter_gnomish_mines/s0",
     "frames": 796917760,
     "development_successes": 41,
     "development_episodes": 256,
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/v2/enter_gnomish_mines/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/enter_gnomish_mines/s0.json",
-    "checkpoint": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/enter_gnomish_mines/s0/checkpoints/best.msgpack"
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/enter_gnomish_mines/s0.json",
+    "checkpoint": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/enter_gnomish_mines/s0/checkpoints/best.msgpack"
   },
   {
     "method": "v2",
     "task": "collect_diamond",
     "seed": 1,
-    "run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/collect_diamond/s1",
+    "run": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/collect_diamond/s1",
     "frames": 786956288,
     "development_successes": 79,
     "development_episodes": 256,
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/v2/collect_diamond/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/collect_diamond/s1.json",
-    "checkpoint": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/collect_diamond/s1/checkpoints/best.msgpack"
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/collect_diamond/s1.json",
+    "checkpoint": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/collect_diamond/s1/checkpoints/best.msgpack"
   },
   {
     "method": "v2",
     "task": "enter_dungeon",
     "seed": 1,
-    "run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/enter_dungeon/s1",
+    "run": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/enter_dungeon/s1",
     "frames": 667418624,
     "development_successes": 243,
     "development_episodes": 256,
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/v2/enter_dungeon/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/enter_dungeon/s1.json",
-    "checkpoint": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/enter_dungeon/s1/checkpoints/best.msgpack"
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/enter_dungeon/s1.json",
+    "checkpoint": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/enter_dungeon/s1/checkpoints/best.msgpack"
   },
   {
     "method": "v2",
     "task": "unlock_gnomish_ladder",
     "seed": 1,
-    "run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s1",
+    "run": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s1",
     "frames": 799997952,
     "development_successes": 112,
     "development_episodes": 256,
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/v2/unlock_gnomish_ladder/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/unlock_gnomish_ladder/s1.json",
-    "checkpoint": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s1/checkpoints/best.msgpack"
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/unlock_gnomish_ladder/s1.json",
+    "checkpoint": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s1/checkpoints/best.msgpack"
   },
   {
     "method": "v2",
     "task": "enter_gnomish_mines",
     "seed": 1,
-    "run": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/enter_gnomish_mines/s1",
+    "run": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/enter_gnomish_mines/s1",
     "frames": 799997952,
     "development_successes": 71,
     "development_episodes": 256,
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/v2/enter_gnomish_mines/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/enter_gnomish_mines/s1.json",
-    "checkpoint": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/enter_gnomish_mines/s1/checkpoints/best.msgpack"
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/online/enter_gnomish_mines/s1.json",
+    "checkpoint": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/enter_gnomish_mines/s1/checkpoints/best.msgpack"
   },
   {
     "method": "v2",
@@ -178,7 +178,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/pqn/collect_diamond/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/collect_diamond/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/collect_diamond/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/pqn/shared/s0/checkpoints/000769950720.msgpack"
   },
   {
@@ -192,7 +192,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/pqn/enter_dungeon/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/enter_dungeon/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/enter_dungeon/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/pqn/shared/s0/checkpoints/000799948800.msgpack"
   },
   {
@@ -206,7 +206,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/pqn/unlock_gnomish_ladder/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/unlock_gnomish_ladder/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/unlock_gnomish_ladder/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/pqn/shared/s0/checkpoints/000549964800.msgpack"
   },
   {
@@ -220,7 +220,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/pqn/enter_gnomish_mines/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/enter_gnomish_mines/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/enter_gnomish_mines/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/pqn/shared/s0/checkpoints/000499968000.msgpack"
   },
   {
@@ -234,7 +234,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/pqn/collect_diamond/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/collect_diamond/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/collect_diamond/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/pqn/shared/s1/checkpoints/000389975040.msgpack"
   },
   {
@@ -248,7 +248,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/pqn/enter_dungeon/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/enter_dungeon/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/enter_dungeon/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/pqn/shared/s1/checkpoints/000800000000.msgpack"
   },
   {
@@ -262,7 +262,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/pqn/unlock_gnomish_ladder/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/unlock_gnomish_ladder/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/unlock_gnomish_ladder/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/pqn/shared/s1/checkpoints/000209986560.msgpack"
   },
   {
@@ -276,7 +276,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/pqn/enter_gnomish_mines/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/enter_gnomish_mines/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/pqn/enter_gnomish_mines/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/pqn/shared/s1/checkpoints/000009999360.msgpack"
   },
   {
@@ -346,7 +346,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/ppo/collect_diamond/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/collect_diamond/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/collect_diamond/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/ppo/shared/s0/checkpoints/000799997952.msgpack"
   },
   {
@@ -360,7 +360,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/ppo/enter_dungeon/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/enter_dungeon/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/enter_dungeon/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/ppo/shared/s0/checkpoints/000776994816.msgpack"
   },
   {
@@ -374,7 +374,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/ppo/unlock_gnomish_ladder/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/unlock_gnomish_ladder/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/unlock_gnomish_ladder/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/ppo/shared/s0/checkpoints/000786956288.msgpack"
   },
   {
@@ -388,7 +388,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/ppo/enter_gnomish_mines/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/enter_gnomish_mines/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/enter_gnomish_mines/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/ppo/shared/s0/checkpoints/000627572736.msgpack"
   },
   {
@@ -402,7 +402,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/ppo/collect_diamond/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/collect_diamond/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/collect_diamond/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/ppo/shared/s1/checkpoints/000796917760.msgpack"
   },
   {
@@ -416,7 +416,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/ppo/enter_dungeon/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/enter_dungeon/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/enter_dungeon/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/ppo/shared/s1/checkpoints/000796917760.msgpack"
   },
   {
@@ -430,7 +430,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/ppo/unlock_gnomish_ladder/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/unlock_gnomish_ladder/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/unlock_gnomish_ladder/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/ppo/shared/s1/checkpoints/000717225984.msgpack"
   },
   {
@@ -444,7 +444,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/ppo/enter_gnomish_mines/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/enter_gnomish_mines/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/ppo/enter_gnomish_mines/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/ppo/shared/s1/checkpoints/000776994816.msgpack"
   },
   {
@@ -514,7 +514,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/arm_fm/collect_diamond/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/collect_diamond/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/collect_diamond/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/collect_diamond/s0/checkpoints/best.msgpack"
   },
   {
@@ -528,7 +528,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/arm_fm/enter_dungeon/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/enter_dungeon/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/enter_dungeon/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_dungeon/s0/checkpoints/best.msgpack"
   },
   {
@@ -542,7 +542,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/arm_fm/unlock_gnomish_ladder/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/unlock_gnomish_ladder/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/unlock_gnomish_ladder/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/unlock_gnomish_ladder/s0/checkpoints/best.msgpack"
   },
   {
@@ -556,7 +556,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/arm_fm/enter_gnomish_mines/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/enter_gnomish_mines/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/enter_gnomish_mines/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_gnomish_mines/s0/checkpoints/best.msgpack"
   },
   {
@@ -570,7 +570,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/arm_fm/collect_diamond/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/collect_diamond/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/collect_diamond/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/collect_diamond/s1/checkpoints/best.msgpack"
   },
   {
@@ -584,7 +584,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/arm_fm/enter_dungeon/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/enter_dungeon/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/enter_dungeon/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_dungeon/s1/checkpoints/best.msgpack"
   },
   {
@@ -598,7 +598,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/arm_fm/unlock_gnomish_ladder/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/unlock_gnomish_ladder/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/unlock_gnomish_ladder/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/unlock_gnomish_ladder/s1/checkpoints/best.msgpack"
   },
   {
@@ -612,7 +612,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/arm_fm/enter_gnomish_mines/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/enter_gnomish_mines/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/arm_fm/enter_gnomish_mines/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/arm_fm/enter_gnomish_mines/s1/checkpoints/best.msgpack"
   },
   {
@@ -684,7 +684,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/voyager/collect_diamond/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/collect_diamond/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/collect_diamond/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/voyager/collect_diamond/s0/checkpoints/best.msgpack"
   },
   {
@@ -698,7 +698,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/voyager/enter_dungeon/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/enter_dungeon/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/enter_dungeon/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_dungeon/s0/checkpoints/best.msgpack"
   },
   {
@@ -712,7 +712,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/voyager/unlock_gnomish_ladder/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/unlock_gnomish_ladder/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/unlock_gnomish_ladder/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/voyager/unlock_gnomish_ladder/s0/checkpoints/best.msgpack"
   },
   {
@@ -726,7 +726,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/voyager/enter_gnomish_mines/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/enter_gnomish_mines/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/enter_gnomish_mines/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_gnomish_mines/s0/checkpoints/best.msgpack"
   },
   {
@@ -740,7 +740,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/voyager/collect_diamond/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/collect_diamond/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/collect_diamond/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/voyager/collect_diamond/s1/checkpoints/best.msgpack"
   },
   {
@@ -754,7 +754,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/voyager/enter_dungeon/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/enter_dungeon/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/enter_dungeon/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_dungeon/s1/checkpoints/best.msgpack"
   },
   {
@@ -768,7 +768,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/voyager/unlock_gnomish_ladder/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/unlock_gnomish_ladder/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/unlock_gnomish_ladder/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/voyager/unlock_gnomish_ladder/s1/checkpoints/best.msgpack"
   },
   {
@@ -782,7 +782,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/voyager/enter_gnomish_mines/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/enter_gnomish_mines/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/voyager/enter_gnomish_mines/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/voyager/enter_gnomish_mines/s1/checkpoints/best.msgpack"
   },
   {
@@ -923,7 +923,7 @@
     "status": "evaluated",
     "source_training_budget": 1000000000,
     "checkpoint": "runs/selected_craftax_3seed_20261020/retained_800M/selected_checkpoints/scalar/enter_dungeon/s1/000757071872.msgpack",
-    "source_checkpoint": "external/beat_recovery/selected_craftax_3seed_20261020/scalar/enter_dungeon/s1/checkpoints/000757071872.msgpack"
+    "source_checkpoint": "external/cogrow_recovery/selected_craftax_3seed_20261020/scalar/enter_dungeon/s1/checkpoints/000757071872.msgpack"
   },
   {
     "method": "scalar",
@@ -937,7 +937,7 @@
     "status": "evaluated",
     "source_training_budget": 1000000000,
     "checkpoint": "runs/selected_craftax_3seed_20261020/retained_800M/selected_checkpoints/scalar/unlock_gnomish_ladder/s1/000747110400.msgpack",
-    "source_checkpoint": "external/beat_recovery/selected_craftax_3seed_20261020/scalar/unlock_gnomish_ladder/s1/checkpoints/000747110400.msgpack"
+    "source_checkpoint": "external/cogrow_recovery/selected_craftax_3seed_20261020/scalar/unlock_gnomish_ladder/s1/checkpoints/000747110400.msgpack"
   },
   {
     "method": "scalar",
@@ -951,7 +951,7 @@
     "status": "evaluated",
     "source_training_budget": 1000000000,
     "checkpoint": "runs/selected_craftax_3seed_20261020/retained_800M/selected_checkpoints/scalar/enter_gnomish_mines/s1/000776994816.msgpack",
-    "source_checkpoint": "external/beat_recovery/selected_craftax_3seed_20261020/scalar/enter_gnomish_mines/s1/checkpoints/000776994816.msgpack"
+    "source_checkpoint": "external/cogrow_recovery/selected_craftax_3seed_20261020/scalar/enter_gnomish_mines/s1/checkpoints/000776994816.msgpack"
   },
   {
     "method": "scalar",
@@ -979,7 +979,7 @@
     "status": "evaluated",
     "source_training_budget": 1000000000,
     "checkpoint": "runs/selected_craftax_3seed_20261020/retained_800M/selected_checkpoints/scalar/enter_dungeon/s2/000587726848.msgpack",
-    "source_checkpoint": "external/beat_recovery/selected_craftax_3seed_20261020/scalar/enter_dungeon/s2/checkpoints/000587726848.msgpack"
+    "source_checkpoint": "external/cogrow_recovery/selected_craftax_3seed_20261020/scalar/enter_dungeon/s2/checkpoints/000587726848.msgpack"
   },
   {
     "method": "scalar",
@@ -993,7 +993,7 @@
     "status": "evaluated",
     "source_training_budget": 1000000000,
     "checkpoint": "runs/selected_craftax_3seed_20261020/retained_800M/selected_checkpoints/scalar/unlock_gnomish_ladder/s2/000767033344.msgpack",
-    "source_checkpoint": "external/beat_recovery/selected_craftax_3seed_20261020/scalar/unlock_gnomish_ladder/s2/checkpoints/000767033344.msgpack"
+    "source_checkpoint": "external/cogrow_recovery/selected_craftax_3seed_20261020/scalar/unlock_gnomish_ladder/s2/checkpoints/000767033344.msgpack"
   },
   {
     "method": "scalar",
@@ -1007,7 +1007,7 @@
     "status": "evaluated",
     "source_training_budget": 1000000000,
     "checkpoint": "runs/selected_craftax_3seed_20261020/retained_800M/selected_checkpoints/scalar/enter_gnomish_mines/s2/000776994816.msgpack",
-    "source_checkpoint": "external/beat_recovery/selected_craftax_3seed_20261020/scalar/enter_gnomish_mines/s2/checkpoints/000776994816.msgpack"
+    "source_checkpoint": "external/cogrow_recovery/selected_craftax_3seed_20261020/scalar/enter_gnomish_mines/s2/checkpoints/000776994816.msgpack"
   },
   {
     "method": "ppo_rnn",
@@ -1182,7 +1182,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/weak_prior/collect_diamond/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/collect_diamond/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/collect_diamond/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/weak_prior/shared/s0/checkpoints/000767033344.msgpack"
   },
   {
@@ -1196,7 +1196,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/weak_prior/enter_dungeon/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/enter_dungeon/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/enter_dungeon/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/weak_prior/shared/s0/checkpoints/000786956288.msgpack"
   },
   {
@@ -1210,7 +1210,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/weak_prior/unlock_gnomish_ladder/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/unlock_gnomish_ladder/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/unlock_gnomish_ladder/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/weak_prior/shared/s0/checkpoints/000597688320.msgpack"
   },
   {
@@ -1224,7 +1224,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/weak_prior/enter_gnomish_mines/s0.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/enter_gnomish_mines/s0.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/enter_gnomish_mines/s0.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/weak_prior/shared/s0/checkpoints/000786956288.msgpack"
   },
   {
@@ -1238,7 +1238,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/weak_prior/collect_diamond/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/collect_diamond/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/collect_diamond/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/weak_prior/shared/s1/checkpoints/000697303040.msgpack"
   },
   {
@@ -1252,7 +1252,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/weak_prior/enter_dungeon/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/enter_dungeon/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/enter_dungeon/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/weak_prior/shared/s1/checkpoints/000767033344.msgpack"
   },
   {
@@ -1266,7 +1266,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/weak_prior/unlock_gnomish_ladder/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/unlock_gnomish_ladder/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/unlock_gnomish_ladder/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/weak_prior/shared/s1/checkpoints/000727187456.msgpack"
   },
   {
@@ -1280,7 +1280,7 @@
     "final_test": "runs/selected_craftax_3seed_20261020/retained_800M/final_tests/weak_prior/enter_gnomish_mines/s1.json",
     "status": "reused",
     "source_training_budget": 800000000,
-    "reused_result": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/enter_gnomish_mines/s1.json",
+    "reused_result": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/final_tests/baselines/weak_prior/enter_gnomish_mines/s1.json",
     "checkpoint": "runs/full_craftax_all_methods_2seed_20261016/weak_prior/shared/s1/checkpoints/000000000000.msgpack"
   },
   {

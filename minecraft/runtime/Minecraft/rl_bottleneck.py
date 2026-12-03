@@ -44,14 +44,12 @@ INITIAL = INITIAL_CHECKPOINT
 
 
 def suite_entries():
+    spec_dir = Path(os.environ.get("COGROW_MINECRAFT_SPEC_DIR", REPO.parent / "assets/minecraft/specs"))
     with (REPO / "Minecraft/paper/minecraft_task_results.csv").open() as handle:
-        rows = {row["task"]: row for row in csv.DictReader(handle) if row["method"] == "beat"}
+        rows = {row["task"]: row for row in csv.DictReader(handle) if row["method"] == "cogrow"}
     entries = []
     for task in ALL_TASKS:
-        source = Path(rows[task]["source"])
-        revision = source.name.split("_")[-1].removeprefix("r")
-        spec_dir = os.environ.get("BEAT_MINECRAFT_SPEC_DIR")
-        path = (Path(spec_dir) / f"{task}.json") if spec_dir else source.parent / f"spec_r{revision}.json"
+        path = spec_dir / f"{task}.json"
         spec = json.loads(path.read_text())
         build_tree_index(spec)
         entries.append({"task": task, "spec": str(path), "tier": rows[task]["tier"],

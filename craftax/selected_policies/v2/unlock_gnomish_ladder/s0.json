@@ -1,12 +1,12 @@
 {
-  "format": "beat_tree_run",
-  "config": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0/best_config.json",
-  "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/unlock_gnomish_ladder.json",
-  "planner_prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/unlock_gnomish_ladder.md",
-  "latest_checkpoint": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0/checkpoints/best.msgpack",
+  "format": "cogrow_tree_run",
+  "config": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0/best_config.json",
+  "skills": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/unlock_gnomish_ladder.json",
+  "planner_prior": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/unlock_gnomish_ladder.md",
+  "latest_checkpoint": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0/checkpoints/best.msgpack",
   "total_frames": 786956288,
   "curriculum": {
-    "format": "beat_tree",
+    "format": "cogrow_tree",
     "format_version": 1,
     "revision": 11,
     "skills": [
@@ -66,22 +66,22 @@
     ],
     "tree": {
       "type": "seqand",
-      "node_id": "beat_root",
+      "node_id": "cogrow_root",
       "children": [
         {
           "type": "phase",
-          "node_id": "beat_enter_dungeon",
+          "node_id": "cogrow_enter_dungeon",
           "phase": "enter_dungeon"
         },
         {
           "type": "phase",
-          "node_id": "beat_stage_00",
+          "node_id": "cogrow_stage_00",
           "phase": "unlock_gnomish_ladder"
         }
       ]
     },
     "stage_node_ids": [
-      "beat_root"
+      "cogrow_root"
     ],
     "stage_names": [
       "unlock_gnomish_ladder"
@@ -100,18 +100,18 @@
       ]
     },
     "focus_node_ids": [
-      "beat_stage_00"
+      "cogrow_stage_00"
     ]
   },
   "focus_node_ids": [
-    "beat_stage_00"
+    "cogrow_stage_00"
   ],
   "selection_success_rate": 0.20703125,
   "controller": {
-    "config": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0/config.json",
-    "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/unlock_gnomish_ladder.json",
-    "prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/unlock_gnomish_ladder.md",
-    "output_dir": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0",
+    "config": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0/config.json",
+    "skills": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/unlock_gnomish_ladder.json",
+    "prior": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/unlock_gnomish_ladder.md",
+    "output_dir": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0",
     "model": "gpt-6.1-sol",
     "reasoning_effort": "xhigh",
     "proxy": "http://127.0.0.1:7891",
@@ -262,6 +262,6 @@
     "collect_online_diagnostics": true
   },
   "continuation_is_exact": true,
-  "source_manifest": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0/best_manifest.json",
+  "source_manifest": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/online/unlock_gnomish_ladder/s0/best_manifest.json",
   "note": "Selected-policy metadata only; optimizer, training histories, planner memory and weights omitted. A running status in the source describes checkpoint time, not final run completion."
 }

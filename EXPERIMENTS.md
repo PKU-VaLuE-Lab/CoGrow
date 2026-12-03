@@ -1,23 +1,14 @@
-# Experiment map
+# Experiment guide
 
-The source is grouped by simulator to keep different historical runtimes separate. `beat` is the old implementation name of CoGrow.
+Use the [setup and example commands](README.md) to get started. Each simulator has its own Python environment. Paths below are relative to the repository root.
 
-| Paper experiment | Implementation / configuration | Measured inputs |
-|---|---|---|
-| Full Craftax CoGrow, four goals, seeds 0/1/2 | `craftax/beat/craftax/online.py` (review/controller), `online_control.py` (allowed updates), `tree.py`/`adaptive.py` (organization), `train.py`/`model.py` (PPO and policy); `assets/craftax/initial` and `priors` | `craftax/results/final_test_per_seed_800M.csv` (96 method-task-seed records), `final_test_summary_800M.csv`, development curves |
-| Craftax PPO/PQN/Weak-prior/PPO-RNN | `craftax/beat/craftax/native_experiment.py`, `selected_native.py`, `native_parameters.py`, `third_party/craftax_baselines` | Same per-seed CSV; selection/configuration under `craftax/settings` |
-| Craftax ARM-FM / Voyager | `craftax/beat/craftax/baselines/arm_fm`, `voyager` | Same per-seed CSV |
-| Craftax SCALAR (Strong Prior) | `craftax/scripts/{prepare_scalar_runtime,run_selected_scalar}.py` and `craftax/settings/scalar/*/*/inputs/reward_module.py` | Same per-seed CSV |
-| Craftax planner example | `craftax/prompts/diamond_seed2/planner.jsonl`: 12 complete prompts, decisions and supplied curriculum/statistics | `craftax/example_diamond_seed2`: initial/final configuration and selected manifest |
-| Minecraft 30-task results | `minecraft/runtime/Minecraft/{rl_bottleneck,eval_main_baselines,recent_baselines}.py` plus the curated `self_evolution` dependencies; task-level records under `minecraft/results` | `minecraft_all_results.csv`, `cogrow_evaluations.json`, historical and recent baseline counts |
-| Minecraft Point/Chain/Code/no-RL structure comparison | `minecraft/beat/minecraft/{run,structure_ablation,rl_finetune}.py`: the compact public adapter plus 30 frozen trees in `minecraft/assets/minecraft/specs`, separate from the original October runtime | Six representative tasks are a separate comparison from the 30-task main table |
-| Language Table, 4 tasks × 3 methods × 3 seeds | `language_table/beat/language_table/{train,planner,environment,policy}.py`; state observations and original simulator reward | `language_table/evidence/table8_records.csv`, 36 runs, original initial specs, inherited prompts/decisions and development histories |
-| RoboCasa, 4 tasks × 5 methods | `robocasa/beat/robotics/train.py`, `beat/robocasa/{adaptive,button,microwave_frontier}_environment.py`, task planners and `optimization.py`; original launch settings under `results/original_settings` | `results/independent_test` (episode rows), `development`, `training_cohort_200k.csv`; `weights/index.json` pairs 20 selected models with their curricula |
+| Paper experiment | Code and settings | Results |
+| --- | --- | --- |
+| Minecraft, 30 item-acquisition tasks | [Frozen-tree evaluation](minecraft/cogrow/minecraft/run.py), [bottleneck PPO training](minecraft/runtime/Minecraft/rl_bottleneck.py), [baseline runners](minecraft/runtime/Minecraft/), [30 task specifications](minecraft/assets/minecraft/specs/) | [Per-task records](minecraft/results/minecraft_all_results.csv) and [tier averages](minecraft/results/minecraft_summary.csv) |
+| Minecraft, six-task planner comparison | [Point and tree evaluation](minecraft/cogrow/minecraft/run.py), [Chain and Code harnesses](minecraft/cogrow/minecraft/structure_ablation.py), [per-phase PPO](minecraft/cogrow/minecraft/rl_finetune.py) | [Success rates as reported in the paper](minecraft/results/planner_ablation.csv) |
+| Full Craftax, four goals and three seeds | [Adaptive training](craftax/scripts/run_craftax_online.py), [native and planner baselines](craftax/cogrow/craftax/), [SCALAR](craftax/scripts/run_selected_scalar.py), [run settings](craftax/settings/) | [Held-out tests at 800M frames](craftax/results/final_test_per_seed_800M.csv) and [development curves](craftax/results/development_curves.csv). The CoGrow run family has the identifier `v2`. |
+| Craftax diamond case study, seed 2 | [Planner prompts and decisions](craftax/prompts/diamond_seed2/planner.jsonl), [initial and final configurations](craftax/example_diamond_seed2/) | [Figure data](craftax/example_diamond_seed2/case_data.json) include 81 development evaluations and the four tree edits. The floor-dependent mining split (C) is marked at 518M frames. |
+| RoboCasa, nine kitchen tasks | [Training commands and task-specific recipes](experiments/robocasa_paper/README.md) for CoGrow, fixed-prior PPO, PPO and PQN-AC | The [nine-task release](experiments/robocasa_paper/) includes the archived training success measurements. The separate [four-task archive](robocasa/results/) records an earlier study with independent test episodes. |
+| Language Table, four tasks and three seeds | [Training and planner](language_table/cogrow/language_table/), [initial specifications](language_table/evidence/initial_specs/) | [36 evaluation records](language_table/evidence/table8_records.csv) for CoGrow, fixed-specification PPO and SAC at 9,961,472 steps. CoGrow is recorded as `adaptive`. |
 
-## Artifact status
-
-- RoboCasa selected models are included. The archived CloseDrawer CoGrow checkpoint corresponds to **575/1024** successes. The paper's later **962/1024** author-reported retest is preserved separately in `results/author_updates`; its matching checkpoint/episode record has not yet been recovered.
-- Nine selected Craftax SCALAR checkpoints are distributed separately in `cogrow-craftax-scalar-weights.tgz`; the three non-Diamond seed-0 checkpoints are not recovered. CoGrow/other Craftax and Minecraft selected weights remain unavailable. The included results and prompt trace are archived artifacts. The Minecraft table also contains historical summary-only baseline rows.
-- Language Table's paper values occur in the fixed-seed development histories. The recovered later checkpoints are not substituted for the paper's 9,961,472-step policies.
-
-Initial priors, observation features, training/reset schemes, and baseline adaptations follow the retained experiment configurations. The historical code is preserved; the packaging does not add a new candidate-acceptance procedure or rewrite old measurements.
+The repository includes source, configurations and recorded results. Minecraft requires the external game and pretrained controller assets. Some historical Minecraft baselines have only aggregate records. Checkpoint files are distributed separately where available. The archived Language Table development histories identify the paper evaluation step. The RoboCasa nine-task averages measure success during training.

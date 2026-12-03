@@ -1,12 +1,12 @@
 {
-  "format": "beat_tree_run",
+  "format": "cogrow_tree_run",
   "config": "runs/selected_craftax_3seed_20261020/v2/unlock_gnomish_ladder/s2/best_config.json",
-  "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/unlock_gnomish_ladder.json",
-  "planner_prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/unlock_gnomish_ladder.md",
+  "skills": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/unlock_gnomish_ladder.json",
+  "planner_prior": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/unlock_gnomish_ladder.md",
   "latest_checkpoint": "runs/selected_craftax_3seed_20261020/v2/unlock_gnomish_ladder/s2/checkpoints/best.msgpack",
   "total_frames": 737148928,
   "curriculum": {
-    "format": "beat_tree",
+    "format": "cogrow_tree",
     "format_version": 1,
     "revision": 8,
     "skills": [
@@ -89,33 +89,33 @@
     ],
     "tree": {
       "type": "seqand",
-      "node_id": "beat_root",
+      "node_id": "cogrow_root",
       "children": [
         {
           "type": "seqand",
-          "node_id": "beat_prepared_entry",
+          "node_id": "cogrow_prepared_entry",
           "children": [
             {
               "type": "phase",
-              "node_id": "beat_prepare_stone_sword",
+              "node_id": "cogrow_prepare_stone_sword",
               "phase": "prepare_stone_sword"
             },
             {
               "type": "phase",
-              "node_id": "beat_enter_floor_1",
+              "node_id": "cogrow_enter_floor_1",
               "phase": "enter_dungeon"
             }
           ]
         },
         {
           "type": "phase",
-          "node_id": "beat_floor_1_combat",
+          "node_id": "cogrow_floor_1_combat",
           "phase": "unlock_gnomish_ladder"
         }
       ]
     },
     "stage_node_ids": [
-      "beat_root"
+      "cogrow_root"
     ],
     "stage_names": [
       "unlock_gnomish_ladder"
@@ -134,17 +134,17 @@
       ]
     },
     "focus_node_ids": [
-      "beat_floor_1_combat"
+      "cogrow_floor_1_combat"
     ]
   },
   "focus_node_ids": [
-    "beat_floor_1_combat"
+    "cogrow_floor_1_combat"
   ],
   "selection_success_rate": 0.38671875,
   "controller": {
     "config": "runs/selected_craftax_3seed_20261020/v2/unlock_gnomish_ladder/s2/config.json",
-    "skills": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/unlock_gnomish_ladder.json",
-    "prior": "runs/beat_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/unlock_gnomish_ladder.md",
+    "skills": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/initial/unlock_gnomish_ladder.json",
+    "prior": "runs/cogrow_online_weak_prior_sol_v2_candidate_20261019/source/assets/craftax/priors/unlock_gnomish_ladder.md",
     "output_dir": "runs/selected_craftax_3seed_20261020/v2/unlock_gnomish_ladder/s2",
     "model": "gpt-6.1-sol",
     "reasoning_effort": "xhigh",
