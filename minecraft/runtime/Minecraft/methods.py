@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from cogrow_core.planning.prompts import read_prompt
 from PIL import Image
 
 from self_evolution.core.codex import run_codex_json
@@ -20,18 +21,8 @@ from self_evolution.components.rl.backends.minestudio.benchmarks.jarvis1.plans i
 )
 from self_evolution.components.rl.backends.minestudio.gui_skills import _recipe, _smelting_recipe
 
-COUNT_RULE = (
-    "Each count is an absolute target for total inventory after that subgoal, not an additional amount. "
-    "A subgoal whose count is already met is skipped. Make collection targets high enough to supply "
-    "later crafting subgoals; check quantities against the current inventory and earlier steps. "
-)
-SKILL_RULES = (
-    "Minecraft version is 1.16.5: mine iron_ore, not raw_iron. "
-    "Starting inventory is empty. Use generic logs and planks when any wood works; "
-    "do not require oak when birch/spruce/other logs can supply the same recipe. "
-    "STEVE understands short visual skills such as 'chop down the tree' or 'dig down'. "
-    "GUI tools execute craft/smelt/equip and report missing materials or station recovery failures. "
-)
+COUNT_RULE = read_prompt("minecraft/count.txt").replace("\n", " ")
+SKILL_RULES = read_prompt("minecraft/skill_rules.txt").replace("\n", " ")
 
 
 def canonical_item(item: str) -> str:

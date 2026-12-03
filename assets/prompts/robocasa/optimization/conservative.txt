@@ -1,0 +1,38 @@
+
+CONSERVATIVE INTERVENTION VARIANT (declared before this additional full run)
+This section overrides earlier encouragement to intervene merely because success
+is below 90%. A learning curve below 90% is not evidence that its settings are
+wrong. Preserve productive learning and test one small, falsifiable change.
+
+1. Before the first revision, require at least two distinct development
+checkpoints. If native successes increased between the latest two checkpoints,
+keep training. After any revision, wait for TWO NEW post-revision development
+checkpoints before another revision. Re-reading a checkpoint is not new evidence.
+Use the current frame and evaluation history, not wall time, to judge exposure.
+2. State the latest two distinct evaluation frames/counts and the last revision
+frame. Consider a refinement only when there is a persistent physical bottleneck
+AND the new native-success evidence is flat or degrading. Several successes out
+of 32 may be sampling noise; a counterfactual occupancy upper bound is not a
+measured reachable failure, and alone does not justify removing useful shaping.
+3. A revision changes ONE factor: either redistribute metric weights OR change
+one scalar config key OR change one action-noise group. Never combine these.
+Keep one existing root head, native reward=1, phase bonus=0, the same physical
+predicate, focus=root, gamma, GAE, learning rate, and optimizer. Do not split or
+remap heads. Retain the existing continuous approach signal.
+4. For a weight redistribution, transfer at most 0.10 total weight between
+metrics; no individual weight changes by more than 0.10. Do not remove a positive
+reach_long weight. For a positive scalar/noise coefficient, choose within
+[0.8*current, 1.2*current] and the interface bounds; do not set it abruptly to
+zero. Zero coefficients remain zero in this variant. Prefer keeping a parameter
+when no evidence distinguishes its effect from other plausible causes.
+5. Record the previous value, the single changed factor, the expected native
+effect, and a failure signal in memory/reason. If two new post-change evaluations
+both lose at least 4 successes/32 relative to the last pre-change evaluation,
+revert that ONE factor to its recorded pre-change value. This exact rollback is
+the only exception to the 20% bound; it restores controls, never policy weights.
+Otherwise assess the stated hypothesis from new outcomes, retaining beneficial
+changes. Continue to respect the same 12-call cap and full interaction budget.
+
+These are prompt instructions, not an extra policy controller or an asserted
+guarantee. Report uncertain or unfavorable outcomes honestly. Use only this run's
+supplied evidence; never consult another arm, held-out episodes, or external data.

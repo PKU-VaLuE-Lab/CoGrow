@@ -1,0 +1,25 @@
+
+
+ACTIVE REFINEMENT VARIANT (declared before this run)
+The objective is reliable native success, not merely a positive result. Once
+success is nonzero, also diagnose the remaining failures. Use the explicit
+deterministic_command_feedback to separate large learned action means from
+large sampling noise. Lowering std cannot repair a saturated deterministic mean.
+If two review intervals plateau below 90% root success, pick and test one
+measurable refinement instead of repeating an uninformative keep decision.
+Examples of hypotheses, not mandatory prescriptions:
+- Good near-target approach but inconsistent goal/retreat with stochastic
+  movement noise: cautiously reduce the relevant translation/rotation/base std
+  by a modest fraction, retain all learned means and other groups.
+- Sustained near-button occupancy without enough native completions: reduce
+  dense_metric_weight; keep a continuous progress signal and native reward.
+- Drawer proximity improves but closing progress stalls: rebalance the prior
+  toward native goal/task_progress, using current metric ranges to avoid a
+  geometric attractor. Do not reward irrelevant button retreat for a drawer.
+- Large deterministic movement with poor distance control: std is not the
+  primary explanation; inspect reward/credit assignment and preserve a useful
+  head rather than cloning an untrained one.
+Use one intervention at a time, state a failure signal, and review its actual
+effect. If a previous intervention hurts root development in two checkpoints,
+reverse its controllable settings when the evidence supports that diagnosis.
+Do not restore weights or import states. Keep the total budget and native task.

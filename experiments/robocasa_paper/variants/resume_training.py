@@ -194,6 +194,7 @@ def extend(args, two_stage):
             continuation_budget=target - start,
             first_new_reset_seed=seed,
             task=args.task,
+            method=args.method,
             envs=workers,
             planned_total=target,
         )
@@ -208,6 +209,8 @@ def extend(args, two_stage):
             model.learn(target - start, callback=control, reset_num_timesteps=False)
             control.finish()
         else:
+            # Fixed-prior and sparse baseline checkpoints retain these settings at every step.
+            write(args.output / "policy_settings.json", dict(curriculum=curriculum, config=config))
 
             def checkpoint():
                 frame = model.num_timesteps

@@ -6,10 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from paper_runtime import TASKS, activate
-
-TWO_STAGE = {"OpenDrawer", "TurnOnStove"}
-FRESH = {("OpenMicrowave", "cogrow"), ("TurnOffStove", "cogrow"), ("TurnOffStove", "ppo-prior")}
+from paper_runtime import FRESH, TASKS, TWO_STAGE, activate
 
 
 def main():

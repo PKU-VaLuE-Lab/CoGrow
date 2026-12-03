@@ -68,7 +68,6 @@ def train_ppo(args, cfg, workers, evaluation_seed):
         )
         return original_call(prompt + schedule, **kwargs)
     informed_planner.run_codex_json = call_planner
-    paper_train.SubprocVecEnv = recorder(args.output / "native_episodes.csv")
     method = {"ppo": "ppo", "ppo-prior": "fixed", "cogrow": "cogrow"}[args.method]
     argv = ["--benchmark", "robocasa", "--task", args.task, "--method", method,
             "--robocasa-interface", cfg["robocasa_interface"], "--output", str(args.output),
@@ -78,7 +77,7 @@ def train_ppo(args, cfg, workers, evaluation_seed):
             "--dev-seed-base", str(evaluation_seed - 500000), "--final-episodes", "64",
             "--final-seed-base", str(evaluation_seed), "--eval-workers", "1",
             "--planner-max-calls", "3", "--planner-review-trigger", "rollout", "--model", args.model]
-    paper_train.main(argv, experiment=experiment)
+    paper_train.main(argv, experiment=experiment, vec_env_class=recorder(args.output / "native_episodes.csv"))
 
 
 def train_pqn(args, cfg, workers, evaluation_seed):

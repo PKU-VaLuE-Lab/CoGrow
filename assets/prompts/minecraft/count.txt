@@ -1,0 +1,4 @@
+Each count is an absolute target for total inventory after that subgoal, not an additional
+amount. A subgoal whose count is already met is skipped. Make collection targets high enough to
+supply later crafting subgoals; check quantities against the current inventory and earlier
+steps.

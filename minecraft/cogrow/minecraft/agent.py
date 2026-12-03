@@ -13,31 +13,12 @@ from cogrow.minecraft.backend.benchmarks.jarvis1.plans import _patterns
 from cogrow.minecraft.backend.gui_skills import missing_materials
 from cogrow.minecraft.backend.tasks.dynamic_phase import inventory_count
 
+from cogrow_core.planning.prompts import read_prompt
 from .methods import COUNT_RULE, SKILL_RULES, CodexPlanner, Subgoal, canonical_item, skill_timeout
 
 
 # Paper: https://arxiv.org/html/2306.00937v3 (Sections 3.4, B.1, D.3; Tables 3-4).
-STEVE_PROMPT_GUIDANCE = (
-    "STEVE-1 controller guidance: text conditions a sampled MineCLIP visual goal, not a symbolic planner. "
-    "Choose ONE coherent observable behavior per STEVE leaf. Short instructions are useful, but there is "
-    "no fixed word limit: related phrases describing the SAME behavior can improve conditioning. "
-    "Do not concatenate a multi-step plan, recipes, button presses or reasoning into the instruction. "
-    "Paper examples to consider, not guaranteed skills: wood='chop down the tree, gather wood, "
-    "pick up wood, chop it down, break tree'; stone='mine stone, go mining, get cobblestone'. "
-    "The paper's cobblestone example assumes a pickaxe in the hotbar; animal attacks assume a nearby "
-    "animal in view. It also reports wrong-target generalization and looking up while punching empty air. "
-    "Executor-specific design rules: put exact quantities in count and verify success from inventory, "
-    "rather than assuming STEVE obeys counting or precise spatial language. Use GUI leaves for crafting, "
-    "smelting and equipment; do not claim STEVE has no crafting ability, but use our available tools. "
-    "An attached feedback image is ONE development episode's FINAL frame, not the starting view of "
-    "every seed. Do not specialize a reusable instruction to an overhead/left/right target from that frame. "
-    "Compare successes and failures across the supplied episodes before rewriting a working skill. "
-    "A split should change the behavior or address an observed unmet precondition, not merely rename "
-    "the same instruction at successive item counts. Do not add look/approach stages without an executable "
-    "completion condition; this executor supports inventory-conditioned routing, not a new visual detector. "
-    "If you introduce XOR, justify distinct routes using supported state, not guessed geometry. "
-    "These are controller-use hints, not a task dependency graph or a mandatory prompt whitelist. "
-)
+STEVE_PROMPT_GUIDANCE = read_prompt("minecraft/steve_skills.txt").replace("\n", " ")
 
 
 def single_leaf(task: str, horizon: int) -> dict:

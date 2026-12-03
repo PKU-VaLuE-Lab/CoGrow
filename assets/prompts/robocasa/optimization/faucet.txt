@@ -1,0 +1,2 @@
+
+Faucet task: use the supplied native water_on predicate and actual handle joint range. No button retreat or mandatory grasp is required. Goal is normalized lever position, not the native success flag. The faucet, temperature joint, spout, distractors, native resets and all12 action dimensions remain unchanged.

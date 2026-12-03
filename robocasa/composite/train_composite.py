@@ -16,7 +16,7 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.vec_env import SubprocVecEnv
 from stable_baselines3.common.logger import configure
-from cogrow.language_table.policy import HeadActorCriticPolicy
+from cogrow_core.algorithms.ppo.sb3_policy import HeadActorCriticPolicy
 from composite_env import CompositeEnv, TASKS, root_spec, strong_spec
 
 def interface(variant):
@@ -120,14 +120,16 @@ def learn(model, spec, count, output, label):
 
 def ask(prior, spec, history, census, output, model, proxy):
     from cogrow.planner import run_codex_json
+    from cogrow_core.planning.prompts import read_prompt
     folder=output/'planner'; folder.mkdir()
     evidence=folder/'evidence'; evidence.mkdir()
     payload=dict(prior=prior,spec=spec,development=history,
                  completed_training_episodes=census.episodes[-128:],
                  partial_training_fragments=getattr(census,'partial_episodes',[]))
     write(evidence/'current_run.json',payload)
-    prompt_file='native_v2_prompt.txt' if prior.get('feature_version') in ('native_v2','native_v3') else 'planner_prompt.txt'
-    contract=Path(__file__).with_name(prompt_file).read_text()
+    prompt_file = ("robocasa/composite_native.txt" if prior.get("feature_version") in ("native_v2", "native_v3")
+                   else "robocasa/composite.txt")
+    contract = read_prompt(prompt_file)
     prompt=contract+'\nCURRENT RUN\n'+json.dumps(payload)
     (folder/'prompt.txt').write_text(prompt)
     proposal=run_codex_json(prompt,repo_root=Path(__file__).parent,output_dir=folder,

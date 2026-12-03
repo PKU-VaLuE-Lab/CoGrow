@@ -13,6 +13,12 @@ TEST_SEED_INDEX = {
     "CloseMicrowave": 6, "TurnOnStove": 9, "TurnOffStove": 10,
 }
 TASKS = tuple(TEST_SEED_INDEX)
+FRESH = {
+    ("OpenMicrowave", "cogrow"): ("microwave", 800_000),
+    ("TurnOffStove", "cogrow"): ("stove", 1_000_000),
+    ("TurnOffStove", "ppo-prior"): ("stove_prior", 1_000_000),
+}
+TWO_STAGE = {"OpenDrawer", "TurnOnStove"}
 EXTENSIONS = {
     "OpenDrawer": "doors", "OpenMicrowave": "doors", "CloseMicrowave": "doors",
     "TurnOnStove": "on", "TurnOffStove": "off",

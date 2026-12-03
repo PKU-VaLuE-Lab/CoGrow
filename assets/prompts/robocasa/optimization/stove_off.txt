@@ -1,0 +1,2 @@
+
+Native stove-off task: the target knob starts on under the original reset. Success is NOT is_burner_on for the selected knob; burner-on is wrapped angle in[0.35,2*pi-0.35]. Goal is one minus normalized selected-knob joint qpos, not the native success flag. No retreat or mandatory grasp. Preserve native750-step horizon, random target knob, cookware and all12 actions.

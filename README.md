@@ -17,54 +17,48 @@ CoGrow learns long-horizon tasks by adapting both the planner's skill tree and t
 
 The [experiment guide](EXPERIMENTS.md) also links the six-task Minecraft ablation, the Craftax diamond case study and the recorded evaluation data.
 
+## Train and evaluate
+
+From the repository root, choose one environment. The same two commands train its default CoGrow task and evaluate the resulting controller.
+
+```sh
+ENV=robocasa    # minecraft, craftax, robocasa, or language_table
+python run.py train    --env "$ENV"
+python run.py evaluate --env "$ENV"
+```
+
+Use `python run.py list` to see each environment's tasks and methods. The first task listed is the default. To select a task or inspect the native commands without starting a simulator:
+
+```sh
+python run.py train --env robocasa --task OpenDrawer --dry-run
+python run.py evaluate --env craftax --task collect_diamond --episodes 128 --dry-run
+```
+
+The launcher stores each run under `runs/<env>/<task>/<method>/seed-<n>/`. The default `evaluate` command reads the matching `train/` and writes to `evaluate/`. To use a custom training directory, pass `--output <dir>` to train and `--checkpoint <dir>` to evaluate. Relative paths start at the repository root. The four native Craftax baselines train one policy across all goals and share an `all-goals/` training directory. The RoboCasa paper recipes use learner seed 0 and select the appropriate continuation stages automatically.
+
 ## Setup
 
-```sh
-git clone https://github.com/PKU-VaLuE-Lab/CoGrow.git
-cd CoGrow
-```
+Clone the development branch with `git clone -b hkc https://github.com/PKU-VaLuE-Lab/CoGrow.git` and enter the repository. Each simulator has its own dependencies. Install them once in `.venvs/<env>/` and the launcher selects that interpreter whenever you change `--env`. To use an existing installation, set its interpreter path in `COGROW_PYTHON_MINECRAFT`, `COGROW_PYTHON_CRAFTAX`, `COGROW_PYTHON_ROBOCASA` or `COGROW_PYTHON_LANGUAGE_TABLE`. Otherwise the launcher uses its current Python.
 
-Use a separate Python environment for each simulator. For Craftax, `python -m pip install -r craftax/requirements.txt` installs the pinned simulator. For Minecraft and Language Table, run `python scripts/fetch_dependencies.py <domain>` and `python -m pip install -r <domain>/requirements.txt` from the repository root, using `minecraft` or `language_table` for `<domain>`. The RoboCasa guide below covers its simulator and kitchen assets. Online planner runs require an authenticated Codex CLI, `codex-code-mode-host` and Linux `bwrap`.
+| Environment | Installation |
+| --- | --- |
+| Minecraft | Install [requirements](minecraft/requirements.txt), fetch the pinned sources with `python scripts/fetch_dependencies.py minecraft`, then run `python -m pip install -e minecraft/third_party/MineStudio`. Install Java 8 and the renderer. Set `COGROW_MINECRAFT_JAR` and `COGROW_STEVE_MODEL` to the external assets. Bottleneck PPO also needs the initial VPT checkpoint configured by `COGROW_MINECRAFT_INITIAL_CHECKPOINT`. The `frozen` and `point` methods support evaluation only. |
+| Craftax | Install [requirements](craftax/requirements.txt) with Python 3.11 and a compatible JAX GPU backend. |
+| RoboCasa | Follow the [nine-task simulator and asset setup](experiments/robocasa_paper/README.md), using `.venvs/robocasa` for the virtual environment or setting its interpreter as described above. |
+| Language Table | Fetch the simulator with `python scripts/fetch_dependencies.py language_table`, install [requirements](language_table/requirements.txt), then run `python -m pip install --no-deps -e language_table/third_party/language-table`. |
 
-## Training and evaluation
+Online planner runs use an authenticated Codex CLI, `codex-code-mode-host`, and Linux `bwrap`. You can inspect the routing and print archived RoboCasa results before installing any simulator with `python run.py list` and `python experiments/robocasa_paper/report.py`.
 
-Start each example from the repository root with the corresponding environment active.
+## Code layout
 
-**Minecraft.** Install Java 8 and MineStudio with its renderer. Set `COGROW_MINECRAFT_JAR` to the engine JAR and `COGROW_STEVE_MODEL` to the STEVE-1 model directory. The command evaluates the released skill tree for crafting a bucket. The [bottleneck PPO trainer](minecraft/runtime/Minecraft/rl_bottleneck.py) trains controllers for the 30-task comparison.
+| Directory | Contents |
+| --- | --- |
+| [routing](cogrow_core/routing/) | Environment selection, task names and native command arguments |
+| [training](cogrow_core/training/) and [evaluation](cogrow_core/evaluation/) | Experiment scheduling, training loops and checkpoint evaluation |
+| [algorithms](cogrow_core/algorithms/) | JAX PPO for Craftax, VPT PPO for Minecraft, shared SB3 policies and continuous-action PQN |
+| [planning](cogrow_core/planning/) and [prompts](assets/prompts/) | Shared planner client and environment-specific prompt text |
 
-```sh
-cd minecraft
-python -m pip install -e third_party/MineStudio
-python -m cogrow.minecraft.run --tasks bucket --method cogrow --output runs/bucket
-```
-
-**Full Craftax.** Use Python 3.11 and a JAX GPU backend compatible with the [pinned versions](craftax/requirements.txt). This example trains one seed on CollectDiamond. The [checkpoint evaluator](craftax/scripts/evaluate_craftax_frozen.py) measures success on fresh worlds.
-
-```sh
-cd craftax
-python scripts/run_craftax_online.py --tasks collect_diamond --arms online \
-  --seeds 0 --gpus 0 --review-policy adaptive --max-calls 12 \
-  --review-interval 50000000 --minimum-post-review 100000000 \
-  --allow-architecture-change --output runs/diamond
-```
-
-**RoboCasa.** Install the simulator and official kitchen assets as described in the [nine-task guide](experiments/robocasa_paper/README.md). To train CoGrow on closing the microwave door, run
-
-```sh
-python experiments/robocasa_paper/train.py --task CloseMicrowave --method cogrow \
-  --output runs/robocasa/CloseMicrowave/cogrow
-```
-
-The guide gives the per-task training budgets and the continuation settings used for the published curves.
-
-**Language Table.** The agent observes block poses, the end effector, and the target. This example trains the controller to push a block to an absolute target position.
-
-```sh
-cd language_table
-python -m pip install --no-deps -e third_party/language-table
-python -m cogrow.language_table.train --task block_to_absolute --method cogrow \
-  --seed 0 --output-dir runs/block_to_absolute/s0
-```
+The four domain directories retain simulator adapters, task definitions, measured results and the original entry points. The [experiment guide](EXPERIMENTS.md) maps these to the paper.
 
 ## Archived RoboCasa policies
 

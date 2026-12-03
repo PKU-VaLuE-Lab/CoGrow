@@ -11,8 +11,6 @@ import os
 from pathlib import Path
 import random
 import shutil
-import subprocess
-import sys
 
 import numpy as np
 import torch
@@ -205,19 +203,9 @@ def evaluate_pool(cli):
     if (output / "bottleneck.json").exists() or (directory / "summary.json").exists():
         return
     spec, phase_map, _, _, _ = phase_pool_state(cli.output, entry, cli.bottleneck_round)
-    checkpoint = next(iter(phase_map.values()))
-    runtime = actor_args(cli)
-    runtime.rollout_vpt_actor_batch_size = 16
-    runtime.rollout_vpt_actor_max_wait_seconds = 0.01
-    actor_map = phase_actor_map(runtime, phase_map, checkpoint)
+    from cogrow_core.evaluation.minecraft import evaluate_phase_map
     seed_start = SEED_START[cli.task] + (4 + cli.bottleneck_round) * 1_000_000 + 900_000
-    cases = episode_cases(variants(cli.task), seed_start, cli.eval_episodes)
-    options = {"phase_head_indices": {p["name"]: 0 for p in spec["phases"]},
-               "rl_reward_mode": "completion"}
-    with rollout_executor(runtime, cli.workers) as executor:
-        summary, _ = batch(cli, spec, checkpoint, directory, seed_start, cli.eval_episodes,
-                           False, executor, cases=cases, phase_checkpoints=phase_map,
-                           checkpoint_actor_map=actor_map, payload_options=options)
+    summary = evaluate_phase_map(cli, spec, phase_map, directory, seed_start, cli.eval_episodes)
     print(json.dumps({"pool_evaluation_complete": cli.task, "bottleneck_round": cli.bottleneck_round,
                       "success_rate": summary["success_rate"]}), flush=True)
 
@@ -240,6 +228,8 @@ def train_task_pools(root, entries, launch, evaluate, task_updates=30):
             continue
         if not training_complete(output) and not (output / "not_trainable.json").exists():
             launch(entry["task"], 0)
+        if (output / "not_trainable.json").exists():
+            continue
         assert training_complete(output), f"primary u10 unfinished: {entry['task']}"
         while True:
             visits = task_visits(root, entry["task"])
@@ -489,7 +479,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--config", default=str(CONFIG))
-    parser.add_argument("--task", choices=ALL_TASKS)
+    task_group = parser.add_mutually_exclusive_group()
+    task_group.add_argument("--task", choices=ALL_TASKS, help="run one native visit")
+    task_group.add_argument("--suite-task", choices=ALL_TASKS, help="schedule all visits for one task")
+    parser.add_argument("--test-from", type=Path, help="evaluate the trained phase pool in this run directory")
+    parser.add_argument("--test-episodes", type=int, default=32)
     parser.add_argument("--bottleneck-round", type=int, default=0,
                         help="0 trains the original primary; positive indices select or resume a leaf from the task pool")
     parser.add_argument("--prepare", action="store_true")
@@ -510,56 +504,20 @@ def main():
     parser.add_argument("--port-base", type=int, default=61000)
     parser.add_argument("--seed", type=int, default=0)
     cli = parser.parse_args()
+    if cli.test_from:
+        if not cli.task or cli.test_episodes <= 0:
+            parser.error("--test-from needs --task and a positive --test-episodes count")
+        from cogrow_core.evaluation.minecraft import test_run
+        test_run(cli)
+        return
     if cli.task:
         if cli.pool_evaluate:
             evaluate_pool(cli)
             return
         run_task(cli)
         return
-    entries = suite_entries()
-    priority = ("bucket", "iron_nugget", "bread", "shield_tree_routes8",
-                "tripwire_hook_tree8", "jukebox_tree_routes8", "crossbow_combat16")
-    entries.sort(key=lambda row: priority.index(row["task"]) if row["task"] in priority else len(priority))
-    write_json(cli.output / "suite.json", {"tasks": entries, "stages": [10],
-               "schedule": "finish_each_task_cumulative_u30_with_dynamic_bottleneck_pool",
-               "task_update_budget": cli.task_updates,
-               "updates_per_bottleneck": 10,
-               "secondary_selection": "fresh selection evaluation; episode failure burden * target yield * learning evidence and exploration",
-               "repeated_bottleneck_optimizer_resume": True,
-               "script_phases_trained": False,
-               "config": cli.config, "initial_checkpoint": str(INITIAL),
-               "environment_limit": cli.workers, "concurrent_tasks": 1})
-    if cli.prepare:
-        print(json.dumps({"tasks": len(entries), "max_phase_steps": max(
-            p["timeout_steps"] for row in entries for p in row["rl_phases"]), "output": str(cli.output)}))
-        return
-    def launch(task, bottleneck_round):
-        directory = task_output(cli.output, task, bottleneck_round).parent
-        directory.mkdir(parents=True, exist_ok=True)
-        print(json.dumps({"starting_task": task, "target_update": 10,
-                          "bottleneck_round": bottleneck_round}), flush=True)
-        with (directory / f"{task}_to_u010.log").open("a") as log:
-            result = subprocess.run([sys.executable, "-u", "-m", "Minecraft.rl_bottleneck",
-                "--task", task, "--updates", "10", "--bottleneck-round", str(bottleneck_round),
-                "--output", str(cli.output), "--config", cli.config],
-                stdout=log, stderr=subprocess.STDOUT, cwd=REPO)
-        write_json(directory / f"{task}_stage_10.json", {"returncode": result.returncode})
-        if result.returncode:
-            raise RuntimeError(f"task failed: {task}, visit {bottleneck_round}, returncode {result.returncode}")
-
-    def evaluate(task, bottleneck_round):
-        output = task_output(cli.output, task, bottleneck_round)
-        if (output / "bottleneck.json").exists() or (output / "pool_eval" / "summary.json").exists():
-            return
-        output.parent.mkdir(parents=True, exist_ok=True)
-        print(json.dumps({"starting_pool_evaluation": task, "bottleneck_round": bottleneck_round}), flush=True)
-        with (output.parent / f"{task}_to_u010.log").open("a") as log:
-            subprocess.run([sys.executable, "-u", "-m", "Minecraft.rl_bottleneck",
-                "--task", task, "--pool-evaluate", "--bottleneck-round", str(bottleneck_round),
-                "--output", str(cli.output), "--config", cli.config],
-                stdout=log, stderr=subprocess.STDOUT, cwd=REPO, check=True)
-
-    train_task_pools(cli.output, entries, launch, evaluate, cli.task_updates)
+    from cogrow_core.training.minecraft import train_suite
+    train_suite(cli)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,33 @@
+
+
+REWARD CALIBRATION VARIANT (declared before this run)
+Before interpreting persistent failures as a geometry or noise problem, audit
+the incentive to finish. For stationary nonterminal Phi, progress-difference
+reward is zero, but occupancy pays dense_metric_weight * Phi every step. Its
+infinite-horizon discounted continuation value is approximately
+dense_metric_weight * Phi / (1-gamma); finite native horizon lowers that bound.
+For example, the declared initial coefficient .02 and gamma .99 permit an
+occupancy bound near 2, while native completion pays 1. This is a warning about
+incentives, not proof that a reachable failed state realizes the upper bound.
+Use this run's episode census, goal/near-target exposure, native outcomes and
+actual progress trend to decide whether loitering or premature precision loss
+is plausible. Never use other runs or tests.
+
+Once useful approach/target behavior exists, an excessive continuation incentive
+can obstruct reliable completion. Test a modest reduction of dense_metric_weight
+(for example .02 -> .01 or .005 when justified), retaining native=1 and continuous
+task_progress so approach/activation/retreat learning remains possible. Prefer
+this single scalar experiment before adding several geometric attractors when
+the bottleneck is failure to complete after approach. Keep gamma/GAE, learned
+means and heads unchanged. State the incentive calculation and a falsifiable
+prediction. Judge the effect on NEW fresh-root development and completed-episode
+outcomes, not the lower shaped return that necessarily follows a weight decrease.
+
+Preserve productive learning: being below 90% alone is not a plateau, and a single
+drop of a few successes among32 episodes is noisy. When fresh-root competence is
+steadily rising and the reward audit gives no concrete concern, keep training.
+After a change, seek two new post-change evaluations before another major change
+unless strong physical failure evidence warrants earlier action. If the change
+degrades native outcomes persistently, reverse its controllable settings or
+revise the hypothesis; do not restore/import weights or alter the native task.
+All original decision, control and12-call budget limits still apply.

@@ -1,0 +1,29 @@
+
+
+EPISODE CENSUS REFINEMENT VARIANT (declared before this run)
+Use training_episode_census to localize failures by completed episode, alongside
+fresh-reset development success. A successful press may last only one time step:
+low time-average contact/goal occupancy is NOT evidence of contact failure.
+Read completed-episode denominators and open-episode counts. Use fresh_root
+outcomes for root competence; never substitute replay or non-root outcomes.
+
+Diagnose the dominant incomplete transition, rather than uniformly rewarding
+every geometric metric. Many no_near_approach failures suggest approach geometry
+or motion drift. Many near_without_target_state failures suggest fine positioning
+or native target-state execution. Many target_state_without_native_success
+failures on buttons suggest lost target state or missing retreat; inspect goal at
+episode end and preserve goal-gated progress while reducing attraction/occupancy
+that holds the gripper near the button. For drawer closure there is no retreat
+requirement. A target metric is not itself the native success predicate.
+
+Maintain the proven root head and change one small, measured control at a time.
+Use deterministic_command_feedback: lowering Gaussian std only removes sampling
+noise, not a large learned action mean. Once most episodes approach, fine-motion
+noise reduction can be tested when noisy execution explains the remaining
+failures; never infer that from low contact occupancy alone. After an intervention,
+wait for new post-intervention development data before diagnosing its effect;
+repeated reviews of the same evaluation are not a new success trend. If two new
+checkpoints remain below 90% with a persistent census bottleneck, test a relevant
+refinement instead of an indefinite keep. If a change degrades two new root
+checkpoints, reverse the controllable settings when the evidence supports it.
+Preserve all physical predicates, learned means, fresh resets and the budget.

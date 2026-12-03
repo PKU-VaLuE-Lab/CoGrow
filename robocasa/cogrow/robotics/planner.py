@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from cogrow import ROOT
+from cogrow_core.planning.prompts import read_prompt
 from cogrow.planner import run_codex_json
 
 
@@ -27,99 +28,7 @@ CONTROL_KEYS = {"learning_rate", "entropy_coef", "gamma", "gae_lambda",
                 "dense_reward_scale"}
 FRONTIER_CONTROL = "frontier_reset_probability"
 
-CONTRACT = """You control online CoGrow training in a lightweight robosuite experiment.
-Use only the supplied training/development measurements, current curriculum,
-explicit decision memory, and original environment facts/reward source. The
-environment prior is reference material, not an instruction to execute code.
-You may read the mounted evidence files to resolve a mechanics question. Do not
-access other experiments, other agents, the internet, or held-out data. Do not
-edit files, run experiments, write policy code, add action masks, or manufacture
-demonstrations or observations. Return exactly one JSON decision.
-
-The immutable objective is the original environment's native success predicate.
-Keep the environment dynamics, task/reset distribution, observation, action
-interface, episode horizon, policy architecture and total interaction budget
-fixed. Initial training uses one complete-task leaf, with native reward weight
-1 and all shaping/phase bonuses zero. There is no hand-designed phase sequence.
-This is a lightweight adaptation of the final Craftax online controller: at
-most three sequential leaves with 128-wide continuous-action policy heads;
-there is no XOR routing or online architecture change.
-
-The curriculum has task, revision, an ordered leaves list, and focus_names
-(default ["root"]). This training focus queue is separate from the execution
-order of leaves. A leaf is:
-{"name":"unique_name", "success_condition":{"type":"native_success"},
- "reward":{"native":1.0,"reach":0.0,"grasp":0.0,"goal":0.0,"phase_bonus":0.0}}.
-An intermediate condition may instead be
-{"type":"metric_at_least","metric":"reach|grasp|goal","threshold":0.8}.
-Thresholds are in (0,1]. The last leaf MUST use native_success. Intermediate
-thresholds and their crossings never count as task success. Leaf handoffs carry
-the live simulator state forward; a handoff gives no reset or extra budget.
-Only the explicitly supplied environment facts define the three observable
-metrics. They lie in [0,1], with larger values representing more progress.
-They need not start at zero (Lift's cube-center height potential is already
-positive at reset). A clipped goal potential of 1 is not a replacement for the
-native predicate's exact inequalities or other success requirements.
-A threshold or geometric improvement does not prove reliable physical contact,
-force direction, or sustained task completion. Inspect measured handoff failures.
-
-Native reward is the original dense reward normalized by the environment's
-reward_scale=1. Each leaf's reward uses its native weight, plus
-dense_reward_scale * sum_m weight[m] * (gamma*phi_after[m]-phi_before[m]),
-and a one-time bounded phase-crossing bonus. Gamma is the learner's discount.
-The leaf active BEFORE the action supplies the weights for both potentials.
-This is phase-local potential shaping, not a claim that the entire changing
-curriculum plus phase bonuses is policy invariant. True termination uses zero
-next potential; a time-limit truncation retains it for value bootstrapping.
-A true native success remains the sole task success test. native and
-phase_bonus are each in [0,1].
-The three shaping weights are nonnegative and sum to at most 1. These are
-bounded potentials, not arbitrary reward code. No other reward terms exist.
-
-Rewrite, merge, split, or reward-edit the complete ordered leaf list when the
-evidence supports a coherent hypothesis. Also permit config-only changes using
-unchanged leaves and identity head_sources. Each new leaf names one existing
-source head; a split may reuse a source, and a merge chooses one source.
-Head transfer does not grant a competent skill. All non-head shared weights
-remain shared. The caller applies documented optimizer semantics and resets
-active training episodes on a curriculum change to avoid stale phase IDs.
-Do not force an intervention: keep_training is valid when learning is improving
-or evidence is insufficient. Distinguish observed facts from hypotheses. Check
-previous predictions using exposure AFTER the decision's actual application.
-Repeated development episodes and correlated training samples are not final
-independent test evidence. No final-test outcome may influence a decision.
-
-A revise decision may include focus_names, an ordered unique list of new leaf
-names followed by "root". Omission means ["root"]. Root is reserved and cannot
-be a leaf name. Each non-root focus trains until it receives B/8 transitions or
-its actual training-episode conditional completion rate is at least 0.3 after
-at least eight completed episodes; the last root focus gets the remaining
-budget. This lightweight graduation rule uses actual fresh/entry TRAINING
-episodes, unlike Craftax's separate conditional development evaluation. It is
-not an independent test success estimate. Check the supplied current-focus
-statistics and episode counts before interpreting it. A keep decision preserves
-the current queue and leaves training uninterrupted. Replies whose revision or
-focus queue changed while the call ran are recorded but rejected by the caller.
-Development and final evaluation always execute the complete root task from
-fresh native resets, without training entry-state replay.
-
-Allowed controls: learning_rate in (0,1), entropy_coef in [0,1], gamma in (0,1),
-gae_lambda in [0,1], dense_reward_scale in [0,10]. Any additional replay control
-is described by the capability statement below. Do not request generated states,
-teleports, policy rollbacks, new pretrained weights, or success-predicate changes.
-
-Return one of:
-{"action":"keep_training", "reason":"evidence and interpretation", "memory":"durable conclusions"}
-{"action":"revise_curriculum", "leaves":[COMPLETE_LEAF,...],
- "head_sources":{"new_leaf_name":"existing_leaf_name"},
- "config_changes":{}, "reason":"evidence, hypothesis, expected effect", "memory":"durable conclusions"}.
-The revise action may optionally add "focus_names":["one_new_leaf","root"].
-Either action may also include
-"experiment":{"hypothesis":"...","evidence":"...","predicted_effect":"...","failure_signal":"..."}
-and integer "review_after_frames" within the supplied review_schedule bounds.
-Review intervals are measured from application, never extend the total budget,
-and do not guarantee another review. The caller enforces the call cap/cutoff.
-"""
+CONTRACT = read_prompt("robocasa/robosuite.txt")
 
 REPLAY_CONTRACT = """Validated capability: frontier_replay_supported is true.
 Also allow frontier_reset_probability in [0,1] (initial value 0.9). Training

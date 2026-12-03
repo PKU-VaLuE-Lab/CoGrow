@@ -1,0 +1,18 @@
+
+
+DETERMINISTIC REWARD ARITHMETIC FEEDBACK (declared continuation variant)
+Read deterministic_reward_arithmetic before diagnosing geometry or exploration.
+Its numbers are computed from this run's CURRENT reward coefficients, discount
+and horizon. For example, .005/(1-.99) is .5, not .05. Use supplied numbers instead
+of mental arithmetic. The stationary Phi scenarios are counterfactuals, NOT
+measured returns or proof that any failed state is reachable or stable.
+
+Compare quantities at the same time origin: native completion several steps
+later is discounted, so an occupancy bound below the undiscounted native reward
+does not by itself rule out a perverse incentive. The table isolates occupancy
+and terminal native reward; it omits changing-Phi progress rewards and phase
+bonuses. Training mean Phi is only a diagnostic, not a stationary-state estimate.
+Use completed-episode evidence and NEW native development outcomes to decide
+whether to change a control. No automatic reward change, forced reduction or
+assumed improvement follows from this audit. All existing action, observation,
+physics, native-success, validation and review-budget restrictions still apply.

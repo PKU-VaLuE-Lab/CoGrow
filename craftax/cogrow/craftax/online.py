@@ -7,6 +7,7 @@ from copy import deepcopy
 import fcntl
 import json
 from pathlib import Path
+from string import Template
 import shutil
 import time
 import zlib
@@ -19,6 +20,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
+from cogrow_core.planning.prompts import read_prompt
 from cogrow.planner import run_codex_json
 from cogrow.craftax.adaptive import _make_optimizer, _phase_evidence, make_tree_evaluator
 from cogrow.craftax.model import PhaseActorCritic, initial_memory, initialize_phase_params
@@ -136,130 +138,13 @@ moments from explicitly named old heads; shared parameters are retained.""")
         if performance_target is not None else "")
     adaptive_text = ""
     if review_policy == "adaptive":
-        adaptive_text = """
-Online experiment protocol (domain-independent):
-Your job is to solve the final task within the remaining interaction budget.
-Treat every review as a measured experiment. Identify the largest observed
-obstacle, explain why the current training signal or organization fails to
-resolve it, and choose a coherent intervention with a falsifiable prediction.
-Compare your previous prediction to the new evidence. Small incidental gains
-do not by themselves justify spending hundreds of millions more frames on the
-same failing approach. Conversely, retain a productive approach while its
-learning curve is improving. When present, previous_decision gives the evidence
-frame, actual application frame, elapsed training frames and root progress for
-the latest accepted decision, including keep_training. Do not count planning
-time before application as exposure to changed settings. intervention_progress
-separately tracks the latest curriculum/configuration revision.
-Consider both fresh-root and conditional success:
-high conditional success with low root success can indicate a bad handoff or
-poor upstream coverage; neither conditional samples nor training rewards are
-the final objective. Reward magnitudes and discounted credit horizon are
-measurable properties of the training system, not proof of environment causes.
-You may change several coupled controls when a single causal hypothesis needs
-them; explain the coupling. There is no preset task-specific recipe. Inspect
-the environment source when mechanics are uncertain rather than assuming the
-original suggested route is necessary or optimal. Original final goals stay
-immutable; factual mistakes in a suggested route may be corrected from source.
-Return an optional review_after_frames integer for both actions, between
-30,000,000 and 100,000,000 additional transitions, counted from when your reply
-is applied. The next review can start at a scheduled evaluation at or after
-that point, even if a small gain occurred. Measured evidence's review_schedule
-gives last_call_start_frame and evaluation_interval_frames. No new
-call starts after that cutoff or once call_cap is exhausted; calls_used counts
-earlier calls and excludes this call. Training continues while you deliberate,
-so remaining_frames is measured at the evidence snapshot, not reply application.
-The cutoff limits call starts, not reply application, and a requested review
-interval does not extend the training budget or guarantee another review.
-Also return an experiment object with hypothesis, evidence, predicted_effect,
-and failure_signal strings. These fields are recorded for the next review.
-Architecture changes cost relearning; justify their expected benefit against
-remaining budget. Choosing an intervention is your decision, not the launcher.
-"""
-    return f"""You control CoGrow during a full Craftax PPO training run. Improve the
-immutable final objective using the measured training and development evidence.
-You start with the released single-leaf task and original domain prior. There
-are no previous experiment recipes or results available. You may inspect the
-original environment source in evidence/environment to resolve a concrete
-mechanics question. Do not access other directories, the internet, other
-agents, or external tools. Do not run training or edit files. Return a JSON
-decision; the learner will apply it. Each call is independent except for the
-explicit decision memory and measured evidence below.
-
-Original prior (its environment facts remain authoritative; its restrictions
-on the old planner's method are superseded by the control interface below):
-{prior}
-
-{method_text}
-{constraints} You cannot
-create policy rules, action masks, expert demonstrations, or new code.
-
-{target_text}You can rewrite/merge/split/reward-edit the curriculum and set the ordered
-training focus queue. A focus is any node ID in the new tree. Conditional
-training replays actual entry states at the configured probability, with
-fresh-root episodes mixed in. After conditional success >= 0.3 or 100M frames,
-training advances to the next focus; the last focus gets the remaining budget.
-A last focus ending at the final leaf uses the immutable final goal. Otherwise
-the root is appended. Changing focus clears its entry buffer. A curriculum
-rewrite resets active episodes and the buffer to avoid mixing different entry
-distributions. Subsequent keep decisions leave training uninterrupted.
-Training continues during each planner call. If its curriculum revision or
-focus queue changes before the reply arrives, the reply is recorded but not
-applied, and a fresh review is requested under the same total call budget.
-replay_internal_skill_entries additionally records live internal forward
-handoffs in a final focus; replay requires focus.start > 0. State samples are
-real training states, never generated successful states. A focus starting at
-the first leaf, including the root focus, always uses fresh training resets.
-Root development evaluations use fixed initial world states and never the
-training entry buffer. Conditional focus evaluations sample valid training
-entry states when focus.start > 0; if none are valid or focus.start == 0, they
-use the fixed initial world states. Conditional success excludes states that
-already satisfy the target at entry. Repeated development worlds and training
-entry samples are correlated, not independent final-test evidence.
-
-Allowed configuration changes: {json.dumps(control_keys)}.
-Current config: {json.dumps(config, sort_keys=True)}
-Reward: bounded inventory/tool/attribute differences + floor crossing or
-same-floor positive kill increments divided by target and multiplied by
-kill_progress_scale; dense scale times capped distance improvement and new
-listed achievements; health scale times min(0, health change). No clipping.
-Native environment reward is optionally added. goal_completion_bonus is paid
-only on first crossing of the immutable objective, in any focus.
-
-{adaptive_text}
-DSL reference is in evidence/interface.txt. The fixed policy observation
-implementation is in evidence/observation_contract.txt; it describes existing
-inputs and does not add a control. Use only these references and the literal
-original environment source. Availability of a predicate or control
-does not imply that using it is beneficial. Cite actual measured bottlenecks;
-distinguish hypotheses from observed failures. Prefer a causally
-interpretable intervention over speculative changes. When a
-previous intervention has enough exposure, compare its predicted and observed
-effects, retain useful changes and revise failed hypotheses. Avoid excessive
-fragmentation that gives late heads few samples. Never change final success.
-
-Current curriculum: {json.dumps(curriculum)}
-Previous decision memory: {memory or '(none)'}
-Measured evidence: {json.dumps(evidence)}
-
-Return exactly one JSON object, without markdown:
-{{"action":"keep_training", "reason":"evidence-based explanation",
-  "memory":"what future reviews need to remember"}}
-or
-{{"action":"revise_curriculum", "tree":{{"type":"seqand|xor|phase",
-   "node_id":"unique_id", "children":[], "selector":{{...}}, "phase":"leaf_name"}},
- "skills":[{{"name":"leaf_name","success_condition":{{...}},"reward":{{...}}}}],
- "head_sources":{{"each_new_leaf_name":"an_existing_leaf_name"}},
- "focus_node_ids":["node IDs in training order"],
- "config_changes":{{"allowed_key":0.0}},
- "reason":"observations, hypothesis, intervention and predicted measurable effect",
- "memory":"durable conclusions; next review should check..."}}
-Phase nodes have phase and no children/selector. Seqand nodes have ordered
-children; xor nodes have exactly two and a selector (true chooses child 0).
-Every new leaf must specify an old head source, even when keeping its name.
-At most 21 leaves. To change only config, copy the existing tree/skills and
-identity head_sources, and use the current focus queue. Do not include a new
-final_goal_condition. Configuration keys outside the allowed list are errors.
-"""
+        adaptive_text = read_prompt("craftax/adaptive_review.txt")
+    return Template(read_prompt("craftax/review.txt")).substitute(
+        prior=prior, method=method_text, constraints=constraints, target=target_text,
+        control_keys=json.dumps(control_keys), config=json.dumps(config, sort_keys=True),
+        protocol=adaptive_text, curriculum=json.dumps(curriculum), memory=memory or "(none)",
+        evidence=json.dumps(evidence),
+    )
 
 
 def run(args):

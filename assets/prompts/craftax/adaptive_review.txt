@@ -1,0 +1,38 @@
+
+Online experiment protocol (domain-independent):
+Your job is to solve the final task within the remaining interaction budget.
+Treat every review as a measured experiment. Identify the largest observed
+obstacle, explain why the current training signal or organization fails to
+resolve it, and choose a coherent intervention with a falsifiable prediction.
+Compare your previous prediction to the new evidence. Small incidental gains
+do not by themselves justify spending hundreds of millions more frames on the
+same failing approach. Conversely, retain a productive approach while its
+learning curve is improving. When present, previous_decision gives the evidence
+frame, actual application frame, elapsed training frames and root progress for
+the latest accepted decision, including keep_training. Do not count planning
+time before application as exposure to changed settings. intervention_progress
+separately tracks the latest curriculum/configuration revision.
+Consider both fresh-root and conditional success:
+high conditional success with low root success can indicate a bad handoff or
+poor upstream coverage; neither conditional samples nor training rewards are
+the final objective. Reward magnitudes and discounted credit horizon are
+measurable properties of the training system, not proof of environment causes.
+You may change several coupled controls when a single causal hypothesis needs
+them; explain the coupling. There is no preset task-specific recipe. Inspect
+the environment source when mechanics are uncertain rather than assuming the
+original suggested route is necessary or optimal. Original final goals stay
+immutable; factual mistakes in a suggested route may be corrected from source.
+Return an optional review_after_frames integer for both actions, between
+30,000,000 and 100,000,000 additional transitions, counted from when your reply
+is applied. The next review can start at a scheduled evaluation at or after
+that point, even if a small gain occurred. Measured evidence's review_schedule
+gives last_call_start_frame and evaluation_interval_frames. No new
+call starts after that cutoff or once call_cap is exhausted; calls_used counts
+earlier calls and excludes this call. Training continues while you deliberate,
+so remaining_frames is measured at the evidence snapshot, not reply application.
+The cutoff limits call starts, not reply application, and a requested review
+interval does not extend the training budget or guarantee another review.
+Also return an experiment object with hypothesis, evidence, predicted_effect,
+and failure_signal strings. These fields are recorded for the next review.
+Architecture changes cost relearning; justify their expected benefit against
+remaining budget. Choosing an intervention is your decision, not the launcher.

@@ -8,13 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from paper_runtime import activate
-
-VARIANTS = {
-    ("OpenMicrowave", "cogrow"): ("microwave", 800_000),
-    ("TurnOffStove", "cogrow"): ("stove", 1_000_000),
-    ("TurnOffStove", "ppo-prior"): ("stove_prior", 1_000_000),
-}
+from paper_runtime import FRESH, activate
 
 
 def main():
@@ -37,7 +31,7 @@ def main():
         help="associated OpenMicrowave run directory with episode, PPO and planner evidence logs",
     )
     args = parser.parse_args()
-    selected = VARIANTS.get((args.task, args.method))
+    selected = FRESH.get((args.task, args.method))
     if selected is None:
         parser.error("OpenMicrowave PPO prior uses the initial trainer followed by extend.py")
     name, paper_budget = selected

@@ -19,12 +19,12 @@ from cogrow.craftax.baselines.arm_fm.arm_model import ArmFmActorCritic
 from cogrow.craftax.baselines.arm_fm.embedding import state_embedding_matrix
 from cogrow.craftax.baselines.arm_fm.machine import load_machine, machine_skills
 from cogrow.craftax.model import PhaseActorCritic
-from cogrow.craftax.native_experiment import make_evaluator as make_native_evaluator
+from cogrow.craftax.selected_native import make_evaluator as make_native_evaluator
 from cogrow.craftax.run import METHODS, TASKS
 from cogrow.craftax.train import make_evaluator, make_observer, make_skill_runtime
 from cogrow.craftax.tree import compile_tree_runtime, make_initial_curriculum
 
-NATIVE = {"ppo", "pqn", "sac", "grpo", "weak_prior"}
+NATIVE = {"ppo", "pqn", "sac", "grpo", "weak_prior", "ppo_rnn"}
 
 
 def evaluate_native(args):
@@ -46,8 +46,15 @@ def evaluate_native(args):
 
 def evaluate_manifest(args):
     manifest = json.loads(args.best_manifest.read_text())
-    config = json.loads(Path(manifest["config"]).read_text())
+    base = args.best_manifest.parent
+    config_path = base / Path(manifest["config"]).name
+    if not config_path.is_file():
+        config_path = Path(manifest["config"])
+    config = json.loads(config_path.read_text())
     checkpoint = Path(manifest["latest_checkpoint"])
+    relative_checkpoint = base / "checkpoints" / checkpoint.name
+    if relative_checkpoint.is_file():
+        checkpoint = relative_checkpoint
     payload = serialization.msgpack_restore(checkpoint.read_bytes())
     model = payload["model_config"]
     environment = make_craftax_env_from_name(config["env_id"], auto_reset=False)
@@ -60,7 +67,7 @@ def evaluate_manifest(args):
     details = dict(
         checkpoint=str(checkpoint.resolve()),
         checkpoint_frames=int(payload["metadata"]["total_frames"]),
-        best_manifest=str(args.best_manifest.resolve()), config=manifest["config"],
+        best_manifest=str(args.best_manifest.resolve()), config=str(config_path.resolve()),
         training_seed=int(config["seed"]), max_steps=int(config["max_episode_steps"]),
     )
     if args.method == "arm_fm":
@@ -116,12 +123,14 @@ def evaluate_manifest(args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--method", choices=METHODS, required=True)
+    parser.add_argument("--method", choices=(*METHODS, "fixed", "ppo_rnn"), required=True)
     parser.add_argument("--task", choices=TASKS, required=True)
     selected = parser.add_mutually_exclusive_group(required=True)
     selected.add_argument("--best-manifest", type=Path,
                           help="Selected phase/ARM best manifest, including its matching tree.")
     selected.add_argument("--checkpoint", type=Path, help="Already-selected native checkpoint.")
+    selected.add_argument("--native-run", type=Path,
+                          help="Native training directory containing per-task best.json files.")
     parser.add_argument("--config", type=Path,
                         help="Native only: PQN config.json; other native methods run_manifest.json.")
     parser.add_argument("--machine", type=Path, help="ARM-FM's frozen reward-machine JSON.")
@@ -130,6 +139,14 @@ def main(argv=None):
     parser.add_argument("--holdout-index", type=int, help="Optional label; never determines a seed.")
     parser.add_argument("--output", type=Path, required=True, help="New result file; never overwritten.")
     args = parser.parse_args(argv)
+    if args.native_run:
+        if args.method not in NATIVE:
+            parser.error("--native-run requires a native method")
+        picked = json.loads((args.native_run / args.task / "best.json").read_text())
+        recorded = Path(picked["checkpoint"])
+        local_copy = args.native_run / "checkpoints" / recorded.name
+        args.checkpoint = local_copy if local_copy.is_file() else recorded
+        args.config = args.native_run / ("config.json" if args.method == "pqn" else "run_manifest.json")
     if args.method in NATIVE:
         if args.checkpoint is None or args.config is None:
             parser.error("native methods require --checkpoint and --config")

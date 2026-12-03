@@ -11,6 +11,7 @@ from pathlib import Path
 
 from cogrow import ROOT as REPO_ROOT
 
+from cogrow_core.planning.prompts import read_prompt
 from cogrow.planner import run_codex_json
 
 
@@ -18,76 +19,7 @@ TASKS = ("block_to_absolute", "block_to_block", "block_to_reloc", "separate_bloc
 METRICS = ("goal_distance", "effector_source_distance", "effector_push_distance")
 DEFAULT_SPEC_DIR = REPO_ROOT / "assets/language_table"
 
-CONTRACT = """
-You are designing a small, state-observed Language Table online-RL experiment.
-Use only this prompt and the supplied training/development evidence. Do not use
-tools, browse files or the internet, invent measurements, or inspect held-out data.
-
-Tasks:
-- block_to_absolute: push the instructed source block to its native absolute
-  target region (native radius 0.1 m at center, 0.115 m elsewhere).
-- block_to_block: bring the instructed source and target blocks within the
-  native 0.05 m success distance. Preserve the native rule: it does not require
-  that only the source block moved.
-- block_to_reloc: the official BlockToRelativeLocationReward. Push the source
-  toward a FIXED target sampled at reset, 0.15 m or 0.25 m from its initial
-  position along one of eight directions; native success radius is 0.1 m.
-  This is not a location relative to a second block or an absolute named region.
-- separate_blocks: the official SeparateBlocksReward. At reset the native
-  sampler chooses a source and a fixed set of nearby avoid-block identities.
-  Each step let c be their CURRENT centroid and s the CURRENT source position.
-  The live target is c + 0.1 * (s-c)/(norm(s-c)+epsilon), in meters. Native
-  success is source-to-live-target distance < 0.025 m, approximately a
-  0.075-to-0.125 m separation annulus, NOT unbounded separation maximization.
-  The target and centroid move with the blocks. Reward progress is decreasing
-  residual to this live target, not decreasing distance to the avoid group.
-The native success predicate and task/reset distribution are immutable.
-The environment's native reward is divided by 100 (native success +100 becomes
-+1). Shaping is added to that fixed reward, without phase-completion bonuses.
-For each metric d, shaping is w * (clip(d_before,0,0.5) -
-clip(d_after,0,0.5)) / 0.5. Distances are in meters, with a FIXED 0.5 m scale;
-thresholds never change reward normalization. All three weights are finite,
-nonnegative, and sum to at most 1 per leaf. No other rewards are supported.
-
-Available metrics:
-- goal_distance: source-block XY distance to the fixed Absolute/Reloc target,
-  CURRENT target-block position for BlockToBlock, or the live outward target
-  defined above for SeparateBlocks. The same distance residual is used before
-  and after each step with the native target updated at each state.
-- effector_source_distance: effector XY distance to the source-block center.
-- effector_push_distance: effector XY distance to a push waypoint 0.05 m behind
-  the source along the current source-to-target direction, clipped to workspace
-  bounds. The waypoint moves as either relevant block moves. At coincident
-  source/target positions the native task is already successful.
-Reaching a distance threshold is geometric evidence, NOT proof of physical
-contact, good force direction, obstacle-free motion, or sustained contact.
-Distance-based shaping can compete with pushing or be misleading when its
-moving waypoint changes; reason about this instead of assuming all terms help.
-
-Curriculum JSON has exactly task, revision, leaves. Each leaf has exactly name,
-success_condition, reward. Names are unique nonempty strings. Reward has all
-three metric names as keys. success_condition is exactly {"type":"native_success"}
-or {"type":"distance_below","metric":METRIC,"threshold":NUMBER}, with
-0 < threshold <= 0.5. There are at most three leaves, executed forward-only as
-seqand, carrying the exact live simulator state across a handoff. Non-final
-leaves use distance_below; the final leaf is always native_success. A true native
-success ends the episode; an intermediate milestone must never count as success.
-There is no reactive return to earlier leaves, reset, teleport, or new budget at
-a phase switch. The final controller must independently reacquire the source,
-reposition and push from imperfect handoffs: never assume contact is maintained.
-
-Splits must introduce DISTINCT executable control boundaries, not successive
-goal-distance ranges, repeated distance thresholds, or renamed copies of the
-same behavior. A repeated metric among intermediate completion predicates is
-forbidden. A first child that merely makes some goal-distance progress before
-the final child makes more of that same progress is a forbidden staircase.
-For a split, the second child's success_condition must exactly equal the removed
-parent's condition; all non-target leaves remain byte-for-byte unchanged.
-Keep the objective, simulator, total budget, seed, policy observations, optimizer,
-evaluation protocol and this reward DSL fixed. Only the selected leaf may change.
-Use only training evidence and 64-episode development root evaluations. Never
-use the final 256-episode held-out evaluation for planning or model selection.
-"""
+CONTRACT = read_prompt("language_table/curriculum.txt")
 
 
 def _number(value: object) -> bool:

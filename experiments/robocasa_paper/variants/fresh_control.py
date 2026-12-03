@@ -4,17 +4,14 @@ from __future__ import annotations
 
 import os
 import zipfile
-from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 import hashlib
 import json
-import random
 import time
 
 import numpy as np
-import torch
-from stable_baselines3 import PPO, SAC
-from stable_baselines3.common.callbacks import BaseCallback
+from cogrow_core.evaluation.robocasa import evaluate
+from cogrow_core.training.robocasa_control import PaperOnlineControl, schedule_next_review
 
 from cogrow.robotics import planner as robotics_planner
 
@@ -30,102 +27,9 @@ def digest_model(model):
     return h.hexdigest()
 
 
-def schedule_next_review(
-    frame,
-    interval,
-    *,
-    minimum_interval,
-    total_steps,
-    eval_interval,
-    rollout_stride,
-    trigger,
-    calls_remaining,
-    session_start=0,
-):
-    """Keep a final feasible review without violating exposure/call bounds."""
-    requested = frame + interval
-    cutoff = session_start + (total_steps - session_start) * 7 // 8
-    last = cutoff // rollout_stride * rollout_stride
-    if trigger == "development":
-        boundary = last // eval_interval * eval_interval
-        last = (boundary + rollout_stride - 1) // rollout_stride * rollout_stride if boundary else 0
-    feasible = calls_remaining > 0 and frame + minimum_interval <= last
-    scheduled = min(requested, last) if feasible else requested
-    return scheduled, dict(
-        requested_frame=requested,
-        last_eligible_frame=last,
-        minimum_interval=minimum_interval,
-        calls_remaining=calls_remaining,
-        deadline_clamped=scheduled != requested,
-        further_review_possible=bool(feasible and scheduled <= last),
-    )
-
-
-def evaluate(model, env, curriculum, config, episodes, seed):
-    """Fixed fresh-start seeds, stochastic actions, independent learner RNG."""
-    if hasattr(env, "evaluate_parallel"):
-        return env.evaluate_parallel(model, curriculum, config, episodes, seed)
-    states = random.getstate(), np.random.get_state(), torch.random.get_rng_state()
-    cuda_states = torch.cuda.get_rng_state_all() if torch.cuda.is_initialized() else None
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
-    env.set_curriculum(curriculum, config)
-    successes, lengths, phase_frames = [], [], np.zeros(3, dtype=int)
-    metric_sums = {key: 0.0 for key in env._metrics}
-    executed = 0
-    try:
-        for index in range(episodes):
-            # A declared per-episode seed makes serial/parallel evaluation identical.
-            random.seed(seed + index)
-            np.random.seed(seed + index)
-            torch.manual_seed(seed + index)
-            obs, _ = env.reset(seed=seed + index)
-            success = False
-            for steps in range(1, env.horizon + 1):
-                action, _ = model.predict(obs, deterministic=False)
-                obs, _, terminated, truncated, info = env.step(action)
-                phase_frames[info["phase_id"]] += 1
-                for key in metric_sums:
-                    metric_sums[key] += float(info["metrics"][key])
-                executed += 1
-                success |= bool(info["is_success"])
-                if success or terminated or truncated:
-                    break
-            successes.append(success)
-            lengths.append(steps)
-    finally:
-        random.setstate(states[0])
-        np.random.set_state(states[1])
-        torch.random.set_rng_state(states[2])
-        if cuda_states is not None:
-            torch.cuda.set_rng_state_all(cuda_states)
-    return dict(
-        episodes=episodes,
-        successes=sum(successes),
-        success_rate=float(np.mean(successes)),
-        mean_episode_length=float(np.mean(lengths)),
-        phase_frames=phase_frames.tolist(),
-        mean_metrics={k: v / max(1, executed) for k, v in metric_sums.items()},
-        environment_steps=executed,
-        seed_start=seed,
-    )
-
-
-class OnlineControl(BaseCallback):
+class OnlineControl(PaperOnlineControl):
     def __init__(self, args, curriculum, config, eval_env, planner=robotics_planner):
-        super().__init__()
-        self.args, self.curriculum, self.config, self.eval_env = args, curriculum, config, eval_env
-        self.planner = planner
-        self.output = args.output
-        self.started = time.monotonic()
-        self.history, self.decisions = [], []
-        self.best_success, self.best_frame = -1.0, None
-        self.next_eval = args.eval_interval
-        self.next_review = 8192
-        self.future = None
-        self.pool = ThreadPoolExecutor(max_workers=1) if args.method == "cogrow" else None
-        self.calls, self.memory = 0, ""
+        super().__init__(args, curriculum, config, eval_env, planner)
         self.attempts = self.planner_failures = 0
         self.planner_disabled = False
         self.last_valid_review = None
@@ -133,25 +37,6 @@ class OnlineControl(BaseCallback):
         self.session_budget = args.total_steps - self.session_start
         if self.session_budget <= 0:
             raise ValueError("Session target must exceed checkpoint step")
-        self.phase_frames = np.zeros(3, dtype=int)
-        self.phase_completions = np.zeros(3, dtype=int)
-        self.phase_native_successes = np.zeros(3, dtype=int)
-        self.native_success_records = []
-        self.metric_sums = {key: 0.0 for key in planner.METRICS}
-        self.metric_maxima = {key: 0.0 for key in self.metric_sums}
-        self.phase_metric_sums = [{key: 0.0 for key in self.metric_sums} for _ in range(3)]
-        self.phase_diagnostic_sums = [{} for _ in range(3)]
-        self.phase_diagnostic_minima = [{} for _ in range(3)]
-        self.diagnostic_sums, self.diagnostic_squares = {}, {}
-        self.diagnostic_minima, self.diagnostic_maxima = {}, {}
-        self.diagnostic_count = 0
-        self.episodes, self.training_successes = 0, 0
-        self.focus_episodes = self.focus_successes = 0
-        self.focus_queue, self.focus_index, self.focus_start = ["root"], 0, 0
-        self.deferred_focus_call = None
-        self.last_progress = 0
-        self.reset_statistics = {}
-        self._pending_episode_starts = {}
         self.statistics_context_revision = curriculum["revision"]
         self.learner_only_updates = []
         self.reward_update_history = []
@@ -182,28 +67,6 @@ class OnlineControl(BaseCallback):
                 },
             )
 
-    def _commit_training_start(self, index):
-        start = self._pending_episode_starts.pop(index, None)
-        if start is None:
-            return
-        group = self.reset_statistics.setdefault(
-            start["kind"], dict(starts=0, reasons={}, metrics={}, geometry={})
-        )
-        group["starts"] += 1
-        group["reasons"][start["reason"]] = group["reasons"].get(start["reason"], 0) + 1
-        for section in ("metrics", "geometry"):
-            for key, value in start[section].items():
-                value = float(value)
-                if not np.isfinite(value):
-                    continue
-                aggregate = group[section].setdefault(
-                    key, dict(count=0, total=0.0, minimum=value, maximum=value)
-                )
-                aggregate["count"] += 1
-                aggregate["total"] += value
-                aggregate["minimum"] = min(aggregate["minimum"], value)
-                aggregate["maximum"] = max(aggregate["maximum"], value)
-
     def training_start_evidence(self):
         groups = {}
         for name, group in self.reset_statistics.items():
@@ -224,10 +87,6 @@ class OnlineControl(BaseCallback):
             definition="Training episode starts with at least one executed native action, since the latest curriculum application. Fresh native resets and own-entry replay starts are separate. Unused resets replaced by a focus/curriculum change are excluded. This is training-only telemetry, not development/test outcomes. Compare start geometry with phase geometry to distinguish initial difficulty from subsequent drift; aggregate differences alone do not prove causation.",
         )
 
-    def _on_training_start(self):
-        self._stage_training_resets(reason="training_start")
-        self._on_learner_context_changed("training_start")
-
     def _on_learner_context_changed(self, reason):
         """Learner-specific state management after the existing native reset."""
         self.statistics_context_revision = self.curriculum["revision"]
@@ -241,23 +100,6 @@ class OnlineControl(BaseCallback):
             self.episode_census = EpisodeCensus(
                 self.curriculum["revision"], self.focus_queue[self.focus_index]
             )
-
-    def _observe_learner_step(self):
-        """Optional distribution telemetry; the default learner needs none."""
-        if hasattr(self, "episode_census"):
-            for index, (start, info, done) in enumerate(
-                zip(self.model._last_episode_starts, self.locals["infos"], self.locals["dones"])
-            ):
-                self.episode_census.observe(index, bool(start), info, bool(done))
-        if not getattr(self.args, "experiment", None) or self.n_calls % 16:
-            return
-        with torch.no_grad():
-            obs, _ = self.model.policy.obs_to_tensor(self.model._last_obs)
-            means = self.model.policy.get_distribution(obs).distribution.mean.cpu().numpy()
-        self.command_count += len(means)
-        self.command_latent_abs += np.abs(means).sum(0)
-        self.command_abs += np.abs(np.clip(means, -1, 1)).sum(0)
-        self.command_saturated += (np.abs(means) >= 0.95).sum(0)
 
     def _add_learner_evidence(self, evidence):
         evidence["learner_only_update_history"] = deepcopy(self.learner_only_updates)
@@ -281,24 +123,6 @@ class OnlineControl(BaseCallback):
                 fraction_absolute_command_at_least_095=(self.command_saturated / n).tolist(),
                 definition="Deterministic Gaussian means on every 16th existing training observation batch since context change; no new environment interactions, random draws or policy changes. Clipped means are deterministic native commands, not expectations of clipped stochastic actions. Distinguish learned means from exploration standard deviations.",
             )
-
-    def _control_stride(self):
-        return max(1, int(getattr(self.model, "n_steps", 1)) * int(getattr(self.model, "n_envs", 1)))
-
-    def _saved_model_class(self):
-        return SAC if self.args.method == "sac" else PPO
-
-    def emit(self, event, **data):
-        row = {
-            "event": event,
-            "frames": int(self.model.num_timesteps),
-            "seconds": round(time.monotonic() - self.started, 2),
-            **data,
-        }
-        with (self.output / "events.jsonl").open("a") as stream:
-            stream.write(json.dumps(row) + "\n")
-        print(json.dumps(row), flush=True)
-        return row
 
     def manifest(self, status="running", **extra):
         if hasattr(self, "episode_census"):
@@ -396,30 +220,6 @@ class OnlineControl(BaseCallback):
                 self._stage_training_resets([index], reason="automatic_episode_reset")
         return True
 
-    def _on_rollout_start(self):
-        if self.model.num_timesteps - self.last_progress >= 8192:
-            self.emit("training_progress", phase_frames=self.phase_frames.tolist())
-            self.manifest()
-            self.last_progress = self.model.num_timesteps
-        if getattr(self.args, "planner_focus_handoff", "immediate") == "review":
-            self.apply_ready()
-            self.advance_focus()
-        else:
-            self.advance_focus()
-            self.apply_ready()
-        evaluated = False
-        if self.model.num_timesteps >= self.next_eval:
-            self.development()
-            self.next_eval = (
-                self.model.num_timesteps // self.args.eval_interval + 1
-            ) * self.args.eval_interval
-            evaluated = True
-        if evaluated or getattr(self.args, "planner_review_trigger", "development") == "rollout":
-            self.maybe_review()
-
-    def context(self):
-        return self.curriculum["revision"], tuple(self.focus_queue), self.focus_index
-
     def advance_focus(self):
         if self.focus_index == len(self.focus_queue) - 1:
             return
@@ -464,25 +264,6 @@ class OnlineControl(BaseCallback):
         self._on_learner_context_changed("focus_change")
         if getattr(self.args, "planner_review_trigger", "development") == "development":
             self.next_review = min(self.next_review, int(self.model.num_timesteps))
-
-    def development(self):
-        result = evaluate(
-            self.model,
-            self.eval_env,
-            self.curriculum,
-            self.config,
-            self.args.dev_episodes,
-            self.args.dev_seed_base + 10_000 * self.args.seed,
-        )
-        result.update(frames=int(self.model.num_timesteps), revision=self.curriculum["revision"])
-        self.history.append(result)
-        self.emit("development_evaluation", **result)
-        if result["success_rate"] > self.best_success:
-            self.best_success = result["success_rate"]
-            self.best_frame = int(self.model.num_timesteps)
-            self.save("best")
-        self.save("latest")
-        self.manifest()
 
     def maybe_review(self):
         frames = int(self.model.num_timesteps)

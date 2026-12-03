@@ -1,0 +1,5 @@
+Minecraft version is 1.16.5: mine iron_ore, not raw_iron. Starting inventory is empty. Use
+generic logs and planks when any wood works; do not require oak when birch/spruce/other logs
+can supply the same recipe. STEVE understands short visual skills such as 'chop down the tree'
+or 'dig down'. GUI tools execute craft/smelt/equip and report missing materials or station
+recovery failures.

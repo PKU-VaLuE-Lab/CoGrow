@@ -26,6 +26,9 @@ import jax.numpy as jnp
 import numpy as np
 import optax
 
+from cogrow_core.algorithms.ppo.craftax import (
+    categorical_entropy, categorical_log_prob, generalized_advantages, make_ppo_update, sequence_minibatches,
+)
 from cogrow.craftax.model import PhaseActorCritic, apply_policy, initial_memory, initialize_phase_params
 
 
@@ -91,14 +94,6 @@ def tree_select(mask: Any, selected: Any, original: Any) -> Any:
         selected,
         original,
     )
-
-
-def categorical_log_prob(logits: Any, actions: Any) -> Any:
-    return jnp.take_along_axis(
-        jax.nn.log_softmax(logits),
-        actions[..., None],
-        axis=-1,
-    )[..., 0]
 
 
 def categorical_entropy(logits: Any) -> Any:
@@ -809,9 +804,6 @@ def make_train_step(
     num_envs = int(config["num_envs"])
     rollout_steps = int(config["rollout_steps"])
     batch_size = num_envs * rollout_steps
-    num_minibatches = int(config["num_minibatches"])
-    minibatch_size = batch_size // num_minibatches
-    recurrent = getattr(network, "architecture", None) == "gru_memory"
     num_resets = num_envs // int(config["reset_ratio"])
     reset_repeats = jnp.arange(num_resets).repeat(
         int(config["reset_ratio"])
@@ -837,119 +829,7 @@ def make_train_step(
     if chest_open_reward_scale:
         opened_chest_batch = jax.vmap(opened_chest)
 
-    def update_ppo(
-        train_state: TrainState,
-        rng: Any,
-        trajectory: Transition,
-        advantages: Any,
-        targets: Any,
-        rollout_memory: Any,
-    ) -> tuple[TrainState, Any, tuple[Any, ...]]:
-        advantages = (
-            advantages - advantages.mean()
-        ) / (advantages.std() + 1e-8)
-
-        def update_epoch(
-            state_and_rng: tuple[TrainState, Any],
-            unused: Any,
-        ) -> tuple[tuple[TrainState, Any], Any]:
-            del unused
-            state, key = state_and_rng
-            key, permutation_key = jax.random.split(key)
-            permutation = jax.random.permutation(
-                permutation_key,
-                num_envs if recurrent else batch_size,
-            )
-            if recurrent:
-                shuffled = sequence_minibatches(
-                    (trajectory, advantages, targets), permutation, num_minibatches)
-                memories = jax.tree.map(
-                    lambda value: jax.lax.stop_gradient(value)[permutation].reshape(
-                        (num_minibatches, num_envs // num_minibatches) + value.shape[1:]),
-                    rollout_memory)
-            else:
-                shuffled = jax.tree.map(
-                    lambda value: value.reshape(
-                        (batch_size,) + value.shape[2:]
-                    )[permutation].reshape(
-                        (num_minibatches, minibatch_size) + value.shape[2:]
-                    ),
-                    (trajectory, advantages, targets),
-                )
-                memories = ()
-
-            def update_minibatch(
-                current: TrainState,
-                minibatch: tuple[Any, ...],
-            ) -> tuple[TrainState, Any]:
-                transitions, minibatch_advantages, minibatch_targets, memory = (
-                    minibatch
-                )
-
-                def loss(parameters: Any) -> tuple[Any, tuple[Any, ...]]:
-                    episode_starts = (jnp.concatenate((
-                        jnp.zeros_like(transitions.done[:1]), transitions.done[:-1]), axis=0)
-                        if recurrent else None)
-                    logits, values, _ = apply_policy(
-                        network, parameters,
-                        transitions.observation,
-                        transitions.skill_id,
-                        memory, episode_starts,
-                    )
-                    log_prob = categorical_log_prob(
-                        logits,
-                        transitions.action,
-                    )
-                    value_clipped = transitions.value + jnp.clip(
-                        values - transitions.value,
-                        -float(config["clip_eps"]),
-                        float(config["clip_eps"]),
-                    )
-                    value_loss = 0.5 * jnp.maximum(
-                        jnp.square(values - minibatch_targets),
-                        jnp.square(value_clipped - minibatch_targets),
-                    ).mean()
-                    ratio = jnp.exp(log_prob - transitions.log_prob)
-                    actor_loss = -jnp.minimum(
-                        ratio * minibatch_advantages,
-                        jnp.clip(
-                            ratio,
-                            1.0 - float(config["clip_eps"]),
-                            1.0 + float(config["clip_eps"]),
-                        )
-                        * minibatch_advantages,
-                    ).mean()
-                    entropy = categorical_entropy(logits).mean()
-                    total = (
-                        actor_loss
-                        + float(config["value_coef"]) * value_loss
-                        - float(config["entropy_coef"]) * entropy
-                    )
-                    return total, (actor_loss, value_loss, entropy)
-
-                (total_loss, auxiliary), gradients = jax.value_and_grad(
-                    loss,
-                    has_aux=True,
-                )(current.params)
-                return current.apply_gradients(grads=gradients), (
-                    total_loss,
-                    *auxiliary,
-                )
-
-            state, losses = jax.lax.scan(
-                update_minibatch,
-                state,
-                (*shuffled, memories),
-            )
-            return (state, key), losses
-
-        (train_state, rng), losses = jax.lax.scan(
-            update_epoch,
-            (train_state, rng),
-            None,
-            length=int(config["update_epochs"]),
-        )
-        return train_state, rng, tuple(value.mean() for value in losses)
+    update_ppo = make_ppo_update(network, config, apply_policy)
 
     def train_step(
         train_state: TrainState,
@@ -1233,32 +1113,7 @@ def make_train_step(
             runner.memory,
         )
 
-        def gae_step(
-            carry: tuple[Any, Any],
-            transition: Transition,
-        ) -> tuple[tuple[Any, Any], Any]:
-            gae, next_value = carry
-            not_done = 1.0 - transition.done.astype(jnp.float32)
-            delta = (
-                transition.reward
-                + float(config["gamma"]) * next_value * not_done
-                - transition.value
-            )
-            gae = (
-                delta
-                + float(config["gamma"])
-                * float(config["gae_lambda"])
-                * not_done
-                * gae
-            )
-            return (gae, transition.value), gae
-
-        _, advantages = jax.lax.scan(
-            gae_step,
-            (jnp.zeros_like(last_value), last_value),
-            trajectory,
-            reverse=True,
-        )
+        advantages = generalized_advantages(trajectory, last_value, config)
         ppo_targets = advantages + trajectory.value
         train_state, rng, losses = update_ppo(
             train_state,

@@ -1,35 +1,13 @@
 """Frontier-v4: phase-specific exploration without new task priors or rewards."""
 from copy import deepcopy
 
+from cogrow_core.planning.prompts import read_prompt
 from cogrow.robotics.planner import _number
 from . import frontier_planner, informed_planner
 from .informed_planner import TASKS, METRICS, ACTION_GROUPS, initial_curriculum, validate_curriculum
 
 CONTROL_KEYS = {*frontier_planner.CONTROL_KEYS, 'phase_action_stds'}
-PHASE_EXPLORATION_CONTRACT = '''
-
-Adaptive interface v4 exposes the policy's already separate phase-head Gaussian
-scales. A revise decision may include config_changes.phase_action_stds, a map
-from NEW curriculum leaf names to action-group stds. Example schema only:
-{"LEAF_NAME":{"translation":0.1,"rotation":0.1}}. Allowed group names are
-translation, rotation, gripper, base, torso, mode; each std is in [.03,1.5].
-Choose values from this run's evidence, not from this schema example. No stage
-or phase-specific std is prescribed at initialization. Network capacity and all
-initial parameters are unchanged. The existing std_GROUP controls apply to all
-heads first; explicit phase entries then override only the named head/groups.
-Both are one-time updates and PPO continues learning the scales afterwards.
-Only changed Adam moment slices are cleared; no action means are fixed/masked.
-
-Phase-conditioned evidence can reveal different exploration needs after a
-handoff. More phase exposure alone does not mean the entered state is maintained
-or that the downstream skill is learned. Inspect actual distance, joint-limit
-telemetry and native contact along with the per-head action scales before deciding
-whether a phase-specific intervention is justified. Gripper/mode sign semantics
-still apply: shrinking zero-centred noise does not create a hold command.
-Frontier bank summaries also show remaining episode steps; replay never renews
-the native horizon. Configuration phase_action_stds records the last requested
-overrides, not the current learned scales; those are supplied separately.
-'''
+PHASE_EXPLORATION_CONTRACT = read_prompt("robocasa/phase_exploration.txt")
 CONTRACT = frontier_planner.FRONTIER_CONTRACT + PHASE_EXPLORATION_CONTRACT
 
 

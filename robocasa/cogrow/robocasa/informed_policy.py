@@ -6,7 +6,7 @@ is also used by the matched fixed-prior and SAC controls in informed studies.
 import math
 import torch
 
-from cogrow.language_table.policy import HeadActorCriticPolicy, StateOnlyExtractor
+from cogrow_core.algorithms.ppo.sb3_policy import HeadActorCriticPolicy, StateOnlyExtractor
 
 
 def base_rotation(quaternion):

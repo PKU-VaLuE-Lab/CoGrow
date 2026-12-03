@@ -27,7 +27,10 @@ def main():
     parser.add_argument('--jar', default=DEFAULT_JAR)
     parser.add_argument('--steve', default=DEFAULT_STEVE)
     parser.add_argument('--port-base', type=int, default=32000)
+    parser.add_argument('--episodes', type=int, default=32)
     args = parser.parse_args()
+    if args.episodes < 1:
+        parser.error('--episodes must be positive')
     args.workers = 32
     os.environ['MINESTUDIO_MAX_RESETTING_ENV_COUNT'] = '8'
     args.output.mkdir(parents=True, exist_ok=True)
@@ -38,7 +41,7 @@ def main():
                     if args.method == 'cogrow' else single_leaf(target(task), horizon(task)))
             names = variants(task)
             futures = []
-            for index in range(32):
+            for index in range(args.episodes):
                 variant = names[index % len(names)]
                 seed = SEED_START[task] + args.seed_offset + index // len(names)
                 payload = dict(method='cogrow', task=task, case=case_for(task, seed, variant),

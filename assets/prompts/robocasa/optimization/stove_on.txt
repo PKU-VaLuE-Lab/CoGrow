@@ -1,0 +1,2 @@
+
+Stove task: the native task chooses a target knob each fresh reset. Native success is is_burner_on for that selected knob: its wrapped angle is between0.35 and2*pi-0.35 inclusive. Goal is the selected knob joint qpos normalized by its actual model range, not the success threshold. No retreat or mandatory grasp is required. Cookware, other knobs, native resets and all12 action dimensions remain unchanged.
