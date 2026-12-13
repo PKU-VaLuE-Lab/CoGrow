@@ -1,27 +1,63 @@
-# CoGrow
+<h1 align="center">CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks</h1>
 
-**Agentic Co-Evolution for Mastering Long-Horizon Tasks**
+<p align="center">
+  Kaichen He<sup>1</sup>, Siyuan Cao<sup>1</sup>, Zihao Wang<sup>1</sup>, Yitao Liang<sup>1</sup>, Zilong Zheng<sup>2</sup>, Yiwu Zhong<sup>1</sup><br>
+  <sup>1</sup> Peking University &nbsp;·&nbsp; <sup>2</sup> Beijing Institute for General Artificial Intelligence
+</p>
 
-[Project page](https://pku-value-lab.github.io/CoGrow-homepage/) · [Paper](https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.pdf) · [Watch the five-minute video](https://pku-value-lab.github.io/CoGrow-homepage/#video) · [Download MP4](https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.mp4)
+<p align="center">
+  <a href="https://pku-value-lab.github.io/CoGrow-homepage/">Project page</a> · <a href="https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.pdf">Paper</a> · <a href="#demo">Demo</a> · <a href="EXPERIMENTS.md">Experiments</a> · <a href="https://pku-value-lab.github.io/CoGrow-homepage/#citation">BibTeX</a>
+</p>
 
-CoGrow is an agentic framework in which the planner and its controllers co-evolve through closed-loop task execution. When a skill repeatedly fails, CoGrow trains its controller on the states where it gets stuck. If progress stalls, the planner can split that skill into stages or choose a different skill for each situation. The affected controllers learn the revised skills, and CoGrow tests the new planner and controllers together on the complete task.
+**CoGrow** is an agentic framework in which the planner and its controllers co-evolve through task execution. The planner organizes skills into an executable tree. Each controller turns a skill instruction into actions. When execution reveals a bottleneck, CoGrow can change both the plan and how the controller carries it out.
 
-![How CoGrow uses execution feedback to revise a skill tree and train its controllers](assets/cogrow-overview.png)
+## Demo
 
-## Experiments
+https://github.com/user-attachments/assets/655a61c2-93bc-4257-96a8-a452e27858b6
 
-| Environment | Paper result | Data |
-| --- | --- | --- |
-| Minecraft | 58.6% average success across 30 item-acquisition tasks | [Task results](minecraft/results/minecraft_all_results.csv) |
-| Full Craftax | 40.13% average held-out success across four goals learned from scratch | [Per-seed results](craftax/results/final_test_per_seed_800M.csv) |
-| RoboCasa | 72.36% average final training success across nine kitchen tasks | [Training protocol and results](experiments/robocasa_paper/) |
-| Language Table | Higher success than fixed-specification PPO on three of four tabletop tasks | [Evaluation records](language_table/evidence/table8_records.csv) |
+**0:00** Overview · **1:11** Method and results · **2:18** Craftax · **3:22** RoboCasa · **4:11** Minecraft
 
-The [experiment guide](EXPERIMENTS.md) also links the six-task Minecraft ablation, the Craftax diamond case study and the recorded evaluation data.
+[Full HD video with English captions](https://pku-value-lab.github.io/CoGrow-homepage/#video) · [Download MP4](https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.mp4)
+
+<details>
+<summary>About the six rollouts</summary>
+
+Each environment has two examples. Follow the highlighted node to see which skill is running and how the tree changes after each revision. In Minecraft, we evaluated each tree with a frozen STEVE-1 controller from matched starting conditions. We aligned each revision with its training frame in a separate PPO run.
+
+</details>
+
+## How the planner and controllers co-evolve
+
+![Execution feedback guides edits to the planner’s skill tree and training of the affected controllers.](assets/cogrow-overview.png)
+
+1. **Find the bottleneck.** Full-task attempts reveal which skill repeatedly blocks progress.
+2. **Train the controller.** The controller practices that skill with PPO from states the agent actually reaches.
+3. **Revise the plan.** If progress stalls, the planner can split a skill into a sequence or choose among alternatives based on the current state. CoGrow trains the affected controllers and compares the original and revised agents on the full task.
+
+## Results
+
+| Environment | Tasks | Best baseline | CoGrow | Relative gain |
+| --- | --- | ---: | ---: | ---: |
+| [Minecraft](minecraft/results/minecraft_all_results.csv) | 30 item-acquisition tasks | MineEvolve · 53.6% | **58.6%** | +9.3% |
+| [Full Craftax](craftax/results/final_test_per_seed_800M.csv) | 4 goals learned from scratch | PPO-RNN · 22.68% | **40.13%** | +76.9% |
+| [RoboCasa](experiments/robocasa_paper/) | 9 kitchen tasks | PPO+prior · 59.62% | **72.36%** | +21.4% |
+
+Minecraft and Craftax report average evaluation success. RoboCasa reports average final training success in simulated kitchens.
+
+On a [six-task Minecraft subset](https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.pdf#page=10), training the controllers alongside the evolving planner raises success from **56.8% to 67.7%**. On [Language Table](language_table/evidence/table8_records.csv), CoGrow outperforms fixed-specification PPO on three of four tasks.
 
 ## Train and evaluate
 
-From the repository root, choose one environment. The same two commands train its default CoGrow task and evaluate the resulting controller.
+The `hkc` branch provides one [launcher](run.py) for all four environments. You can list the available tasks and print the recorded RoboCasa results before installing any simulator.
+
+```sh
+git clone -b hkc https://github.com/PKU-VaLuE-Lab/CoGrow.git
+cd CoGrow
+python run.py list
+python experiments/robocasa_paper/report.py
+```
+
+After [setting up the simulator](#setup), change `ENV` to run its default task. The first task in each list is the default.
 
 ```sh
 ENV=robocasa    # minecraft, craftax, robocasa, or language_table
@@ -29,47 +65,57 @@ python run.py train    --env "$ENV"
 python run.py evaluate --env "$ENV"
 ```
 
-Use `python run.py list` to see each environment's tasks and methods. The first task listed is the default. To select a task or inspect the native commands without starting a simulator:
+Use `--task` to select a task and `--dry-run` to preview the commands without starting a simulator.
 
 ```sh
 python run.py train --env robocasa --task OpenDrawer --dry-run
 python run.py evaluate --env craftax --task collect_diamond --episodes 128 --dry-run
 ```
 
-The launcher stores each run under `runs/<env>/<task>/<method>/seed-<n>/`. The default `evaluate` command reads the matching `train/` and writes to `evaluate/`. To use a custom training directory, pass `--output <dir>` to train and `--checkpoint <dir>` to evaluate. Relative paths start at the repository root. The four native Craftax baselines train one policy across all goals and share an `all-goals/` training directory. The RoboCasa paper recipes use learner seed 0 and select the appropriate continuation stages automatically.
+<details>
+<summary>Run directories and checkpoints</summary>
+
+The launcher stores each run in `runs/<env>/<task>/<method>/seed-<n>/`. Evaluation reads the matching `train/` directory and writes to `evaluate/`. For a custom directory, pair `train --output <dir>` with `evaluate --checkpoint <dir>`. Relative paths start at the repository root.
+
+The four native Craftax baselines train one policy across all goals and share an `all-goals/` training directory. The RoboCasa paper recipes use learner seed 0 and select continuation stages automatically. Minecraft’s `frozen` and `point` methods support evaluation only.
+
+</details>
 
 ## Setup
 
-Clone the development branch with `git clone -b hkc https://github.com/PKU-VaLuE-Lab/CoGrow.git` and enter the repository. Each simulator has its own dependencies. Install them once in `.venvs/<env>/` and the launcher selects that interpreter whenever you change `--env`. To use an existing installation, set its interpreter path in `COGROW_PYTHON_MINECRAFT`, `COGROW_PYTHON_CRAFTAX`, `COGROW_PYTHON_ROBOCASA` or `COGROW_PYTHON_LANGUAGE_TABLE`. Otherwise the launcher uses its current Python.
+Create a separate Python environment in `.venvs/<env>/` for each simulator you use. The launcher selects it from `--env`. To use an existing installation, set `COGROW_PYTHON_MINECRAFT`, `COGROW_PYTHON_CRAFTAX`, `COGROW_PYTHON_ROBOCASA` or `COGROW_PYTHON_LANGUAGE_TABLE` to the interpreter path. Otherwise, the launcher falls back to its current Python.
 
 | Environment | Installation |
 | --- | --- |
-| Minecraft | Install [requirements](minecraft/requirements.txt), fetch the pinned sources with `python scripts/fetch_dependencies.py minecraft`, then run `python -m pip install -e minecraft/third_party/MineStudio`. Install Java 8 and the renderer. Set `COGROW_MINECRAFT_JAR` and `COGROW_STEVE_MODEL` to the external assets. Bottleneck PPO also needs the initial VPT checkpoint configured by `COGROW_MINECRAFT_INITIAL_CHECKPOINT`. The `frozen` and `point` methods support evaluation only. |
-| Craftax | Install [requirements](craftax/requirements.txt) with Python 3.11 and a compatible JAX GPU backend. |
-| RoboCasa | Follow the [nine-task simulator and asset setup](experiments/robocasa_paper/README.md), using `.venvs/robocasa` for the virtual environment or setting its interpreter as described above. |
-| Language Table | Fetch the simulator with `python scripts/fetch_dependencies.py language_table`, install [requirements](language_table/requirements.txt), then run `python -m pip install --no-deps -e language_table/third_party/language-table`. |
+| Minecraft | Run `python scripts/fetch_dependencies.py minecraft`, install the [requirements](minecraft/requirements.txt) and run `python -m pip install -e minecraft/third_party/MineStudio`. Install Java 8 and the renderer. Set `COGROW_MINECRAFT_JAR` and `COGROW_STEVE_MODEL` to the engine JAR and STEVE-1 model directory. For PPO, set `COGROW_MINECRAFT_INITIAL_CHECKPOINT` to the initial VPT checkpoint. |
+| Craftax | Use Python 3.11, the [pinned dependencies](craftax/requirements.txt) and a compatible JAX GPU backend. |
+| RoboCasa | Follow the [nine-task simulator and kitchen asset guide](experiments/robocasa_paper/README.md#installation), using `.venvs/robocasa` or setting the interpreter path above. |
+| Language Table | Run `python scripts/fetch_dependencies.py language_table`, install the [requirements](language_table/requirements.txt) and run `python -m pip install --no-deps -e language_table/third_party/language-table`. |
 
-Online planner runs use an authenticated Codex CLI, `codex-code-mode-host`, and Linux `bwrap`. You can inspect the routing and print archived RoboCasa results before installing any simulator with `python run.py list` and `python experiments/robocasa_paper/report.py`.
+Online planning requires an authenticated Codex CLI, `codex-code-mode-host` and Linux `bwrap`.
 
 ## Code layout
 
-| Directory | Contents |
+| Directory | Purpose |
 | --- | --- |
-| [routing](cogrow_core/routing/) | Environment selection, task names and native command arguments |
-| [training](cogrow_core/training/) and [evaluation](cogrow_core/evaluation/) | Experiment scheduling, training loops and checkpoint evaluation |
-| [algorithms](cogrow_core/algorithms/) | JAX PPO for Craftax, VPT PPO for Minecraft, shared SB3 policies and continuous-action PQN |
-| [planning](cogrow_core/planning/) and [prompts](assets/prompts/) | Shared planner client and environment-specific prompt text |
+| [Routing](cogrow_core/routing/) | Resolve environments, tasks and simulator arguments |
+| [Training](cogrow_core/training/) and [evaluation](cogrow_core/evaluation/) | Schedule experiments, train controllers and evaluate checkpoints |
+| [Algorithms](cogrow_core/algorithms/) | Implement JAX PPO, VPT PPO, shared SB3 policies and continuous-action PQN |
+| [Planning](cogrow_core/planning/) and [prompts](assets/prompts/) | Connect the planner to environment-specific instructions |
 
-The four domain directories retain simulator adapters, task definitions, measured results and the original entry points. The [experiment guide](EXPERIMENTS.md) maps these to the paper.
+<details>
+<summary>Optional archive · Evaluate earlier RoboCasa checkpoints</summary>
 
-## Archived RoboCasa policies
-
-The separate [four-task RoboCasa evaluation](robocasa/evaluate.py) uses an optional archive of 20 checkpoints. For an archive extracted alongside this repository in `../cogrow-archive`, run the following from the repository root.
+The [four-task evaluation](robocasa/evaluate.py) uses a separate archive of 20 checkpoints. If you have extracted it to `../cogrow-archive`, run these commands from the repository root.
 
 ```sh
 python robocasa/scripts/import_atomic_weights.py ../cogrow-archive/robocasa/weights
 python robocasa/evaluate.py --run 00_StartCoffeeMachine_cogrow --output runs/coffee_eval.json
 ```
+
+</details>
+
+The [experiment guide](EXPERIMENTS.md) links the paper’s training recipes, evaluation records, Minecraft ablation and Craftax diamond case study.
 
 ## License
 
