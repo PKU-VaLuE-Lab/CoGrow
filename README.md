@@ -1,8 +1,10 @@
 # CoGrow
 
-**Collaborative Planner-Controller Evolution through Closed-Loop Execution**
+**Agentic Co-Evolution for Mastering Long-Horizon Tasks**
 
-CoGrow learns long-horizon tasks by adapting both the planner's skill tree and the controllers that execute it. When a skill repeatedly fails, CoGrow trains its controller on the states where it gets stuck. If progress stalls, the planner can split that skill into stages or choose a different skill for each situation. The agent tests the revised tree on the complete task before accepting the change.
+[Project page](https://pku-value-lab.github.io/CoGrow-homepage/) · [Paper](https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.pdf) · [Watch the five-minute video](https://pku-value-lab.github.io/CoGrow-homepage/#video) · [Download MP4](https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.mp4)
+
+CoGrow is an agentic framework in which the planner and its controllers co-evolve through closed-loop task execution. When a skill repeatedly fails, CoGrow trains its controller on the states where it gets stuck. If progress stalls, the planner can split that skill into stages or choose a different skill for each situation. The affected controllers learn the revised skills, and CoGrow tests the new planner and controllers together on the complete task.
 
 ![How CoGrow uses execution feedback to revise a skill tree and train its controllers](assets/cogrow-overview.png)
 
