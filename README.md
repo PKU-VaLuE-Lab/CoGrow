@@ -9,7 +9,7 @@
   <a href="https://pku-value-lab.github.io/CoGrow-homepage/">Project page</a> · <a href="https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.pdf">Paper</a> · <a href="#demo">Demo</a> · <a href="EXPERIMENTS.md">Experiments</a> · <a href="https://pku-value-lab.github.io/CoGrow-homepage/#citation">BibTeX</a>
 </p>
 
-**CoGrow** is an agentic framework in which the planner and its controllers co-evolve through task execution. The planner organizes skills into an executable tree. Each controller turns a skill instruction into actions. When execution reveals a bottleneck, CoGrow can change both the plan and how the controller carries it out.
+**CoGrow** is an agentic framework in which the planner and its controllers co-evolve through closed-loop task execution. The planner organizes skills into an executable tree, and each controller maps observations and skill instructions to actions. CoGrow leverages execution feedback to guide both skill tree revisions and controller training.
 
 ## Demo
 
@@ -22,7 +22,7 @@ https://github.com/user-attachments/assets/655a61c2-93bc-4257-96a8-a452e27858b6
 <details>
 <summary>About the six rollouts</summary>
 
-Each environment has two examples. Follow the highlighted node to see which skill is running and how the tree changes after each revision. In Minecraft, we evaluated each tree with a frozen STEVE-1 controller from matched starting conditions. We aligned each revision with its training frame in a separate PPO run.
+Two rollouts per environment illustrate how the skill tree evolves. The highlighted node indicates the active skill. In Minecraft, we evaluated each tree with a frozen STEVE-1 controller under matched initial conditions. We aligned each revision with the corresponding training frame in a separate PPO run.
 
 </details>
 
@@ -30,9 +30,9 @@ Each environment has two examples. Follow the highlighted node to see which skil
 
 ![Execution feedback guides edits to the planner’s skill tree and training of the affected controllers.](assets/cogrow-overview.png)
 
-1. **Find the bottleneck.** Full-task attempts reveal which skill repeatedly blocks progress.
-2. **Train the controller.** The controller practices that skill with PPO from states the agent actually reaches.
-3. **Revise the plan.** If progress stalls, the planner can split a skill into a sequence or choose among alternatives based on the current state. CoGrow trains the affected controllers and compares the original and revised agents on the full task.
+1. **Bottleneck identification.** The planner analyzes full-task rollouts to identify skills or transitions that limit task completion.
+2. **Controller learning.** CoGrow trains the corresponding controller with online PPO from states recorded at skill entry during full-task rollouts.
+3. **Planner evolution.** When local learning plateaus and failures persist, the planner can decompose a skill into a sequence or introduce conditional branches. CoGrow trains the affected controllers on the revised skills and compares the original and revised agents on the full task.
 
 ## Results
 
@@ -119,4 +119,4 @@ The [experiment guide](EXPERIMENTS.md) links the paper’s training recipes, eva
 
 ## License
 
-CoGrow uses the [MIT License](LICENSE). Bundled dependencies retain their [upstream licenses](THIRD_PARTY.md).
+CoGrow is licensed under the [MIT License](LICENSE). Bundled dependencies retain their [upstream licenses](THIRD_PARTY.md).
