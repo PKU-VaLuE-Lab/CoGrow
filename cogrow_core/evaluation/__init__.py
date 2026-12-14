@@ -1,6 +1,7 @@
 """Checkpoint evaluators for the unified experiment launcher."""
 import argparse
 import json
+from math import isclose
 from pathlib import Path
 
 
@@ -20,12 +21,17 @@ def checkpoint_args(description, tasks, methods):
     return args
 
 
-def save_result(args, checkpoint, scores):
-    result = dict(task=args.task, method=args.method, seed=args.seed, checkpoint=str(checkpoint),
-                  **scores)
-    args.output.mkdir(parents=True, exist_ok=True)
-    path = args.output / "evaluation.json"
+def save_result(path, *, env, task, method, seed, checkpoint, episodes, successes,
+                success_rate, **metrics):
+    """Write the same episode counts and rate for every simulator, retaining its diagnostics."""
+    if episodes < 1 or not 0 <= successes <= episodes or not isclose(successes / episodes, success_rate, abs_tol=1e-6):
+        raise ValueError(f"Inconsistent evaluation counts for {env}/{task}")
+    result = dict(env=env, task=task, method=method, seed=seed,
+                  checkpoint=str(checkpoint) if checkpoint is not None else None,
+                  episodes=episodes, successes=successes, success_rate=success_rate, **metrics)
+    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=2)
         stream.write("\n")
-    print(f"{scores['successes']}/{scores['episodes']} successful episodes. Wrote {path}")
+    print(f"{env}/{task} ({method}): {successes}/{episodes} successful episodes ({success_rate:.2%}). Wrote {path}")
+    return result

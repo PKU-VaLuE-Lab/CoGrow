@@ -80,7 +80,8 @@ def main():
         scores = evaluate(model, env, curriculum, episodes=args.episodes, seed=TEST_SEED + 10_000 * args.seed)
     finally:
         env.close()
-    save_result(args, checkpoint, scores)
+    save_result(args.output / "evaluation.json", env="language_table", task=args.task,
+                method=args.method, seed=args.seed, checkpoint=checkpoint, **scores)
 
 
 if __name__ == "__main__":

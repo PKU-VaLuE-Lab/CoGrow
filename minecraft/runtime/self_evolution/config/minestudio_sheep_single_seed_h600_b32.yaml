@@ -163,7 +163,7 @@ policy:
 codex:
   model: null
   reasoning_effort: high
-  foreign_proxy: http://127.0.0.1:17891
+  foreign_proxy: ""
   timeout_seconds: 1800
   allow_continue_training: false
   allow_spec_revision: false

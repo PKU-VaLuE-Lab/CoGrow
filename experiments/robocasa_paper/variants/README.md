@@ -1,33 +1,42 @@
-# RoboCasa paper runs
+# RoboCasa training protocols
 
-The nine-task table reports completed training episodes at 800,000 interactions for CloseMicrowave, OpenMicrowave, TurnOnMicrowave, TurnOffMicrowave and CloseDrawer, and at 1,000,000 for OpenDrawer, TurnOnStove, TurnOffStove and StartCoffeeMachine. The released results use the original episode logs. The commands below describe how the policies that produced those logs were trained. Run them on Linux from the repository root.
+The [shared launcher](../../../run.py) selects the training stages and the evaluation checkpoint from the task and method. Follow the [RoboCasa installation guide](../README.md#installation) and run commands from the repository root.
+
+```sh
+python run.py --env robocasa --task OpenDrawer --output runs/drawer
+```
+
+This run produces `initial`, `intermediate` and `final` checkpoints under `runs/drawer/train/`, then writes `runs/drawer/evaluate/evaluation.json`. To preview other protocols without starting a simulator, add `--dry-run`.
+
+```sh
+python run.py --env robocasa --task OpenMicrowave --dry-run
+python run.py --env robocasa --task TurnOffStove --method ppo-prior --dry-run
+```
 
 | Task and method | Training sequence |
 | --- | --- |
-| OpenMicrowave · CoGrow | Start with `variants/run.py`. At step 196,608, restart the four native environments and reseed the sampler while preserving the actor and Adam state. |
-| TurnOffStove · CoGrow | Start with `variants/run.py`. The planner receives contact and knob-turn evidence. |
-| TurnOffStove · PPO prior | Start with `variants/run.py`. PPO uses the fixed initial reward and the same reachable knob-off interval. |
-| OpenDrawer and TurnOnStove · CoGrow | Run `train.py` to 196,608. Run `variants/extend.py` to 393,216, then call it again with `--previous` for the final extension. |
-| Remaining task–method pairs | Run `train.py` to 196,608, then run `variants/extend.py` once. |
+| OpenMicrowave · CoGrow | Start from scratch with the [microwave protocol](microwave/protocol.json). At step 196,608, restart the four native environments and reseed the sampler while preserving the actor and Adam state. |
+| TurnOffStove · CoGrow | Start from scratch with the [stove protocol](stove/protocol.json). The planner receives contact and knob-turn evidence. |
+| TurnOffStove · PPO prior | The [fixed-prior protocol](stove_prior/protocol.json) retains the initial reward and the same reachable knob-off interval. |
+| OpenDrawer and TurnOnStove · CoGrow | Continue from checkpoints at steps 196,608 and 393,216. The second continuation restores the intermediate policy, optimizer, reward settings, focus and planner memory. |
+| Remaining task–method pairs | Continue once from the initial checkpoint at step 196,608. |
 
-For example, the matched OpenMicrowave CoGrow run starts from a random initialization and reads the paper protocol in `variants/microwave/protocol.json`. The stove protocols are in `variants/stove/` and `variants/stove_prior/`. The default stopping point covers the figure's budget, rounded up to the next 1,024-step PPO rollout. Each planner retains its original review horizon. The online runs use the repository's configured planner backend, so a fresh model response can change the trajectory.
+The [nine-task table](../README.md#tasks-and-training-protocols) reports training success at 800,000 or 1,000,000 interactions. The final extensions reach 1,000,448 steps, the first complete rollout at or above one million. The three task-specific protocols round their reporting budget up to a complete 1,024-step PPO rollout.
+
+The initial trainer records completed training episodes in `native_episodes.csv`. Extensions and task-specific runs write `episodes_*.csv` per worker. See [scoring a new run](../README.md#published-results) for the episode log format and reporting budgets.
+
+<details>
+<summary>Recovering the original OpenMicrowave interruption</summary>
+
+A sampler worker interrupted the recorded OpenMicrowave run at step 631,656. Training resumed from the saved actor, Adam state and planner history. Four workers were reseeded and collected 152 native interactions before the next complete PPO rollout. Fresh runs sample continuously at that point.
+
+Recovery requires the original archive. The recovery directory supplies `interrupted_model.zip`, `interrupted_settings.json` and `parent_manifest.json`. The history directory supplies the two preceding episode segments, `training_0/progress.csv` and the latest planner evidence. These inputs remain in the original run archive.
+
+For this single-stage training protocol, pass the two archive paths after `--` and choose a new output directory.
 
 ```sh
-paper=experiments/robocasa_paper
-python "$paper/variants/run.py" --task OpenMicrowave --method cogrow --output runs/microwave-cogrow
+python run.py train --env robocasa --task OpenMicrowave --output runs/recovered/train \
+  -- --recovery-dir archive/recovery --history archive/history
 ```
 
-The recorded OpenMicrowave trajectory also includes a sampler worker interruption at step 631,656. Its published suffix restored the actor, Adam state and planner history, reseeded four workers, and collected 152 native interactions before the next complete PPO rollout. A fresh run uses uninterrupted sampling at that point. With the original archive, add `--recovery-dir PATH --history PATH` to the OpenMicrowave command and choose a new output directory. The recovery directory supplies `interrupted_model.zip`, `interrupted_settings.json` and `parent_manifest.json`. The history directory supplies the two preceding episode segments, `training_0/progress.csv` and the latest planner evidence. The release includes the recovery code and the plotted metrics. These checkpoint and history inputs live in the original run archive.
-
-For a two-stage extension, keep the initial run directory available through both calls. The second call reads the original configuration and restores the intermediate policy, optimizer, reward settings, focus and planner memory. PPO and PQN-AC baselines need just one extension. All final extensions reach 1,000,448 steps, the first complete rollout at or above one million.
-
-```sh
-paper=experiments/robocasa_paper
-python "$paper/train.py" --task OpenDrawer --method cogrow --output runs/drawer-initial
-python "$paper/variants/extend.py" --task OpenDrawer --method cogrow \
-    --parent runs/drawer-initial --output runs/drawer-393k
-python "$paper/variants/extend.py" --task OpenDrawer --method cogrow \
-    --parent runs/drawer-initial --previous runs/drawer-393k --output runs/drawer-final
-```
-
-The initial trainer writes `native_episodes.csv`. Extensions and the three task-specific runs write completed native episodes to per-worker `episodes_*.csv` files. Checkpoints and optimizer states are generated by training.
+</details>

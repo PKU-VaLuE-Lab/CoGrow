@@ -98,7 +98,7 @@ def _load_graph(source: Path, filename: str):
 
 
 class CodexPlanner:
-    def __init__(self, output: Path, *, limit: int = 16, proxy: str = "http://127.0.0.1:17891"):
+    def __init__(self, output: Path, *, limit: int = 16, proxy: str = ""):
         self.output = output
         self.limit = limit
         self.proxy = proxy

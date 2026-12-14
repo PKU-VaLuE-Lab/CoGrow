@@ -325,7 +325,7 @@ def main():
     parser.add_argument("--port-base", type=int, default=62000)
     parser.add_argument("--model", default="gpt-6-luna")
     parser.add_argument("--reasoning-effort", default="max")
-    parser.add_argument("--proxy", default="http://127.0.0.1:7891")
+    parser.add_argument("--proxy", default="")
     parser.add_argument("--compile-only", action="store_true")
     parser.add_argument("--report-only", action="store_true")
     args=parser.parse_args()

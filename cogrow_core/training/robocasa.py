@@ -43,7 +43,7 @@ def run(argv=None, *, paper_protocol=False, experiment=None, vec_env_class=Subpr
     p.add_argument("--dev-seed-base", type=int, default=70_000_000)
     p.add_argument("--final-seed-base", type=int, default=120_000_000)
     p.add_argument("--model", default="gpt-6-luna")
-    p.add_argument("--proxy", default="http://127.0.0.1:7891")
+    p.add_argument("--proxy", default="")
     p.add_argument("--robocasa-interface", choices=['legacy', 'informed', 'mechanics', 'frontier', 'adaptive'], default='legacy')
     p.add_argument('--native-action-likelihood', action='store_true',
                    help='RoboCasa PPO: marginal sign probabilities for native gripper/mode controls')
@@ -82,11 +82,21 @@ def run(argv=None, *, paper_protocol=False, experiment=None, vec_env_class=Subpr
         p.error('Clipped action likelihood requires --native-action-likelihood')
     if args.native_success_credit and (args.benchmark != 'robocasa' or args.robocasa_interface == 'legacy'):
         p.error('Native success credit requires a non-legacy RoboCasa interface')
+    button_task = args.benchmark == "robocasa" and args.task in ("TurnOffMicrowave", "StartCoffeeMachine")
+    if button_task:
+        if args.robocasa_interface not in ('informed', 'adaptive'):
+            p.error('Button tasks require informed or adaptive interface')
+        if args.native_action_likelihood or args.native_success_credit or args.native_clipped_action_likelihood:
+            p.error('Button tasks retain the original Gaussian policy and native reward credit')
     from cogrow.robotics.selection import CANCELLED_EXIT_CODE, cancel_unselected
     if cancel_unselected(args):
         raise SystemExit(CANCELLED_EXIT_CODE)
     env_class, planner = RoboticsEnv, robotics_planner
-    if args.benchmark == "robocasa":
+    if args.benchmark == "robocasa" and paper_protocol and args.experiment:
+        # Initial training, continuation and evaluation share the paper task mapping.
+        from experiments.robocasa_paper.paper_runtime import environment_class
+        env_class = environment_class(args.task)
+    elif args.benchmark == "robocasa":
         from cogrow.robocasa.environment import RobocasaEnv
         from cogrow.robocasa import planner as robocasa_planner
         env_class, planner = RobocasaEnv, robocasa_planner
@@ -121,25 +131,11 @@ def run(argv=None, *, paper_protocol=False, experiment=None, vec_env_class=Subpr
                     if args.sac_value_feedback:
                         from cogrow.robocasa import microwave_sac_value_planner
                         planner = microwave_sac_value_planner
-        if args.task in ('TurnOffMicrowave', 'StartCoffeeMachine'):
-            if args.robocasa_interface not in ('informed', 'adaptive'):
-                p.error('Button tasks require informed or adaptive interface')
-            if args.native_action_likelihood or args.native_success_credit or args.native_clipped_action_likelihood:
-                p.error('Button tasks retain the original Gaussian policy and native reward credit')
+        if button_task:
             from cogrow.robocasa.button_environment import ButtonRobocasaEnv, ButtonFrontierRobocasaEnv
             from cogrow.robocasa import button_planner
             env_class = ButtonFrontierRobocasaEnv if args.robocasa_interface == 'adaptive' else ButtonRobocasaEnv
             planner = button_planner
-        if paper_protocol and args.experiment:
-            if args.task in ('OpenDrawer', 'OpenMicrowave', 'CloseMicrowave'):
-                from cogrow.robocasa.door_environment import FreshDrawerEnv, MicrowaveDoorEnv
-                env_class = FreshDrawerEnv if args.task == 'OpenDrawer' else MicrowaveDoorEnv
-            elif args.task == 'TurnOnStove':
-                from cogrow.robocasa.stove_on_environment import StoveKnobEnv
-                env_class = StoveKnobEnv
-            elif args.task == 'TurnOffStove':
-                from cogrow.robocasa.stove_off_environment import StoveOffEnv
-                env_class = StoveOffEnv
     elif args.robocasa_interface != 'legacy':
         p.error('The informed interface is specific to RoboCasa')
     if args.experiment:

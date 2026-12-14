@@ -147,7 +147,8 @@ def main():
                           deterministic=args.method == "pqn-ac")
     finally:
         env.close()
-    save_result(args, checkpoint, scores)
+    save_result(args.output / "evaluation.json", env="robocasa", task=args.task,
+                method=args.method, seed=args.seed, checkpoint=checkpoint, **scores)
 
 
 if __name__ == "__main__":

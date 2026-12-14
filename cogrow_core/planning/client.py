@@ -19,7 +19,9 @@ def _codex_subprocess_env(
         if isolated_evidence_only
         else os.environ.copy()
     )
-    proxy = str(proxy or "").strip()
+    # Only forward a proxy selected for the planner, never an ambient shell proxy.
+    proxy = str(proxy or "").strip() or os.environ.get("COGROW_PROXY", "").strip()
+    child_env.pop("COGROW_PROXY", None)
     for proxy_name in (
         "HTTP_PROXY",
         "HTTPS_PROXY",

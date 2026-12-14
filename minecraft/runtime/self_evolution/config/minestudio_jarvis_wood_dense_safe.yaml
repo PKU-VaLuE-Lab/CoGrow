@@ -48,7 +48,7 @@ rl:
       --multitask-codex-max-calls: 2
       --multitask-codex-model: gpt-5.6-sol
       --multitask-codex-reasoning-effort: high
-      --multitask-codex-proxy: http://127.0.0.1:17891
+      --multitask-codex-proxy: ""
       --multitask-codex-timeout-seconds: 1800
       --num-seeds: 32
       --group-size: 1
@@ -177,7 +177,7 @@ policy:
 codex:
   model: null
   reasoning_effort: high
-  foreign_proxy: "http://127.0.0.1:17891"
+  foreign_proxy: ""
   timeout_seconds: 1800
   allow_continue_training: true
   allow_spec_revision: false

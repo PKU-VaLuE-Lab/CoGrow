@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 
 from cogrow import ASSETS
+from cogrow_core.evaluation import save_result
 from .extra_baselines import ALL_TASKS, SEED_START, case_for, horizon, target, variants
 from .agent import single_leaf
 from .runner import DEFAULT_JAR, DEFAULT_STEVE, actor_args, run_episode
@@ -56,6 +57,11 @@ def main():
                                   success_rate=sum(r['success'] for r in rows) / len(rows))
             print(json.dumps({task: summaries[task]}), flush=True)
             (args.output / 'summary.json').write_text(json.dumps(summaries, indent=2) + '\n')
+    if len(args.tasks) == 1:
+        task = args.tasks[0]
+        save_result(args.output / "evaluation.json", env="minecraft", task=task,
+                    method="frozen" if args.method == "cogrow" else "point",
+                    seed=args.seed_offset - 1_000_000, checkpoint=None, **summaries[task])
 
 
 if __name__ == '__main__':

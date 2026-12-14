@@ -15,8 +15,7 @@ import shutil
 import numpy as np
 import torch
 
-from self_evolution.components.rl.base import TrackingRun
-from self_evolution.components.rl.tracking import initialize_tracking
+from self_evolution.components.rl.tracking import initialize_tracking, settings_from_environment
 from self_evolution.components.rl.backends.minestudio.model.policy_backend import checkpoint_steve_visual_encoder
 from self_evolution.components.rl.backends.minestudio.model.task_heads import attach_task_heads, task_head_bank
 from self_evolution.components.rl.backends.minestudio.model.vpt_actor import save_checkpoint
@@ -296,6 +295,11 @@ def run_task(cli):
         return
     selection_path = output / "bottleneck.json"
     prepared = json.loads(selection_path.read_text()) if cli.bottleneck_round else None
+    tracking = settings_from_environment(
+        project="minecraft-tree-bottleneck-fullbptt",
+        run_name=f"{cli.task}_round{cli.bottleneck_round}_{prepared['phase']}" if prepared else cli.task,
+        output=output,
+    )
     initial_source = prepared["initial_checkpoint"] if prepared else INITIAL
     phase_update_offset = prepared.get("phase_update_offset", 0) if prepared else 0
     torch.set_num_threads(1)
@@ -353,10 +357,7 @@ def run_task(cli):
                    fresh_rollouts_per_batch_min=cli.episodes,
                    fresh_phase_fraction_min=1.0)
     write_json(output / "setting.json", setting)
-    logger = initialize_tracking(TrackingRun(
-        True, "minecraft-tree-bottleneck-fullbptt",
-        f"{cli.task}_round{cli.bottleneck_round}_{prepared['phase']}" if prepared else cli.task, "",
-        str(output / "swanlab_receipt.json"), str(output / "swanlog"), "online", "", ""), config=setting)
+    logger = initialize_tracking(tracking, config=setting)
     runtime = actor_args(cli)
     runtime.rollout_vpt_actor_batch_size = 16
     runtime.rollout_vpt_actor_max_wait_seconds = 0.01

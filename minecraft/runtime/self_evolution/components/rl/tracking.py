@@ -15,6 +15,18 @@ from .runtime.arguments import boolean_argument
 from .base import TrackingRun
 
 
+def settings_from_environment(*, project: str, run_name: str, output: Path) -> TrackingRun:
+    """Keep local training independent of SwanLab unless the user opts in."""
+    mode = os.environ.get("COGROW_SWANLAB_MODE", "disabled").strip().lower()
+    if mode not in {"disabled", "online", "offline", "local"}:
+        raise ValueError("COGROW_SWANLAB_MODE must be disabled, online, offline or local")
+    return TrackingRun(
+        enabled=mode != "disabled", mode=mode, project=project, run_name=run_name,
+        receipt_path=str(output / "swanlab_receipt.json"), log_dir=str(output / "swanlog"),
+        run_id="", namespace="", api_key_env="",
+    )
+
+
 def add_tracking_arguments(
     parser: argparse.ArgumentParser,
     *,

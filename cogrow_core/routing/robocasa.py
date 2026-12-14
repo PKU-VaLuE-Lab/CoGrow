@@ -1,32 +1,31 @@
-"""Route each kitchen task to the stages used for the nine-task comparison."""
-import sys
+"""Map kitchen tasks to the training stages used in the nine-task study."""
 from pathlib import Path
 
-from cogrow_core.routing import ROOT
 from experiments.robocasa_paper.paper_runtime import FRESH, TASKS as KITCHEN_TASKS, TWO_STAGE
+
+from . import ROOT, Command, evaluate_policy as evaluate
 
 TASKS = ("CloseMicrowave", *(task for task in KITCHEN_TASKS if task != "CloseMicrowave"))
 METHODS = ("cogrow", "ppo-prior", "pqn-ac", "ppo")
+EPISODES = 64
+# Training uses one fixed learner seed. Evaluation selects an independent seed block.
+TRAINING_SEED = 0
 PAPER = Path("experiments/robocasa_paper")
 
 
-def build(args):
-    flags = ["--task", args.task, "--method", args.method]
-    if args.action == "evaluate":
-        return [(ROOT, [sys.executable, "-m", "cogrow_core.evaluation.robocasa", *flags,
-                        "--checkpoint", str(args.checkpoint), "--output", str(args.output),
-                        "--seed", str(args.seed), "--episodes", str(args.episodes or 64)])]
-    if args.seed != 0:
+def train(job):
+    if job.seed != TRAINING_SEED:
         raise ValueError("The published RoboCasa training protocols use learner seed 0.")
-    if (args.task, args.method) in FRESH:
-        return [(ROOT, [sys.executable, str(PAPER / "variants/run.py"), *flags,
-                        "--output", str(args.output / "final")])]
-    initial = args.output / "initial"
-    stages = [(ROOT, [sys.executable, str(PAPER / "train.py"), *flags, "--output", str(initial)])]
-    extend = [sys.executable, str(PAPER / "variants/extend.py"), *flags, "--parent", str(initial)]
-    if args.task in TWO_STAGE and args.method == "cogrow":
-        intermediate = str(args.output / "intermediate")
-        stages.append((ROOT, [*extend, "--output", intermediate]))
+    flags = ["--task", job.task, "--method", job.method]
+    final = job.train_dir / "final"
+    if (job.task, job.method) in FRESH:
+        return [Command(ROOT, [PAPER / "variants/run.py", *flags, "--output", final])]
+    initial = job.train_dir / "initial"
+    stages = [Command(ROOT, [PAPER / "train.py", *flags, "--output", initial])]
+    extend = [PAPER / "variants/extend.py", *flags, "--parent", initial]
+    if job.task in TWO_STAGE and job.method == "cogrow":
+        intermediate = job.train_dir / "intermediate"
+        stages.append(Command(ROOT, [*extend, "--output", intermediate]))
         extend += ["--previous", intermediate]
-    stages.append((ROOT, [*extend, "--output", str(args.output / "final")]))
+    stages.append(Command(ROOT, [*extend, "--output", final]))
     return stages

@@ -6,7 +6,7 @@ import shlex
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Dict
+from typing import Any, Callable, Dict, Union
 
 
 @dataclass(frozen=True)
@@ -18,7 +18,7 @@ class CommandPlan:
         return {"argv": list(self.argv), "cwd": self.cwd, "shell": shlex.join(self.argv)}
 
 
-CommandRunner = Callable[[CommandPlan, str | Path], int]
+CommandRunner = Callable[[CommandPlan, Union[str, Path]], int]
 
 
 def run_command(plan: CommandPlan, log_dir: str | Path) -> int:

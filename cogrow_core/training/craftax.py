@@ -11,8 +11,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[2] / "craftax"
 sys.path.insert(0, str(ROOT))
 from cogrow.craftax.parameters import PPO
+from cogrow_core.routing.craftax import TASKS
 
-TASKS = ("collect_diamond", "enter_dungeon", "unlock_gnomish_ladder", "enter_gnomish_mines")
 # Strongest prior reference rates from the previous benchmark table.
 REFERENCE_TARGETS = {
     "collect_diamond": 0.275390625,
@@ -32,6 +32,7 @@ def main():
     parser.add_argument("--total-frames", type=int, default=800_000_000)
     parser.add_argument("--model", default="gpt-6.1-sol")
     parser.add_argument("--reasoning-effort", default="xhigh")
+    parser.add_argument("--proxy", help="Override COGROW_PROXY for planner calls")
     parser.add_argument("--allow-architecture-change", action="store_true")
     parser.add_argument("--include-reference-targets", action="store_true")
     parser.add_argument("--fixed-review-schedule", action="store_true")
@@ -94,6 +95,8 @@ def main():
             if args.include_reference_targets and arm == "online":
                 command.extend(["--performance-target", str(REFERENCE_TARGETS[task])])
             env = os.environ.copy()
+            if args.proxy is not None:
+                env["COGROW_PROXY"] = args.proxy
             env.pop("LD_LIBRARY_PATH", None)
             env.update(CUDA_VISIBLE_DEVICES=str(gpu), JAX_PLATFORMS="cuda",
                 XLA_PYTHON_CLIENT_PREALLOCATE="false", OPENBLAS_NUM_THREADS="1",

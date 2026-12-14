@@ -6,10 +6,35 @@
 </p>
 
 <p align="center">
-  <a href="https://pku-value-lab.github.io/CoGrow-homepage/">Project page</a> · <a href="https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.pdf">Paper</a> · <a href="#demo">Demo</a> · <a href="EXPERIMENTS.md">Experiments</a> · <a href="https://pku-value-lab.github.io/CoGrow-homepage/#citation">BibTeX</a>
+  <a href="https://pku-value-lab.github.io/CoGrow-homepage/">Project page</a> · <a href="https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.pdf">Paper</a> · <a href="#quick-start">Quick start</a> · <a href="#demo">Demo</a> · <a href="EXPERIMENTS.md">Experiments</a> · <a href="https://pku-value-lab.github.io/CoGrow-homepage/#citation">BibTeX</a>
 </p>
 
 **CoGrow** is an agentic framework in which the planner and its controllers co-evolve through closed-loop task execution. The planner organizes skills into an executable tree, and each controller maps observations and skill instructions to actions. CoGrow leverages execution feedback to guide both skill tree revisions and controller training.
+
+## Quick start
+
+[`run.py`](run.py) trains and evaluates CoGrow in all four environments. Change only `--env` to switch experiments. Preview the full sequence from a fresh checkout with Python alone.
+
+```sh
+git clone https://github.com/PKU-VaLuE-Lab/CoGrow.git
+cd CoGrow
+python run.py --env robocasa --dry-run
+```
+
+After [installing the simulator](EXPERIMENTS.md#setup), remove `--dry-run` to train the default task and evaluate the resulting policy.
+
+```sh
+python run.py --env robocasa
+```
+
+| `--env` | Default task | Tasks |
+| --- | --- | ---: |
+| `minecraft` | `bucket` | 30 |
+| `craftax` | `collect_diamond` | 4 |
+| `robocasa` | `CloseMicrowave` | 9 |
+| `language_table` | `block_to_absolute` | 4 |
+
+Use `python run.py list` to inspect tasks and methods, or `python run.py results` to summarize the recorded CoGrow results. Neither command starts a simulator.
 
 ## Demo
 
@@ -46,76 +71,36 @@ Minecraft and Craftax report average evaluation success. RoboCasa reports averag
 
 On a [six-task Minecraft subset](https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.pdf#page=10), training the controllers alongside the evolving planner raises success from **56.8% to 67.7%**. On [Language Table](language_table/evidence/table8_records.csv), CoGrow outperforms fixed-specification PPO on three of four tasks.
 
-## Train and evaluate
+## Running experiments
 
-The `hkc` branch provides one [launcher](run.py) for all four environments. You can list the available tasks and print the recorded RoboCasa results before installing any simulator.
-
-```sh
-git clone -b hkc https://github.com/PKU-VaLuE-Lab/CoGrow.git
-cd CoGrow
-python run.py list
-python experiments/robocasa_paper/report.py
-```
-
-After [setting up the simulator](#setup), change `ENV` to run its default task. The first task in each list is the default.
+The [experiment guide](EXPERIMENTS.md) covers setup, task selection, baselines, checkpoints and the paper's evaluation protocols. Use `--task` to select a different goal. The launcher schedules all training stages and passes the resulting checkpoint to evaluation.
 
 ```sh
-ENV=robocasa    # minecraft, craftax, robocasa, or language_table
-python run.py train    --env "$ENV"
-python run.py evaluate --env "$ENV"
+python run.py --env robocasa --task OpenDrawer --output runs/drawer
 ```
 
-Use `--task` to select a task and `--dry-run` to preview the commands without starting a simulator.
-
-```sh
-python run.py train --env robocasa --task OpenDrawer --dry-run
-python run.py evaluate --env craftax --task collect_diamond --episodes 128 --dry-run
-```
+This example writes checkpoints under `runs/drawer/train/` and the independent evaluation to `runs/drawer/evaluate/evaluation.json`. The same directory structure applies to all four environments.
 
 <details>
-<summary>Run directories and checkpoints</summary>
+<summary>Train or evaluate independently</summary>
 
-The launcher stores each run in `runs/<env>/<task>/<method>/seed-<n>/`. Evaluation reads the matching `train/` directory and writes to `evaluate/`. For a custom directory, pair `train --output <dir>` with `evaluate --checkpoint <dir>`. Relative paths start at the repository root.
+```sh
+python run.py train --env craftax --task collect_diamond
+python run.py evaluate --env craftax --task collect_diamond --episodes 128
+```
 
-The four native Craftax baselines train one policy across all goals and share an `all-goals/` training directory. The RoboCasa paper recipes use learner seed 0 and select continuation stages automatically. Minecraft’s `frozen` and `point` methods support evaluation only.
+Without `--output`, the launcher matches runs by environment, task, method and seed. To evaluate a custom run, supply its training directory with `--checkpoint`.
 
 </details>
-
-## Setup
-
-Create a separate Python environment in `.venvs/<env>/` for each simulator you use. The launcher selects it from `--env`. To use an existing installation, set `COGROW_PYTHON_MINECRAFT`, `COGROW_PYTHON_CRAFTAX`, `COGROW_PYTHON_ROBOCASA` or `COGROW_PYTHON_LANGUAGE_TABLE` to the interpreter path. Otherwise, the launcher falls back to its current Python.
-
-| Environment | Installation |
-| --- | --- |
-| Minecraft | Run `python scripts/fetch_dependencies.py minecraft`, install the [requirements](minecraft/requirements.txt) and run `python -m pip install -e minecraft/third_party/MineStudio`. Install Java 8 and the renderer. Set `COGROW_MINECRAFT_JAR` and `COGROW_STEVE_MODEL` to the engine JAR and STEVE-1 model directory. For PPO, set `COGROW_MINECRAFT_INITIAL_CHECKPOINT` to the initial VPT checkpoint. |
-| Craftax | Use Python 3.11, the [pinned dependencies](craftax/requirements.txt) and a compatible JAX GPU backend. |
-| RoboCasa | Follow the [nine-task simulator and kitchen asset guide](experiments/robocasa_paper/README.md#installation), using `.venvs/robocasa` or setting the interpreter path above. |
-| Language Table | Run `python scripts/fetch_dependencies.py language_table`, install the [requirements](language_table/requirements.txt) and run `python -m pip install --no-deps -e language_table/third_party/language-table`. |
-
-Online planning requires an authenticated Codex CLI, `codex-code-mode-host` and Linux `bwrap`.
 
 ## Code layout
 
-| Directory | Purpose |
+| Component | Responsibility |
 | --- | --- |
-| [Routing](cogrow_core/routing/) | Resolve environments, tasks and simulator arguments |
-| [Training](cogrow_core/training/) and [evaluation](cogrow_core/evaluation/) | Schedule experiments, train controllers and evaluate checkpoints |
-| [Algorithms](cogrow_core/algorithms/) | Implement JAX PPO, VPT PPO, shared SB3 policies and continuous-action PQN |
-| [Planning](cogrow_core/planning/) and [prompts](assets/prompts/) | Connect the planner to environment-specific instructions |
-
-<details>
-<summary>Optional archive · Evaluate earlier RoboCasa checkpoints</summary>
-
-The [four-task evaluation](robocasa/evaluate.py) uses a separate archive of 20 checkpoints. If you have extracted it to `../cogrow-archive`, run these commands from the repository root.
-
-```sh
-python robocasa/scripts/import_atomic_weights.py ../cogrow-archive/robocasa/weights
-python robocasa/evaluate.py --run 00_StartCoffeeMachine_cogrow --output runs/coffee_eval.json
-```
-
-</details>
-
-The [experiment guide](EXPERIMENTS.md) links the paper’s training recipes, evaluation records, Minecraft ablation and Craftax diamond case study.
+| [Runner](cogrow_core/runner.py) and [routing](cogrow_core/routing/) | Resolve the task, interpreter, training stages and checkpoint paths |
+| [Training](cogrow_core/training/) and [evaluation](cogrow_core/evaluation/) | Train controllers and report episode outcomes in a common format |
+| [Algorithms](cogrow_core/algorithms/) | PPO for JAX, VPT and Stable-Baselines3, plus continuous-action PQN |
+| [Planning](cogrow_core/planning/) and [prompts](assets/prompts/) | Share the planner client and load environment-specific instructions |
 
 ## License
 

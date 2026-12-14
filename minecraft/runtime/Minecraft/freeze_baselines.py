@@ -74,7 +74,7 @@ def main() -> None:
     parser.add_argument("--tracks", nargs="+", choices=("prior", "epr"), default=("prior", "epr"))
     parser.add_argument("--methods", nargs="+", choices=("optimus1", "xenon_star"),
                         default=("optimus1", "xenon_star"))
-    parser.add_argument("--proxy", default="http://127.0.0.1:17891")
+    parser.add_argument("--proxy", default="")
     parser.add_argument("--optimus-source", default=DEFAULT_OPTIMUS)
     parser.add_argument("--xenon-source", default=DEFAULT_XENON)
     args = parser.parse_args()

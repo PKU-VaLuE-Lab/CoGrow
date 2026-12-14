@@ -3,37 +3,17 @@
 from __future__ import annotations
 
 import json
-import os
-import signal
 import shutil
-import subprocess
-import time
 from pathlib import Path
 from typing import Any, Callable, Dict, Mapping
+
+from cogrow_core.planning.client import run_codex_json as run_codex_json
 
 from ..components.spec_modes import resolve_spec_mode
 from ..components.spec_modes.tree.routing import MIN_PHASE_ENTRY_SAMPLES
 
 
 DecisionCodexRunner = Callable[..., Dict[str, Any]]
-
-
-def _codex_subprocess_env(proxy: str = "") -> Dict[str, str]:
-    child_env = os.environ.copy()
-    proxy = str(proxy or "").strip()
-    for proxy_name in (
-        "HTTP_PROXY",
-        "HTTPS_PROXY",
-        "ALL_PROXY",
-        "http_proxy",
-        "https_proxy",
-        "all_proxy",
-    ):
-        if proxy:
-            child_env[proxy_name] = proxy
-        else:
-            child_env.pop(proxy_name, None)
-    return child_env
 
 
 def _decision_contract(
@@ -514,7 +494,7 @@ def _craftax_source_guidance(
         (
             "- Before creating or changing any Craftax condition, reward, or "
             "generated function, inspect these authoritative entry "
-            "points under $SELF_EVOLUTION_SOURCE_ROOT: "
+            "points under $COGROW_SOURCE_ROOT: "
             "self_evolution/components/tasks/craftax_achievement.py, "
             "self_evolution/components/rl/backends/craftax/runtime.py, "
             "self_evolution/components/rl/backends/craftax/task.py, and "
@@ -522,7 +502,7 @@ def _craftax_source_guidance(
         ),
         (
             "- Treat current source as the API contract. Follow imports and "
-            "callers inside $SELF_EVOLUTION_SOURCE_ROOT when needed to verify "
+            "callers inside $COGROW_SOURCE_ROOT when needed to verify "
             "environment fields, reward crediting, validation, or runtime "
             "behavior; do not rely on remembered prompt documentation."
         ),
@@ -577,7 +557,7 @@ def build_prompt(
         (
             "Current run artifacts override stale memory. Retain durable findings "
             "across rounds. Read-only inspection is allowed under "
-            "$SELF_EVOLUTION_SOURCE_ROOT, $SELF_EVOLUTION_RUN_OUTPUT, evidence/, "
+            "$COGROW_SOURCE_ROOT, $COGROW_RUN_OUTPUT, evidence/, "
             "and referenced generated-function paths. Never modify source or run "
             "history or inspect unrelated experiments."
         ),
@@ -875,7 +855,7 @@ def build_prompt(
                 "",
                 "Investigation:",
                 (
-                    "- Start at $SELF_EVOLUTION_RUN_OUTPUT/loop_state.json. Follow "
+                    "- Start at $COGROW_RUN_OUTPUT/loop_state.json. Follow "
                     "its current_spec_path, policy_init_checkpoint_map, active or "
                     "latest round training_manifest and validation evidence, and "
                     "planner/memory.md. The active round's root, training, or planning "
@@ -887,7 +867,7 @@ def build_prompt(
                         else "Inspect staged videos under evidence/. "
                     )
                     + "Trace relevant implementations under "
-                    "$SELF_EVOLUTION_SOURCE_ROOT."
+                    "$COGROW_SOURCE_ROOT."
                 ),
                 (
                     "- During causal diagnosis, pay particular attention to successful "
@@ -1088,287 +1068,3 @@ def stage_validation_evidence(
         row for row in episodes if str(row["path"]) not in required_paths
     ]
     return staged
-
-
-def _thread_id_from_events(path: Path) -> str:
-    if not path.is_file():
-        return ""
-    for line in path.read_text(encoding="utf-8").splitlines():
-        event = json.loads(line)
-        if event.get("type") == "thread.started":
-            return str(event["thread_id"])
-    return ""
-
-
-def _run_codex_once(
-    prompt: str,
-    *,
-    repo_root: str | Path,
-    output_dir: str | Path,
-    model: str,
-    reasoning_effort: str,
-    proxy: str,
-    timeout_seconds: int,
-    session_dir: str | Path | None = None,
-) -> str:
-    output_dir = Path(output_dir)
-    source_root = Path(repo_root).resolve()
-    output_dir.mkdir(parents=True, exist_ok=True)
-    evidence_dir = output_dir / "evidence"
-    evidence_dir.mkdir(parents=True, exist_ok=True)
-    stdout_path = output_dir / "codex_stdout.log"
-    stderr_path = output_dir / "codex_stderr.log"
-    events_path = output_dir / "codex_events.jsonl"
-    model = str(model).strip()
-    reasoning_effort = str(reasoning_effort).strip()
-    codex_binary = Path(shutil.which("codex")).resolve()
-    code_mode_host = codex_binary.with_name("codex-code-mode-host")
-    auth_path = Path.home() / ".codex" / "auth.json"
-    binary_fd = os.open(codex_binary, os.O_RDONLY)
-    code_mode_host_fd = os.open(code_mode_host, os.O_RDONLY)
-    auth_fd = os.open(auth_path, os.O_RDONLY)
-    persistent = session_dir is not None
-    session_fd = -1
-    result_fd = -1
-    run_output_dir = Path()
-    session_id = ""
-    session_path = Path()
-    last_message_path = Path()
-    if persistent:
-        session_dir = Path(session_dir)
-        run_output_dir = session_dir.parent.resolve()
-        session_home = session_dir / "home"
-        session_home.mkdir(parents=True, exist_ok=True)
-        session_path = session_dir / "session.json"
-        if session_path.is_file():
-            session_id = str(
-                json.loads(session_path.read_text(encoding="utf-8"))[
-                    "thread_id"
-                ]
-            )
-        elif events_path.is_file():
-            session_id = _thread_id_from_events(events_path)
-            if session_id:
-                session_path.write_text(
-                    json.dumps({"thread_id": session_id}, indent=2) + "\n",
-                    encoding="utf-8",
-                )
-        result_dir = output_dir / "codex_result"
-        result_dir.mkdir(parents=True, exist_ok=True)
-        last_message_path = result_dir / "last_message.txt"
-        if last_message_path.is_file():
-            last_message_path.unlink()
-        session_fd = os.open(session_home, os.O_RDONLY | os.O_DIRECTORY)
-        result_fd = os.open(result_dir, os.O_RDONLY | os.O_DIRECTORY)
-    isolated_workspace = "/tmp/codex-workspace"
-    isolated_home = "/tmp/codex-home"
-    command = [
-        "bwrap",
-        "--ro-bind",
-        "/",
-        "/",
-        "--proc",
-        "/proc",
-        "--dev-bind",
-        "/dev",
-        "/dev",
-        "--tmpfs",
-        "/tmp",
-        "--dir",
-        isolated_workspace,
-        "--ro-bind",
-        str(evidence_dir),
-        f"{isolated_workspace}/evidence",
-        "--dir",
-        isolated_home,
-        "--dir",
-        f"{isolated_home}/.codex",
-        *(
-            [
-                "--bind-fd",
-                str(session_fd),
-                f"{isolated_home}/.codex",
-                "--dir",
-                f"{isolated_workspace}/codex_output",
-                "--bind-fd",
-                str(result_fd),
-                f"{isolated_workspace}/codex_output",
-            ]
-            if persistent
-            else []
-        ),
-        "--ro-bind-fd",
-        str(binary_fd),
-        f"{isolated_home}/codex",
-        "--ro-bind-fd",
-        str(code_mode_host_fd),
-        f"{isolated_home}/codex-code-mode-host",
-        "--ro-bind-fd",
-        str(auth_fd),
-        f"{isolated_home}/.codex/auth.json",
-        *(
-            [
-                "--setenv",
-                "SELF_EVOLUTION_SOURCE_ROOT",
-                str(source_root),
-                "--setenv",
-                "SELF_EVOLUTION_RUN_OUTPUT",
-                str(run_output_dir),
-            ]
-            if persistent
-            else [
-                "--tmpfs",
-                str(source_root),
-                "--tmpfs",
-                str(output_dir.parent.parent.resolve()),
-            ]
-        ),
-        "--setenv",
-        "HOME",
-        isolated_home,
-        "--setenv",
-        "CODEX_HOME",
-        f"{isolated_home}/.codex",
-        "--chdir",
-        isolated_workspace,
-        f"{isolated_home}/codex",
-        "exec",
-        *( ["resume"] if session_id else [] ),
-        "--model",
-        model,
-        "--config",
-        f"model_reasoning_effort={json.dumps(reasoning_effort)}",
-        # Fresh decision homes must not re-download account plugins on every call.
-        # These decisions use local evidence, not connected apps or plugin tools.
-        "--config",
-        "features.plugins=false",
-        "--config",
-        "features.remote_plugin=false",
-        "--config",
-        "features.apps=false",
-        *(
-            [
-                "--sandbox",
-                "danger-full-access",
-                "--cd",
-                isolated_workspace,
-            ]
-            if not session_id
-            else [
-                "--dangerously-bypass-approvals-and-sandbox",
-            ]
-        ),
-        "--skip-git-repo-check",
-        "--ignore-user-config",
-        "--ignore-rules",
-        *(
-            [
-                "--json",
-                "--output-last-message",
-                f"{isolated_workspace}/codex_output/last_message.txt",
-                *([session_id] if session_id else []),
-            ]
-            if persistent
-            else ["--ephemeral"]
-        ),
-        "-",
-    ]
-    child_env = _codex_subprocess_env(proxy)
-    started = time.monotonic()
-    print(
-        f"[self-evolution] codex_start output_dir={output_dir} "
-        f"model={model} reasoning_effort={reasoning_effort} "
-        f"session={session_id or ('new' if persistent else 'ephemeral')}",
-        flush=True,
-    )
-    try:
-        process_stdout_path = events_path if persistent else stdout_path
-        with process_stdout_path.open("w", encoding="utf-8") as stdout, stderr_path.open("w", encoding="utf-8") as stderr:
-            process = subprocess.Popen(
-                command,
-                stdin=subprocess.PIPE,
-                stdout=stdout,
-                stderr=stderr,
-                text=True,
-                start_new_session=True,
-                env=child_env,
-                pass_fds=tuple(
-                    fd
-                    for fd in (
-                        binary_fd,
-                        code_mode_host_fd,
-                        auth_fd,
-                        session_fd,
-                        result_fd,
-                    )
-                    if fd >= 0
-                ),
-            )
-            try:
-                process.communicate(input=prompt, timeout=int(timeout_seconds))
-            except subprocess.TimeoutExpired:
-                # bwrap can exit while its Codex child survives as an orphan.
-                # The new session lets us terminate the whole invocation.
-                try:
-                    os.killpg(process.pid, signal.SIGTERM)
-                except ProcessLookupError:
-                    pass
-                try:
-                    process.communicate(timeout=5)
-                except subprocess.TimeoutExpired:
-                    try:
-                        os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
-                    process.communicate()
-                raise
-            if process.returncode:
-                raise subprocess.CalledProcessError(process.returncode, command)
-    finally:
-        os.close(binary_fd)
-        os.close(code_mode_host_fd)
-        os.close(auth_fd)
-        if session_fd >= 0:
-            os.close(session_fd)
-        if result_fd >= 0:
-            os.close(result_fd)
-        if persistent and not session_id:
-            session_id = _thread_id_from_events(events_path)
-            if session_id:
-                session_path.write_text(
-                    json.dumps({"thread_id": session_id}, indent=2) + "\n",
-                    encoding="utf-8",
-                )
-    if persistent:
-        if not session_id:
-            raise ValueError("Codex did not report a persistent thread ID")
-        stdout_path.write_text(
-            last_message_path.read_text(encoding="utf-8"),
-            encoding="utf-8",
-        )
-    elapsed = int(time.monotonic() - started)
-    print(f"[self-evolution] codex_finished elapsed_seconds={elapsed}", flush=True)
-    return stdout_path.read_text(encoding="utf-8")
-
-
-def run_codex_json(
-    prompt: str,
-    *,
-    repo_root: str | Path,
-    output_dir: str | Path,
-    model: str,
-    reasoning_effort: str,
-    proxy: str,
-    timeout_seconds: int,
-    session_dir: str | Path | None = None,
-) -> Dict[str, Any]:
-    return json.loads(_run_codex_once(
-        prompt,
-        repo_root=repo_root,
-        output_dir=output_dir,
-        model=model,
-        reasoning_effort=reasoning_effort,
-        proxy=proxy,
-        timeout_seconds=timeout_seconds,
-        session_dir=session_dir,
-    ).strip())

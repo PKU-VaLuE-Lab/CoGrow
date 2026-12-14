@@ -539,7 +539,7 @@ def main():
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--model", default="gpt-6.1-sol")
     parser.add_argument("--reasoning-effort", default="xhigh")
-    parser.add_argument("--proxy", default="http://127.0.0.1:7891")
+    parser.add_argument("--proxy", default="")
     parser.add_argument("--max-calls", type=int, default=3)
     parser.add_argument("--allow-architecture-change", action="store_true")
     parser.add_argument("--performance-target", type=float)

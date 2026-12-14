@@ -13,7 +13,8 @@ from cogrow import ASSETS, ROOT
 from .parameters import PPO
 from .native_parameters import PARAMETERS
 
-TASKS = ("collect_diamond", "enter_dungeon", "unlock_gnomish_ladder", "enter_gnomish_mines")
+from cogrow_core.routing.craftax import TASKS
+
 METHODS = ("cogrow", "ppo", "pqn", "sac", "grpo", "weak_prior", "strong_prior", "arm_fm", "skillrl", "voyager")
 
 

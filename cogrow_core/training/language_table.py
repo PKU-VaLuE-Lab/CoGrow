@@ -18,6 +18,7 @@ from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import SubprocVecEnv
 
 from cogrow_core.evaluation.language_table import evaluate
+from cogrow_core.routing.language_table import METHODS, TASKS
 from cogrow.language_table.environment import LanguageTableStateEnv
 from cogrow.language_table.planner import apply_split, run_decision, validate_curriculum
 from cogrow_core.algorithms.ppo.sb3_policy import HeadActorCriticPolicy, StateOnlyExtractor
@@ -228,6 +229,7 @@ class PilotCallback(BaseCallback):
                 self.future = self.executor.submit(
                     run_decision, deepcopy(self.curriculum), evidence,
                     self.output / "codex" / f"call_{boundary:09d}",
+                    proxy=self.args.proxy,
                 )
                 self.emit("codex_started", boundary=boundary, revision=self.pending_revision)
 
@@ -246,9 +248,8 @@ class PilotCallback(BaseCallback):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--task", choices=("block_to_absolute", "block_to_block",
-                                          "block_to_reloc", "separate_blocks"), required=True)
-    parser.add_argument("--method", choices=("cogrow", "ppo", "sac"), required=True)
+    parser.add_argument("--task", choices=TASKS, required=True)
+    parser.add_argument("--method", choices=METHODS, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--spec", type=Path)
     parser.add_argument("--resume-from", type=Path, help="Source PPO/CoGrow run directory")
@@ -267,6 +268,7 @@ def main():
     parser.set_defaults(n_epochs=10)
     parser.add_argument("--eval-interval", type=int, default=EVAL_INTERVAL)
     parser.add_argument("--codex-interval", type=int, default=CODEX_INTERVAL)
+    parser.add_argument("--proxy", default="", help="Override COGROW_PROXY for planner calls")
     parser.set_defaults(eval_episodes=64)
     parser.set_defaults(final_episodes=64)
     args = parser.parse_args()
@@ -350,7 +352,7 @@ def main():
         parser.error("--total-steps must exceed the checkpoint's cumulative steps")
     model.set_logger(configure(str(args.output_dir / "sb3"), ["csv"]))
     configuration = {key: str(value) if isinstance(value, Path) else value
-                     for key, value in vars(args).items()}
+                     for key, value in vars(args).items() if key != "proxy"}
     configuration.update(observation_protocol="privileged geometric state, no pixels/language encoder",
                          native_reward_scale=0.01, distance_scale_m=0.5,
                          training_episode_cap=200, initial_curriculum=curriculum,

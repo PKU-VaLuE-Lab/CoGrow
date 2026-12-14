@@ -5,7 +5,7 @@ from Minecraft.rl_bottleneck import (
     SEED_START, actor_args, batch, episode_cases, phase_actor_map, phase_pool_state,
     rollout_executor, suite_entries, task_visits, training_complete, variants,
 )
-from Minecraft.rl_finetune import write_json
+from cogrow_core.evaluation import save_result
 
 
 def evaluate_phase_map(cli, spec, phase_map, directory, seed_start, episodes):
@@ -37,5 +37,6 @@ def test_run(cli):
     cli.output.mkdir(parents=True, exist_ok=False)
     seed_start = SEED_START[cli.task] + 1_000_000 + cli.seed
     scores = evaluate_phase_map(cli, spec, phase_map, cli.output, seed_start, cli.test_episodes)
-    write_json(cli.output / "evaluation.json", dict(task=cli.task, method="cogrow", seed=cli.seed, **scores))
+    save_result(cli.output / "evaluation.json", env="minecraft", task=cli.task,
+                method="cogrow", seed=cli.seed, **scores)
     return scores

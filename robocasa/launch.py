@@ -1,6 +1,6 @@
 """Launch the original training entrypoint using a retained run configuration."""
 from pathlib import Path
-import argparse,json,os,subprocess,sys
+import argparse,json,subprocess,sys
 ROOT=Path(__file__).resolve().parent
 p=argparse.ArgumentParser()
 p.add_argument('--run',required=True)
@@ -8,7 +8,7 @@ p.add_argument('--ai-prior',action='store_true',help='Use one AI-designed fixed 
 p.add_argument('--prior-scene',help='Native reset image for one-shot VLM reward generation')
 p.add_argument('--initial-ai-reward',help='Reuse the same saved AI reward in a fixed AI or CoGrow run')
 p.add_argument('--output',type=Path,required=True)
-p.add_argument('--proxy',default=os.environ.get('HTTPS_PROXY',''))
+p.add_argument('--proxy',default='')
 p.add_argument('--device',default='cpu')
 a=p.parse_args()
 s=json.loads((ROOT/'results/original_settings'/f'{a.run}.json').read_text())

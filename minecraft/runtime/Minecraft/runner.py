@@ -506,7 +506,7 @@ def main() -> None:
     parser.add_argument("--steve", default=DEFAULT_STEVE)
     parser.add_argument("--optimus-source", default=DEFAULT_OPTIMUS)
     parser.add_argument("--xenon-source", default=DEFAULT_XENON)
-    parser.add_argument("--proxy", default="http://127.0.0.1:17891")
+    parser.add_argument("--proxy", default="")
     parser.add_argument("--port-base", type=int, default=34000)
     parser.add_argument("--output", default=OUTPUT)
     parser.add_argument("--epr", action="store_true")

@@ -39,7 +39,8 @@ def serve(study):
             if kwargs['model']!='gpt-6-luna' or kwargs['reasoning_effort']!='max':raise ValueError('Unexpected planner model')
             if not kwargs.get('isolated_evidence_only') or kwargs.get('session_dir'):raise ValueError('Evidence-only fresh sessions required')
             if not 1<=kwargs['timeout_seconds']<=900:raise ValueError('Invalid timeout')
-            kwargs['proxy']='http://127.0.0.1:17895'
+            # Only the authenticated host may select a proxy via COGROW_PROXY.
+            kwargs['proxy'] = ''
             decision=run_codex_json(request['prompt'],**kwargs)
             value=dict(status='ok',decision=decision,completed_at=time.time(),execution_host='compute-node')
         except Exception as error:

@@ -33,8 +33,7 @@ def main():
                   add_native_reward=args.method != "strong_prior" or args.task != "collect_diamond")
     config_path = output / "config.json"
     config_path.write_text(json.dumps(config, indent=2) + "\n")
-    planner = ["--codex-model", "gpt-5.6-sol", "--codex-reasoning-effort", "xhigh",
-               "--codex-proxy", os.environ.get("HTTPS_PROXY", "")]
+    planner = ["--codex-model", "gpt-5.6-sol", "--codex-reasoning-effort", "xhigh"]
     if args.method == "strong_prior":
         spec = ROOT / "assets/craftax/strong_prior" / f"{args.task}.json"
         run("cogrow.craftax.train", ["--config", config_path, "--skills", spec,
